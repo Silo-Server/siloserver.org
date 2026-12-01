@@ -48,6 +48,10 @@ Plugins from other publishers are checked when their releases are signed, and Si
 
 To check a signature, your server downloads trust data from `tuf-repo-cdn.sigstore.dev`. If it can't reach that address, installing or updating a Silo plugin fails with `Silo couldn't load the Sigstore trust data it needs to check this plugin's release signature. Check that this server can reach tuf-repo-cdn.sigstore.dev, then try again.` Allow the address in your firewall first.
 
+Silo keeps that trust data in an `@sigstore-tuf` folder inside the plugin cache folder, which is `SILO_PLUGIN_CACHE_DIR` or, when that isn't set, `silo-plugins` in the server's temporary folder. If another account owns `@sigstore-tuf` or can write to it, for example after the host widens a bind mount's permissions, Silo stops using it. Signatures are still checked, and **Admin > Logs > Server Log**, filtered by the `plugins` component, shows `Sigstore TUF cache dir refused; caching in a temporary directory until restart`. Silo then keeps the trust data in a private temporary folder that starts over each time the server restarts. To keep it across restarts again, delete the `@sigstore-tuf` folder and restart the server. Silo recreates the folder privately at the next signature check, as long as the host doesn't widen it again.
+
+If Silo can't use that folder and can't create a private temporary one either, installing or updating a Silo plugin fails with `Silo couldn't find a private folder to keep the Sigstore trust data it needs to check this plugin's release signature. The server log names the folders it tried and why.` Filter **Admin > Logs > Server Log** by the `plugins` component to see them. Make sure the Silo user can write to the server's temporary folder (`TMPDIR`, or `/tmp` when it isn't set). To use the plugin cache folder again, make sure the Silo user can write to it, delete the `@sigstore-tuf` folder, and restart the server, as above. Then try again.
+
 To check a downloaded Silo plugin file yourself, follow the release section of `CONTRIBUTING.md` in that plugin's repository.
 
 ## Install a plugin from a file
