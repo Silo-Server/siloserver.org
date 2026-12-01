@@ -48,6 +48,10 @@ Plugins from other publishers are checked when their releases are signed, and Si
 
 To check a signature, your server downloads trust data from `tuf-repo-cdn.sigstore.dev`. If it can't reach that address, installing or updating a Silo plugin fails with `Silo couldn't load the Sigstore trust data it needs to check this plugin's release signature. Check that this server can reach tuf-repo-cdn.sigstore.dev, then try again.` Allow the address in your firewall first.
 
+Silo keeps that trust data in an `@sigstore-tuf` folder inside the plugin directory (`SILO_PLUGIN_CACHE_DIR`), and uses it only while no other account on the host owns it or can write to it. If the host has widened that folder's permissions, for example on a bind mount, plugins still install: the server log shows `Sigstore TUF cache dir refused; caching in a temporary directory`, and Silo keeps the trust data in a private temporary folder that starts over each time the server restarts. To keep it across restarts again, delete the `@sigstore-tuf` folder. Silo recreates it privately at the next signature check, as long as the host doesn't widen it again.
+
+If Silo can't use that folder and can't create a private temporary one either, installing or updating a Silo plugin fails with `Silo couldn't find a private folder to keep the Sigstore trust data it needs to check this plugin's release signature. The server log names the folders it tried and why.` Check the server log for those folders, then make sure the Silo user can write to the server's temporary folder (`TMPDIR`, or `/tmp` when it isn't set) and that only the Silo user can write to the plugin directory.
+
 To check a downloaded Silo plugin file yourself, follow the release section of `CONTRIBUTING.md` in that plugin's repository.
 
 ## Install a plugin from a file
