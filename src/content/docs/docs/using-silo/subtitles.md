@@ -59,8 +59,8 @@ Apple, and Android apps.
 
 On Roku, Silo's **Settings > Subtitles** has only the first three. To change
 how captions look, open the Roku's own **Settings > Accessibility > Caption
-style**. That style applies to that Roku only. While watching, open **Subtitles
-> Captions** to change when captions appear.
+style**. That style applies to that Roku only. While watching, open
+**Subtitles > Captions** to change when captions appear.
 
 You can also change the look while you watch: choose **Appearance…** in the
 web subtitle menu, **Appearance** in **Playback Settings** on iPhone and
