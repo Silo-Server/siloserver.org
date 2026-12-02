@@ -1380,7 +1380,7 @@ html:not(.js) .rotator__word:not(:first-child) {
 }
 .dl-apps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   padding-bottom: var(--section-y);
 }
@@ -1407,6 +1407,7 @@ html:not(.js) .rotator__word:not(:first-child) {
 }
 .dl-app--apple { --accent: var(--blue); }
 .dl-app--android { --accent: var(--red); }
+.dl-app--roku { --accent: var(--blue-bright); }
 .dl-app--web { --accent: var(--orange); }
 .dl-app__top {
   display: flex;

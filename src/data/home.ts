@@ -295,7 +295,7 @@ export const setup = [
   },
   {
     title: "Pick your screens",
-    body: "Use the Silo apps on Apple TV, iPhone, iPad, Android, and Android TV, or watch in any web browser.",
+    body: "Use the Silo apps on Apple TV, iPhone, iPad, Android, Android TV, and Roku, or watch in any web browser.",
   },
 ];
 
@@ -330,7 +330,7 @@ export const faq = [
   },
   {
     q: "What's the release status?",
-    a: "Silo is in prerelease on its way to 1.0. The server is updated often. The Apple app is on the App Store, and the Android app is in beta on Google Play.",
+    a: "Silo is in prerelease on its way to 1.0. The server is updated often. The Apple app is on the App Store, the Roku app is on the Roku Channel Store, and the Android app is in beta on Google Play.",
   },
   {
     q: "Is Silo free?",
