@@ -49,7 +49,7 @@ export const apps: AppEntry[] = [
     devices: "Roku TV · Streaming players",
     name: "Silo for Roku",
     status: "On the Roku Channel Store",
-    body: "Search for Silo in the Roku Channel Store on your TV, or add it to your Roku account from a browser. Needs Roku OS 15.1 or later.",
+    body: "Search for Silo in the Streaming Store on your Roku, or add it to your Roku account from a browser. Needs Roku OS 15.1 or later.",
     links: [{ label: "Roku Channel Store", href: "https://my.roku.com/account/add/silo", primary: true }],
     note: "Want to test the latest before release? Tester builds can be sideloaded in Developer Mode.",
     noteLink: { label: "Tester builds on GitHub", href: "https://github.com/Silo-Server/silo-roku/releases/tag/beta-latest" },

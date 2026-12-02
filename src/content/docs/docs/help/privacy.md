@@ -11,10 +11,10 @@ contacts outside services for metadata, plugins, and the features an
 administrator turns on. This page lists those services. If someone else runs
 your server, they control these settings.
 
-The Silo apps, the diagnostics service, and the push relay are covered by
-the [privacy policy](https://siloserver.org/privacy). That policy doesn't apply to a self-hosted
-server; your server's administrator and each outside provider have their own
-policies.
+Silo's Apple and Android apps, the diagnostics service, and the push relay are
+covered by the [privacy policy](https://siloserver.org/privacy). That policy
+doesn't apply to a self-hosted server; your server's administrator and each
+outside provider have their own policies.
 
 ## Services the server contacts
 

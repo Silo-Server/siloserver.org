@@ -124,9 +124,12 @@ uninstall any copy in a work profile or Island too.
 
 ## Install on Roku
 
-Silo is on the [Roku Channel Store](https://my.roku.com/account/add/silo).
-Search for Silo in the Channel Store on your Roku, or open that link in a
-browser while signed in to your Roku account to add it.
+Silo is on the [Roku Channel Store](https://my.roku.com/account/add/silo),
+which your Roku calls the **Streaming Store**. Search for Silo there, or open
+that link in a browser while signed in to the account linked to your Roku to
+add it. An app added from a browser can take a while to reach your TV; to get
+it sooner, open **Settings > System > System update** on the Roku and select
+**Check now**.
 
 The app needs Roku OS 15.1 or later. [Watch Party](/docs/watch-together) needs
 Roku OS 16.0 or later.

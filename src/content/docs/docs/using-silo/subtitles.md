@@ -54,12 +54,13 @@ apps have a **Subtitles** page under **Settings**. There you can choose:
 - the size, font, color, background, and position of the text (web, Apple, and
   Android)
 
-On Roku, **Settings > Subtitles** has only the first three. Change how captions
-look in **Roku Settings > Accessibility > Captions**, and while watching, open
-**Subtitles > Captions** to change when captions appear.
+Your subtitle style is saved to your profile and follows you across the web,
+Apple, and Android apps.
 
-The look you choose is saved for your profile, so your other devices use it
-too.
+On Roku, Silo's **Settings > Subtitles** has only the first three. To change
+how captions look, open the Roku's own **Settings > Accessibility > Caption
+style**. That style applies to that Roku only. While watching, open **Subtitles
+> Captions** to change when captions appear.
 
 You can also change the look while you watch: choose **Appearance…** in the
 web subtitle menu, **Appearance** in **Playback Settings** on iPhone and
