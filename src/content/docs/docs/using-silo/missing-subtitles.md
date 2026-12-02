@@ -23,7 +23,7 @@ Start playing the movie or episode, then open its
 - **Web:** choose **Add Subtitles…**. Under **Search online**, pick a language
   and select **Search**. You can also open this from the title's page: open
   the **More** menu and choose **Add Subtitles**.
-- **iPhone, iPad, and Apple TV:** choose **Search Subtitles…** and pick a
+- **iPhone, iPad, Apple TV, and Roku:** choose **Search Subtitles…** and pick a
   language.
 - **Android phones and tablets:** choose **Find subtitles**.
 - **Android TV:** choose **Search subtitles**. Pick a language and select

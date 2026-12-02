@@ -21,8 +21,8 @@ episode for you.
   **Resume Playback?** offers **Resume at** your saved time or
   **Play from Beginning**. When the title has more than one version, the
   button says **Resume** and **Play from Beginning** is in the **More** menu.
-- **Apple TV and Android TV:** choose **Resume**, or **Start Over** to begin
-  again.
+- **Apple TV, Android TV, and Roku:** choose **Resume**, or **Start Over** to
+  begin again.
 
 You can also choose the audio and subtitle tracks on the title's page before
 you start.
@@ -82,9 +82,9 @@ picks tracks, **Chapters** appears when the file has chapters, and
 settings, which also have **Quality**, and **Version** when the title has
 more than one.
 
-**Apple TV and Android TV:** use the remote to show the controls and open
-the options panel (**Info and options** on Apple TV). It has tabs for
-**Video**, **Audio**, **Subtitles**, and **Chapters** when the file has
+**Apple TV, Android TV, and Roku:** use the remote to show the controls and
+open the options panel (**Info and options** on Apple TV and Roku). It has tabs
+for **Video**, **Audio**, **Subtitles**, and **Chapters** when the file has
 them.
 
 **Quality** lists **Auto** and lower qualities for the title. Choose **Auto**

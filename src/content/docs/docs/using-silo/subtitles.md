@@ -13,7 +13,7 @@ While a title is playing, open the subtitle list and choose a track:
 - **Web:** select the captions button in the player controls.
 - **iPhone and iPad:** open **Audio & Subtitles**.
 - **Android phones and tablets:** open **Audio and subtitles**.
-- **Apple TV and Android TV:** open the playback options and choose the
+- **Apple TV, Android TV, and Roku:** open the playback options and choose the
   **Subtitles** tab.
 
 Choose **Off** to hide subtitles. The same language can appear more than
@@ -65,8 +65,10 @@ Some subtitles are pictures or carry their own styling, so not every setting
 changes them.
 
 To use the device's own caption style instead, turn on
-**Use Device Settings** on the **Subtitles** settings page in the mobile and
-TV apps.
+**Use Device Settings** on the **Subtitles** settings page in the Apple and
+Android apps. On Roku, **Settings > Subtitles** sets your language, behavior,
+and forced subtitles; caption visibility and style always follow **Roku
+Settings > Accessibility > Captions**.
 
 To keep a different look on one device, turn off **Use Device Settings** if
 it's on, then turn on **Only on This Device** on that page in the iPhone,
