@@ -1,7 +1,7 @@
 ---
 slug: docs/choose-an-app
-keywords: ["download app", "iPhone app", "Android app", "Apple TV app", "Google TV", "TestFlight", "APK"]
-questions: ["My friend invited me to their server, what do I download?", "How do I get Silo on my Apple TV?", "How do I install it on Android without the Play Store?", "Why does Android say signing certificate mismatch?"]
+keywords: ["download app", "iPhone app", "Android app", "Apple TV app", "Google TV", "Roku TV", "Roku Streaming Stick", "sideload Roku", "TestFlight", "APK"]
+questions: ["My friend invited me to their server, what do I download?", "How do I get Silo on my Apple TV?", "Will Silo work on an older Roku?", "How do I install it on Android without the Play Store?", "Why does Android say signing certificate mismatch?"]
 title: Choose an app
 description: Pick a Silo app for your screen, then connect to your server.
 ---
@@ -18,10 +18,11 @@ media; you don't install anything server-side.
 | Apple TV | The same App Store app, installed from the TV's App Store. |
 | Android phone or tablet | [Silo on Google Play](https://play.google.com/store/apps/details?id=org.siloserver.silo) (beta). |
 | Android TV | The same Google Play listing, installed from the TV's Play Store. |
+| Roku | [Silo on the Roku Channel Store](https://my.roku.com/account/add/silo). |
 
 The guides call the app on iPhone, iPad, and Android phones and tablets the
-mobile app, and the app on Apple TV and Android TV the TV app. Where the steps
-differ between Apple and Android, they say so.
+mobile app, and the app on Apple TV, Android TV, and Roku the TV app. Where the
+steps differ between apps, they say so.
 
 ## Install on Apple devices
 
@@ -120,6 +121,27 @@ already installed, from Google Play or from a different build. Tap **Don't
 install**, uninstall that copy, then tap **Install** again. Uninstalling signs
 that copy out and removes its downloads. If Android still won't install Silo,
 uninstall any copy in a work profile or Island too.
+
+## Install on Roku
+
+Silo is on the [Roku Channel Store](https://my.roku.com/account/add/silo),
+which your Roku calls the **Streaming Store**. Search for Silo there, or open
+that link in a browser while signed in to the account linked to your Roku to
+add it. An app added from a browser can take a while to reach your TV; to get
+it sooner, open **Settings > System > System update** on the Roku and select
+**Check now**.
+
+The app needs Roku OS 15.1 or later. [Watch Party](/docs/watch-together) needs
+Roku OS 16.0 or later.
+
+### Tester builds
+
+Tester builds get new features and fixes before they reach the Channel Store.
+You can sideload `silo-roku-latest-beta.zip` from the
+[latest Silo Roku beta](https://github.com/Silo-Server/silo-roku/releases/tag/beta-latest)
+onto a Roku in Developer Mode. The
+[sideloading guide](https://github.com/Silo-Server/silo-roku/blob/main/docs/sideloading.md)
+in the Roku repository has the steps.
 
 ## Next step
 

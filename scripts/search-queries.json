@@ -171,5 +171,7 @@
   {"query": "menus in spanish", "expect": ["docs/preferences"]},
   {"query": "help translate silo", "expect": ["docs/preferences"]},
   {"query": "how do I set up theme music", "expect": ["docs/media-folders"]},
-  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]}
+  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]},
+  {"query": "how do I get silo on roku", "expect": ["docs/choose-an-app"]},
+  {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]}
 ]

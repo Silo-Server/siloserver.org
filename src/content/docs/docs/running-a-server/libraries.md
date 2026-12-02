@@ -51,7 +51,7 @@ such as `Show.Name.S01.COMPLETE` needs a show folder around it.
 | --- | --- |
 | Web | Creates and browses Mixed libraries |
 | Android phone and tablet | Classifies Mixed as a Video library |
-| iPhone, iPad, and Apple TV | Mixed libraries are included under Movies and Series |
+| iPhone, iPad, Apple TV, and Roku | Mixed libraries are included under Movies and Series |
 
 Audiobook, ebook, and comic libraries are Beta. See the
 [audiobook library setup](/docs/audiobook-libraries) and

@@ -7,9 +7,9 @@ description: Use your phone or tablet as a remote for Silo on a nearby TV.
 ---
 
 With **Remote Control**, your phone or tablet picks what plays in the Silo app
-on a nearby Apple TV or Android TV. The TV streams from the server, and your
-phone or tablet sends the commands. Both devices need to be on the same home
-network, with Silo open on the TV. If the TV isn't signed in yet, [set it
+on a nearby Apple TV, Android TV, or Roku. The TV streams from the server, and
+your phone or tablet sends the commands. Both devices need to be on the same
+home network, with Silo open on the TV. If the TV isn't signed in yet, [set it
 up](/docs/tv-sign-in) first.
 
 ## Connect and play

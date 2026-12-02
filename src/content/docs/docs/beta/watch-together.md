@@ -18,16 +18,17 @@ play, pause, and seeking.
 | App | Watch Party |
 | --- | --- |
 | Web | In the sidebar |
+| Roku | In the profile menu (Roku OS 16.0 or later) |
 | iPhone, iPad, and Apple TV | Turn it on in Settings first |
 | Android phone, tablet, and TV | Turn it on in Settings first |
 
 People can join from any of these apps, so one party can include web, Apple,
-and Android viewers.
+Android, and Roku viewers.
 
 ## Turn it on in the apps
 
-Watch Party is off in the apps until you turn it on. The switch is for this
-device only.
+Watch Party is off in the Apple and Android apps until you turn it on. The
+switch is for this device only.
 
 - On iPhone or iPad, open **Settings** and turn on **Watch Party** under
   **Extra Features**.
@@ -79,8 +80,8 @@ someone watch a title their profile can't open.
 - On iPhone, iPad, Apple TV, or an Android phone or tablet, open **Watch
   Party**, enter the code or paste the invite link, and select **Join
   party**.
-- On Android TV, open **Watch Party**, select **Join with a code**, and enter
-  the code.
+- On Android TV and Roku, open **Watch Party**, select **Join with a code**,
+  and enter the code.
 
 On iPhone or iPad, an invite link opens in the browser first. Select **Open in
 the Silo app** to join from the app.
@@ -105,8 +106,8 @@ and episodes only.
 
 Only the host can seek. To let guests play and pause too, the host turns on
 **Guests can pause** in the web app, or sets **Play & pause** to **Host and
-guests** in the party options in the apps. On Apple TV and Android TV, the
-setting is **Playback controls**, with **Guests can play and pause**. Silo
+guests** in the party options in the apps. On Apple TV, Android TV, and Roku,
+the setting is **Playback controls**, with **Guests can play and pause**. Silo
 saves your choice to your profile, and the next party you host starts with
 it, whichever app you host from.
 
@@ -131,9 +132,10 @@ Guests can leave at any time with **Leave** in the web app or **Leave party**
 in the apps. When the host leaves, the party waits two minutes for them to
 come back, then ends.
 
-The host can end the party for everyone with **End room** in the web app or
-**End party** in the apps. An ended party can't be rejoined, so start a new
-one and send a new invite.
+The host can end the party for everyone with **End room** in the web app,
+**End party for everyone** on Roku, or **End party** in the Apple and Android
+apps. An ended party can't be rejoined, so start a new one and send a new
+invite.
 
 If you join from a second device with the same profile, the party moves to
 that device and the first one leaves.

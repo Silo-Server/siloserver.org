@@ -16,7 +16,7 @@ This feature is in Beta and may change or be removed in a future release.
 | Web | Book details, reader, reader settings, bookmarks, and progress |
 | Android phone and tablet | Reading libraries, reader, bookmarks, reader settings, and downloads |
 | iPhone, iPad, and Apple TV | No reader |
-| Android TV | No reading libraries or reader |
+| Android TV and Roku | No reading libraries or reader |
 
 A book can show up in search on a device that has no reader for it.
 

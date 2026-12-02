@@ -49,10 +49,12 @@ API keys aren't sessions.
 
 ## Switch to another server
 
-In the mobile and TV apps, choose **Switch Server** from the profile menu.
-On a sign-in screen, **Use a different server**, **Change server**, or **Use
-another server** does the same. Each server has its own accounts and profiles,
-so sign in with the details for that server.
+In the Apple and Android apps, choose **Switch Server** from the profile menu.
+On Roku, choose **Change Account** from the profile menu to switch to a saved
+server, or open **Settings > Accounts** and choose **Add a server**. On a
+sign-in screen, **Use a different server**, **Change server**, or **Use another
+server** does the same. Each server has its own accounts and profiles, so sign
+in with the details for that server.
 
 ## Change your password
 

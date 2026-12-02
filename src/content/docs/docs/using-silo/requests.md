@@ -17,24 +17,24 @@ account is allowed to use them. The person who runs the server sets this up in
    tablet, and TV apps, open your profile menu and choose **Requests**.
    Search results also offer titles you can request.
 2. Search for the title. Open the result with the right year and type.
-3. Select **Request movie** or **Request series** (**Request** in the Apple
-   and Android apps).
+3. Select **Request movie** or **Request series** (**Request** in the Apple,
+   Android, and Roku apps).
 4. Follow its progress under **Yours** in the web app, or in the **Your
    requests** row on the Requests page in the other apps.
 
 If a title is already in the library, its page shows **Open in library**
-(**Open in Library** in the Apple and Android apps) instead of the request
-button. If it's already requested, the page shows the request's progress. If
-you can't request it, the page says why, for example **Request limit
-reached**.
+(**Open in Library** in the Apple, Android, and Roku apps) instead of the
+request button. If it's already requested, the page shows the request's
+progress. If you can't request it, the page says why, for example **Request
+limit reached**.
 
 ## Get notified about someone else's request
 
 If someone else already requested a title, you can't request it again, but
 you can ask to be told when it arrives. On the title's page, choose **Notify
-me when available** (**Notify Me** in the Apple apps). Choose **Stop notifying
-me** (**Stop Notifying Me** in the Apple apps) to undo it. When the title
-arrives, you're notified the same way as for your own requests.
+me when available** (**Notify Me** in the Apple and Roku apps). Choose **Stop
+notifying me** (**Stop Notifying Me** in the Apple and Roku apps) to undo it.
+When the title arrives, you're notified the same way as for your own requests.
 
 ## Request from your watchlist
 
@@ -83,10 +83,11 @@ title again.
 - In the phone and tablet apps, select **See all** next to **Your requests**
   to open **My Requests**. Press and hold the request and choose **Remove
   Request**.
-- In the TV apps, press and hold the request's card on the Requests page and
-  choose **Remove Request** (**Remove request** on Android TV).
+- On Apple TV and Android TV, press and hold the request's card on the Requests
+  page and choose **Remove Request** (**Remove request** on Android TV).
 
-Confirm with **Remove request**.
+Confirm with **Remove request**. On Roku, open the title and choose **Request
+Again** if it appears.
 
 If part of the request arrived before it failed, for example the HD copy but
 not the 4K one, you can't remove it. It stays so the person who runs the

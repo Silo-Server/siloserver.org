@@ -58,18 +58,18 @@ settings. You can't delete the primary profile or the profile you're using.
    [Set parental controls](#set-parental-controls).
 5. Select **Save profile**.
 
-### On iPhone, iPad, and Apple TV
+### On iPhone, iPad, Apple TV, and Roku
 
-1. On **Who's watching?**, select **Add**. If the primary profile has a PIN,
-   enter it.
+1. On **Who's watching?**, select **Add** (then **Add a profile** on Roku). If
+   the primary profile has a PIN, enter it.
 2. On **New Profile**, enter a name and, if you want one, a PIN under
    **PIN (optional)**.
 3. For a child, turn on **Child Profile**. Choose a **Maximum content rating**
    and, if you like, turn on **Restrict libraries** and pick the libraries.
 4. Select **Create Profile**.
 
-The Apple apps can't edit or delete a profile or change its PIN afterwards.
-Use the web app for that.
+The Apple and Roku apps can't edit or delete a profile or change its PIN
+afterwards. Use the web app for that.
 
 ### On Android phones, tablets, and TVs
 
@@ -102,10 +102,10 @@ watch history and preferences.
 
 ## Set parental controls
 
-The web app has every parental control. The Apple apps can set a content
-rating and library limit when creating a child profile. The Android apps can
-set them on any profile, when creating or editing it, except a library limit
-on the primary profile.
+The web app has every parental control. The Apple and Roku apps can set a
+content rating and library limit when creating a child profile. The Android
+apps can set them on any profile, when creating or editing it, except a library
+limit on the primary profile.
 
 In the web app, from the primary profile, open **Settings > Profiles** and
 select **Edit** on the profile you want to restrict. The web app calls it a
@@ -179,8 +179,8 @@ profile automatically reopens it without asking for the PIN. Phones, tablets,
 and the web app do that by default. A TV does it once someone chooses to
 remember a profile there.
 
-- In the Apple and Android apps, set **Profile Selection** to **Every Time**
-  (see below) so the device shows **Who's watching?** each time.
+- In the Apple, Android, and Roku apps, set **Profile Selection** to **Every
+  Time** (see below) so the device shows **Who's watching?** each time.
 - In the web app, set **Profile at launch** to **Ask who's watching** (see
   below) so each new tab or window shows **Who's watching?**.
 - On other devices, switch to the child's profile or sign out before you hand
@@ -188,10 +188,10 @@ remember a profile there.
 
 ## Choose what happens when Silo opens
 
-### On Apple and Android devices
+### On Apple, Android, and Roku devices
 
-In the Apple apps and on Android TV, open
-**Settings > General > Profile Selection**. On Apple TV it's under
+In the Apple apps, on Android TV, and on Roku, open
+**Settings > General > Profile Selection**. On Apple TV and Roku it's under
 **PROFILE AT LAUNCH**, and on Android TV under **Profile at Launch**. On an
 Android phone or tablet, open **Settings** and select **Profile Selection**
 under **Preferences**.
@@ -205,12 +205,12 @@ under **Preferences**.
 When **Who's watching?** appears this way, a profile with a PIN needs it
 again. The setting applies only to that device.
 
-A new Apple TV or Android TV starts at **Every Time**. After you choose the
-first profile on it, the TV asks once whether to open that profile
+A new Apple TV, Android TV, or Roku starts at **Every Time**. After you choose
+the first profile on it, the TV asks once whether to open that profile
 automatically. **Remember** sets **Profile Selection** to **Automatic**, and
 **Ask Every Time** keeps it at **Every Time**. Pressing Menu on Apple TV or
-Back on Android TV does the same as **Ask Every Time**. You can change it in
-Settings later. A TV that already opened a profile automatically with an
+Back on Android TV and Roku does the same as **Ask Every Time**. You can change
+it in Settings later. A TV that already opened a profile automatically with an
 earlier version of Silo keeps doing so.
 
 ### In the web app
