@@ -18,7 +18,7 @@ play, pause, and seeking.
 | App | Watch Party |
 | --- | --- |
 | Web | In the sidebar |
-| Roku | Ready to use (needs Roku OS 16.0 or later) |
+| Roku | In the profile menu (Roku OS 16.0 or later) |
 | iPhone, iPad, and Apple TV | Turn it on in Settings first |
 | Android phone, tablet, and TV | Turn it on in Settings first |
 
@@ -28,8 +28,7 @@ Android, and Roku viewers.
 ## Turn it on in the apps
 
 Watch Party is off in the Apple and Android apps until you turn it on. The
-switch is for this device only. On Roku (Roku OS 16.0 or later), it's ready to
-use without a switch.
+switch is for this device only.
 
 - On iPhone or iPad, open **Settings** and turn on **Watch Party** under
   **Extra Features**.

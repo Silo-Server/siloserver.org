@@ -19,8 +19,8 @@ account is allowed to use them. The person who runs the server sets this up in
 2. Search for the title. Open the result with the right year and type.
 3. Select **Request movie** or **Request series** (**Request** in the Apple,
    Android, and Roku apps).
-4. Follow its progress under **Yours** in the web app, **My Requests** on Roku,
-   or the **Your requests** row on the Requests page in the other apps.
+4. Follow its progress under **Yours** in the web app, or in the **Your
+   requests** row on the Requests page in the other apps.
 
 If a title is already in the library, its page shows **Open in library**
 (**Open in Library** in the Apple, Android, and Roku apps) instead of the
@@ -86,7 +86,8 @@ title again.
 - On Apple TV and Android TV, press and hold the request's card on the Requests
   page and choose **Remove Request** (**Remove request** on Android TV).
 
-Confirm with **Remove request**.
+Confirm with **Remove request**. On Roku, open the title and choose **Request
+Again** if it appears.
 
 If part of the request arrived before it failed, for example the HD copy but
 not the 4K one, you can't remove it. It stays so the person who runs the

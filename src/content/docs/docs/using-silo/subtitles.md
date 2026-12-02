@@ -51,7 +51,12 @@ apps have a **Subtitles** page under **Settings**. There you can choose:
 - when subtitles appear (the behavior setting)
 - whether to show forced subtitles, which cover only selected dialogue or
   on-screen text
-- the size, font, color, background, and position of the text
+- the size, font, color, background, and position of the text (web, Apple, and
+  Android)
+
+On Roku, **Settings > Subtitles** has only the first three. Change how captions
+look in **Roku Settings > Accessibility > Captions**, and while watching, open
+**Subtitles > Captions** to change when captions appear.
 
 The look you choose is saved for your profile, so your other devices use it
 too.
@@ -66,9 +71,7 @@ changes them.
 
 To use the device's own caption style instead, turn on
 **Use Device Settings** on the **Subtitles** settings page in the Apple and
-Android apps. On Roku, **Settings > Subtitles** sets your language, behavior,
-and forced subtitles; caption visibility and style always follow **Roku
-Settings > Accessibility > Captions**.
+Android apps.
 
 To keep a different look on one device, turn off **Use Device Settings** if
 it's on, then turn on **Only on This Device** on that page in the iPhone,

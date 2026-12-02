@@ -57,7 +57,8 @@ explains the two destinations.
 - On Android TV, **Send Diagnostics Now** opens the same review screen.
 - On Roku, **Send Diagnostics Now** asks you to confirm, then sends the report
   to Silo Diagnostics. After a crash, Home also asks whether to **Send
-  Report**. **Delete Sent Reports** deletes reports sent from that Roku.
+  Report**. **Delete Sent Reports** deletes up to five recent reports that this
+  Roku tracks.
 
 Include the report ID in your issue or message. Sending diagnostics doesn't
 open a GitHub issue.

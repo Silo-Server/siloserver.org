@@ -165,13 +165,13 @@ speed**, the latest speed measured for this device on this network. A line
 under it, such as "Auto plays videos up to 35 Mbps without converting them",
 gives the highest bitrate **Auto** plays as it is at that speed.
 
-Select **Test speed** (**Connection Speed** on Roku) to measure again. The test
-takes up to 10 seconds, and
-nothing can be playing while it runs. If the server is busy with other tests,
-Silo says how long to wait. The apps also run a short test on their own when
-the server has no recent speed for the device and network. A speed that
-starts with "Faster than" is the least the connection has managed, from a
-short test or from playback, rather than a full measurement.
+Select **Test speed** to measure again. On Roku, select the **Connection
+Speed** row itself. The test takes up to 10 seconds, and nothing can be playing
+while it runs. If the server is busy with other tests, Silo says how long to
+wait. The apps also run a short test on their own when the server has no recent
+speed for the device and network. A speed that starts with "Faster than" is the
+least the connection has managed, from a short test or from playback, rather
+than a full measurement.
 
 Speed tests don't run on mobile data or a metered network. There the group
 says that tests are skipped, and **Test speed** is hidden.

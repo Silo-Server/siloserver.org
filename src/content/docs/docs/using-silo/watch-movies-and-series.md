@@ -83,9 +83,8 @@ settings, which also have **Quality**, and **Version** when the title has
 more than one.
 
 **Apple TV, Android TV, and Roku:** use the remote to show the controls and
-open the options panel (**Info and options** on Apple TV and Roku). It has tabs
-for **Video**, **Audio**, **Subtitles**, and **Chapters** when the file has
-them.
+open the options panel (**Info and options** on Apple TV). It has tabs for
+**Video**, **Audio**, **Subtitles**, and **Chapters** when the file has them.
 
 **Quality** lists **Auto** and lower qualities for the title. Choose **Auto**
 to let Silo pick, which plays the original file when your device and

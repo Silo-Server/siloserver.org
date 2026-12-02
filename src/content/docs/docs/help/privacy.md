@@ -66,8 +66,10 @@ after a crash.
 In the Apple and Android apps, **Crash Reports** controls automatic reports:
 **Ask**, **Always**, or **Never** (**Ask before sending**, **Always send**, or
 **Never send** on an Android phone or tablet). **Always** isn't offered for
-Silo Diagnostics. Reports can include device details and logs. A report sent to
-your own server can also include playback-session IDs.
+Silo Diagnostics.
+
+Reports from any app can include device details and logs. A report sent to your
+own server can also include playback-session IDs.
 
 To send a report and share its ID, see
 [Report a problem](/docs/report-a-problem#native-app-diagnostics).

@@ -43,6 +43,3 @@ Open Silo on the TV so it's on screen, and make sure your phone or tablet and
 the TV are on the same Wi-Fi network. A guest network can keep them from
 finding each other. If the connection drops, tap **Remote Control** again once
 the network is back.
-
-On Roku, you can also open your profile menu and choose **Connect a Phone** to
-scan the QR code or enter the address shown on screen.
