@@ -154,6 +154,6 @@ Open Silo at its local address, for example `http://192.168.1.20:8090`, and try 
 
 - An upload fails with `413`. The proxy limits upload size. In nginx, set `client_max_body_size 0`.
 - Saving a user in **Admin > Users** fails with "the server's response arrived without a strong ETag". The proxy removes or changes the `ETag` header. Turn off anything that rewrites responses for Silo's site.
-- Live updates, Watch Party, or playing on a TV don't work. The proxy isn't passing WebSocket connections, or it changes the `Host` header. In nginx, check the `Host`, `Upgrade`, and `Connection` lines.
+- Live updates, Watch Party, or playing on a TV don't work. The proxy isn't passing WebSocket connections. In nginx, check the `Upgrade` and `Connection` lines.
 - Seeking fails or video stalls. Check that the proxy passes `Range` requests and isn't buffering responses.
 - People away from home aren't held to **Max remote stream bitrate** in their [access group](/docs/manage-access). The proxy isn't sending `X-Forwarded-For`, so Silo sees every viewer at the proxy's own address and counts them as being at home.
