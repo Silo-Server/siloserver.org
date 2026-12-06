@@ -245,8 +245,11 @@
   transform: scale(1.04);
   transition: transform 6s linear;
 }
+/* Settle on none, not scale(1): Chrome paints a static masked image with an
+   identity transform without masking its first pixel column, which showed as
+   a hairline down the backdrop's left edge on the first title. */
 .tvh__bg.is-on .tvh__backdrop {
-  transform: scale(1);
+  transform: none;
 }
 .tvh__scrim {
   position: absolute;
