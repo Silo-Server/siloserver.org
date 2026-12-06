@@ -214,7 +214,14 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: 1229px;
+  /* 1229px wide in all. The transparent strip on the left keeps the image
+     out of the first device-pixel column. When the edge lands between device
+     pixels and the image has no layer of its own, Chrome's intersect of the
+     two masks leaves that column partly opaque, which drew a hairline at some
+     window widths. */
+  box-sizing: content-box;
+  width: 1223px;
+  padding-left: 6px;
   height: 756px;
   object-fit: cover;
   -webkit-mask-image:
@@ -245,11 +252,8 @@
   transform: scale(1.04);
   transition: transform 6s linear;
 }
-/* Settle on none, not scale(1): Chrome paints a static masked image with an
-   identity transform without masking its first pixel column, which showed as
-   a hairline down the backdrop's left edge on the first title. */
 .tvh__bg.is-on .tvh__backdrop {
-  transform: none;
+  transform: scale(1);
 }
 .tvh__scrim {
   position: absolute;
