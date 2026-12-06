@@ -214,7 +214,14 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: 1229px;
+  /* 1229px wide in all. The transparent strip on the left keeps the image
+     out of the first device-pixel column. When the edge lands between device
+     pixels and the image has no layer of its own, Chrome's intersect of the
+     two masks leaves that column partly opaque, which drew a hairline at some
+     window widths. */
+  box-sizing: content-box;
+  width: 1223px;
+  padding-left: 6px;
   height: 756px;
   object-fit: cover;
   -webkit-mask-image:
