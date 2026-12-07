@@ -97,13 +97,12 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
           <section
             class="sc-panel"
             id={`sc-panel-${platform.id}`}
-            role="tabpanel"
-            aria-labelledby={`sc-tab-${platform.id}`}
+            aria-labelledby={`sc-heading-${platform.id}`}
             data-sc-panel={platform.id}
           >
             <header class="sc-panel-head">
               <div class="sc-panel-title-row">
-                <h3 class="sc-panel-title">{platform.heading}</h3>
+                <h3 class="sc-panel-title" id={`sc-heading-${platform.id}`}>{platform.heading}</h3>
                 <span class="sc-panel-meta">{platform.hardware}</span>
               </div>
               <dl class="sc-stack-list">
@@ -131,7 +130,7 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
               <div class="sc-card">
                 <div class="sc-card-head">
                   <div>
-                    <h4 class="sc-card-title">Reference agreement against libplacebo v7.360.1</h4>
+                    <h4 class="sc-card-title">Picture accuracy against libplacebo v7.360.1</h4>
                     <p class="sc-card-sub">PSNR in dB (0 to {PSNR_SCALE_MAX} dB scale, higher is closer to reference)</p>
                   </div>
                   <ul class="sc-legend" aria-label="Chart series">
@@ -287,7 +286,7 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
               <table class="sc-table">
                 <thead>
                   <tr>
-                    <th scope="col">Signal</th>
+                    <th scope="col">HDR format</th>
                     <th scope="col">Silo before</th>
                     <th scope="col">Emby 4.11.0.22</th>
                     <th scope="col">Silo v8.1.3-silo3</th>
@@ -592,8 +591,8 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
           <tr>
             <th scope="col">GPU subtitle filter</th>
             <th scope="col">Workload</th>
-            <th scope="col">PSNR vs CPU subtitles=</th>
-            <th scope="col">SSIM vs CPU subtitles=</th>
+            <th scope="col">PSNR compared with CPU subtitles</th>
+            <th scope="col">SSIM compared with CPU subtitles</th>
           </tr>
         </thead>
         <tbody>
@@ -639,7 +638,16 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
           tab.tabIndex = isSelected || (showAll && idx === 0) ? 0 : -1;
         });
         panels.forEach((panel) => {
-          panel.hidden = !showAll && panel.dataset.scPanel !== activeId;
+          const panelId = panel.dataset.scPanel ?? "";
+          if (showAll) {
+            panel.removeAttribute("role");
+            panel.setAttribute("aria-labelledby", `sc-heading-${panelId}`);
+            panel.hidden = false;
+          } else {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `sc-tab-${panelId}`);
+            panel.hidden = panelId !== activeId;
+          }
         });
       };
 

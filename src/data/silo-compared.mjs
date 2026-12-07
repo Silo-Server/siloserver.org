@@ -32,7 +32,7 @@ export const tonemapPlatforms = [
           rssMb: 500.3,
           psnr: 52.09,
           ssim: "0.99929",
-          note: "57.44 dB on natural scenes (kf 0 to 5)",
+          note: "57.44 dB on natural scenes (first 6 keyframes)",
         },
       },
       {
@@ -62,7 +62,7 @@ export const tonemapPlatforms = [
     hardware: "Intel Xeon Gold 6254 (16 vCPU, 16 GB), Intel Arc A310 LP (DG2, small BAR / no ReBAR)",
     encoder: "h264_qsv (-preset veryfast -async_depth 1 -bf 0 -look_ahead 0 -global_quality 23, 10 s)",
     beforeStack: "jellyfin-ffmpeg 8.1.3 (tonemap_opencl)",
-    embyStack: "Emby 4.11.0.22 (OpenCL QSV; OpenCL VAAPI fallback on DV P5)",
+    embyStack: "Emby 4.11.0.22 (OpenCL QSV; VAAPI decode with QSV encode on DV P5)",
     siloStack: "Silo v8.1.3-silo3 (silo_tonemap_opencl fused)",
     fpsScaleMax: 420,
     rows: [
@@ -74,7 +74,7 @@ export const tonemapPlatforms = [
           cpu: 104.8,
           psnr: 50.78,
           ssim: "0.99884",
-          note: "VPP QSV: 145.1 fps, 19.19 dB",
+          note: "QSV hardware tone mapping: 145.1 fps, 19.19 dB",
         },
         silo: {
           fps: 335.2,
@@ -93,7 +93,7 @@ export const tonemapPlatforms = [
           cpu: 105.4,
           psnr: 55.76,
           ssim: "0.99908",
-          note: "VPP QSV fails: device failed (-17)",
+          note: "QSV hardware tone mapping fails: device failed (-17)",
         },
         silo: { fps: 337.1, cpu: 139.2, rssMb: 505.9, psnr: 60.33, ssim: "0.99953" },
       },
@@ -111,8 +111,8 @@ export const tonemapPlatforms = [
           cpu: 95.0,
           psnr: 47.52,
           ssim: "0.99629",
-          fallbackBadge: "QSV failed (-22); VAAPI",
-          note: "QSV fails: hevc_qsv get_buffer() failed (-22). Shown values use OpenCL VAAPI fallback.",
+          fallbackBadge: "QSV decode failed (-22); VAAPI decode",
+          note: "hevc_qsv decode failed (-22). Shown run uses VAAPI decode, OpenCL tone mapping, and QSV encode.",
         },
         silo: {
           fps: 153.9,
@@ -122,7 +122,7 @@ export const tonemapPlatforms = [
           ssim: "0.99891",
           note: "VPL runtime: 149.1 fps; VAAPI H.264: 150.0 fps",
         },
-        compareNote: "vs Emby VAAPI fallback",
+        compareNote: "vs Emby VAAPI-decode fallback",
       },
     ],
   },
@@ -131,7 +131,7 @@ export const tonemapPlatforms = [
     label: "Apple Silicon Metal",
     heading: "Apple Silicon VideoToolbox Metal (macOS)",
     hardware: "Apple M4 Max (16-core CPU, 64 GB), macOS 27.2.1",
-    encoder: "h264_videotoolbox (10 s)",
+    encoder: "h264_videotoolbox (-profile:v high -b:v 2000k -maxrate 2000k -bufsize 4000k, 10 s)",
     beforeStack: "Homebrew ffmpeg-full 9.0.1 (scale_vt)",
     embyStack: "Emby 4.11.0.22 (VideoToolbox)",
     siloStack: "Silo v8.1.3-silo3 (silo_tonemap_vt fused)",
@@ -147,7 +147,7 @@ export const tonemapPlatforms = [
           rssMb: 335,
           psnr: 52.11,
           ssim: "0.99932",
-          note: "57.44 dB on natural scenes (kf 0 to 5)",
+          note: "57.44 dB on natural scenes (first 6 keyframes)",
         },
       },
       {
@@ -159,7 +159,13 @@ export const tonemapPlatforms = [
       {
         signal: "HDR10+",
         before: { fps: 264.8, cpu: 61.3, psnr: 39.73, ssim: "0.99168" },
-        emby: { fps: 187.7, cpu: 43.1, psnr: 41.01, ssim: "0.98827", note: "bt2390" },
+        emby: {
+          fps: 182.0,
+          cpu: 41.6,
+          psnr: 41.01,
+          ssim: "0.98827",
+          note: "bt2390 (st2094-40: 187.7 fps, 43.1% CPU, 41.66 dB, SSIM 0.98896)",
+        },
         silo: {
           fps: 261.5,
           cpu: 35.1,
@@ -186,7 +192,7 @@ export const tonemapPlatforms = [
     label: "Linux CPU AVX-512",
     heading: "Linux CPU software AVX-512",
     hardware: "AMD Ryzen 9 9950X",
-    encoder: "libx264 (-preset superfast -crf 23, -threads 8 decode / -threads 16 -filter_threads 16, 5 s)",
+    encoder: "libx264 (-preset superfast -crf 23 -profile:v high -level 4.1 -x264-params sync-lookahead=0:rc-lookahead=0:sliced-threads=1, -threads 8 decode / -threads 16 -filter_threads 16, 5 s)",
     beforeStack: "jellyfin-ffmpeg 8.1.3 (tonemapx)",
     embyStack: "Emby 4.11.0.22 (software tone mapping)",
     siloStack: "Silo v8.1.3-silo3 (silo_tonemap fused)",
@@ -223,9 +229,9 @@ export const tonemapPlatforms = [
     label: "Apple Silicon CPU NEON",
     heading: "Apple Silicon CPU software NEON (macOS)",
     hardware: "Apple M4 Max (16-core CPU, 64 GB), macOS 27.2.1",
-    encoder: "libx264 (-preset superfast -crf 23, 5 s)",
+    encoder: "libx264 (-preset superfast -crf 23 -profile:v high -level 4.1 -x264-params sync-lookahead=0:rc-lookahead=0:sliced-threads=1, -threads 8 decode / -threads 16 -filter_threads 16, 5 s)",
     beforeStack: "Homebrew ffmpeg-full 9.0.1 (tonemap=hable)",
-    embyStack: "Emby 4.11.0.22 (high mode; fast mode in row notes)",
+    embyStack: "Emby 4.11.0.22 (high quality preset; fast preset in row notes)",
     siloStack: "Silo v8.1.3-silo3 (silo_tonemap fused)",
     fpsScaleMax: 600,
     rows: [
@@ -237,7 +243,7 @@ export const tonemapPlatforms = [
           cpu: 979,
           psnr: 48.79,
           ssim: "0.99837",
-          note: "fast mode: 328.2 fps, 1105% CPU, 48.14 dB",
+          note: "fast preset: 328.2 fps, 1105% CPU, 48.14 dB",
         },
         silo: { fps: 486.1, cpu: 910, rssMb: 507, psnr: 51.83, ssim: "0.99925" },
       },
@@ -249,7 +255,7 @@ export const tonemapPlatforms = [
           cpu: 1074,
           psnr: 52.86,
           ssim: "0.99859",
-          note: "fast mode: 325.3 fps, 1066% CPU, 51.52 dB",
+          note: "fast preset: 325.3 fps, 1066% CPU, 51.52 dB",
         },
         silo: { fps: 558.0, cpu: 988, rssMb: 507, psnr: 59.13, ssim: "0.99935" },
       },
@@ -259,13 +265,15 @@ export const tonemapPlatforms = [
           fps: null,
           speedStatus: "Not timed",
           psnr: 37.22,
+          ssim: "0.98962",
           note: "Quality scored on the same keyframes; speed not timed",
         },
         emby: {
           fps: null,
           speedStatus: "Not timed",
           psnr: 50.01,
-          note: "high mode quality scored on the same keyframes; speed not timed",
+          ssim: "0.99715",
+          note: "high quality preset scored on the same keyframes; speed not timed",
         },
         silo: {
           fps: 185.0,
@@ -288,7 +296,7 @@ export const tonemapPlatforms = [
           cpu: 874,
           psnr: 46.80,
           ssim: "0.99680",
-          note: "fast mode: 214.9 fps, 830% CPU, 45.35 dB",
+          note: "fast preset: 214.9 fps, 830% CPU, 45.35 dB",
         },
         silo: { fps: 162.6, cpu: 757, rssMb: 647, psnr: 57.86, ssim: "0.99913" },
       },
@@ -341,7 +349,7 @@ export const subtitleBenchmarks = {
         fps: 311.6,
         cpu: 52.6,
         path: "silo_subtitles_vt (Metal GPU)",
-        note: "Measured on v8.1.3-silo2; filter code is identical in v8.1.3-silo3",
+        note: "Measured on v8.1.3-silo2; silo_subtitles_vt is identical in v8.1.3-silo3 (silo_tonemap_vt was updated in v8.1.3-silo3)",
       },
     },
     {
@@ -359,7 +367,7 @@ export const subtitleBenchmarks = {
         fps: 406.7,
         cpu: 58.1,
         path: "silo_subtitles_vt (Metal GPU)",
-        note: "Measured on v8.1.3-silo2; filter code is identical in v8.1.3-silo3",
+        note: "Measured on v8.1.3-silo2; silo_subtitles_vt is identical in v8.1.3-silo3 (silo_tonemap_vt was updated in v8.1.3-silo3)",
       },
     },
     {
@@ -377,7 +385,7 @@ export const subtitleBenchmarks = {
         fps: 145.3,
         cpu: 106.4,
         rssMb: 526.2,
-        path: "CPU libass (no OpenCL GPU subtitle filter yet)",
+        path: "CPU libass (no OpenCL GPU subtitle filter)",
       },
     },
   ],
@@ -467,53 +475,70 @@ export const testSystems = [
     hardware: "Apple M4 Max (16-core CPU, 64 GB unified memory)",
     drivers: "macOS 27.2.1 VideoToolbox and Metal",
     builds:
-      "Silo FFmpeg v8.1.3-silo3 (v8.1.3-silo2 for VideoToolbox subtitles), Homebrew ffmpeg-full 9.0.1, Emby Server 4.11.0.22, libplacebo v7.360.1",
+      "Silo FFmpeg v8.1.3-silo3 (v8.1.3-silo2 for VideoToolbox subtitles), Homebrew ffmpeg-full 9.0.1, Emby Server 4.11.0.22 (8.0-emby_2026_11_06_r1), libplacebo v7.360.1",
   },
 ];
 
 export const filtergraphs = [
   {
-    title: "Reference render (libplacebo v7.360.1)",
-    code: `# 1280x720 BT.709 SDR reference frames used for PSNR and SSIM scoring
-libplacebo=w=1280:h=720:tonemapping=bt.2390:gamut_mode=perceptual:peak_detect=0:dithering=none:contrast_recovery=0:colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:format=yuv420p`,
+    title: "Reference render (Jellyfin FFmpeg 8.1.3 with libplacebo v7.360.1)",
+    code: `# 1280x720 BT.709 SDR reference frames used for PSNR and SSIM scoring.
+# Rendered with jellyfin-ffmpeg 8.1.3 because its libplacebo build includes
+# pl_shader_dovi_reshape for Dolby Vision Profile 5 (Silo FFmpeg's static
+# libplacebo build omits it; both are >99.5 dB bit-equivalent on HDR10/HLG/HDR10+).
+# Set apply_dolbyvision=1 for Dolby Vision Profile 5 and 0 for the other clips,
+# and substitute each clip's 12 keyframe indices from the Test media table.
+jellyfin-ffmpeg -hide_banner -nostdin -y -loglevel error \\
+  -init_hw_device vulkan=vk:0 -filter_hw_device vk \\
+  -threads 16 -skip_frame nokey -i input.mp4 \\
+  -vf "select='eq(n,30)+eq(n,80)+eq(n,130)+eq(n,180)+eq(n,230)+eq(n,280)+eq(n,330)+eq(n,380)+eq(n,430)+eq(n,480)+eq(n,530)+eq(n,580)',libplacebo=tonemapping=bt.2390:gamut_mode=perceptual:colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:format=yuv420p:w=1280:h=720:apply_dolbyvision=0:peak_detect=0:dithering=none:contrast_recovery=0" \\
+  -fps_mode passthrough -frames:v 12 -f rawvideo reference.yuv`,
   },
   {
     title: "NVIDIA CUDA / NVENC (silo_tonemap_cuda and silo_subtitles_cuda)",
-    code: `# 4K HDR to 720p H.264 (set apply_dovi=1 for Dolby Vision Profile 5)
-ffmpeg -hwaccel cuda -hwaccel_output_format cuda -t 10 -i input.mp4 \\
-  -vf "silo_tonemap_cuda=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720" \\
-  -c:v h264_nvenc -rc:v vbr -preset p2 -rc-lookahead 0 -cq:v 23 -b:v 0 -f null -
+    code: `# 4K HDR to 720p H.264 (use color_trc=arib-std-b67 for HLG, apply_dovi=1 for Dolby Vision Profile 5)
+ffmpeg -hide_banner -nostdin -y -hwaccel cuda -hwaccel_output_format cuda -noautorotate \\
+  -i input.mp4 -t 10 -an -sn -dn \\
+  -vf "setparams=range=tv:color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,silo_tonemap_cuda=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,sidedata=mode=delete:type=MASTERING_DISPLAY_METADATA,sidedata=mode=delete:type=CONTENT_LIGHT_LEVEL,sidedata=mode=delete:type=DYNAMIC_HDR_PLUS,sidedata=mode=delete:type=DOVI_RPU_BUFFER,sidedata=mode=delete:type=DOVI_METADATA" \\
+  -noautoscale -c:v h264_nvenc -rc:v vbr -preset p2 -rc-lookahead 0 -cq:v 23 -b:v 0 \\
+  -color_range tv -color_primaries bt709 -color_trc bt709 -f matroska /dev/null
 
-# Zero-download GPU subtitle burn-in on CUDA frames
--vf "silo_tonemap_cuda=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,silo_subtitles_cuda=filename='subtitles.mks'"`,
+# GPU text subtitle burn-in on CUDA frames (insert before sidedata=mode=delete)
+silo_subtitles_cuda=filename='subtitles.mks':fontsdir='fonts/'`,
   },
   {
     title: "Intel Arc QSV / OpenCL (silo_tonemap_opencl)",
     code: `# 4K HDR to 720p H.264 via VAAPI/OpenCL interop to QSV
 # Use color_trc=arib-std-b67 for HLG and apply_dovi=1 for Dolby Vision Profile 5
-ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD128,driver=iHD,kernel_driver=i915,vendor_id=0x8086 \\
-  -init_hw_device qsv=qs@va -init_hw_device opencl=ocl@va \\
-  -hwaccel vaapi -hwaccel_device va -hwaccel_output_format vaapi -t 10 -i input.mp4 \\
-  -vf "setparams=range=tv:color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,scale_vaapi=format=p010,hwmap=derive_device=opencl:mode=read,silo_tonemap_opencl=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,hwmap=derive_device=vaapi:mode=write:reverse=1:extra_hw_frames=16,format=vaapi,scale_vaapi=format=nv12,hwmap=derive_device=qsv:mode=read+write,format=qsv" \\
-  -c:v h264_qsv -preset veryfast -async_depth 1 -bf 0 -look_ahead 0 -global_quality 23 -f null -`,
+ffmpeg -hide_banner -nostdin -y \\
+  -init_hw_device vaapi=va:/dev/dri/renderD128,driver=iHD,kernel_driver=i915,vendor_id=0x8086 \\
+  -init_hw_device qsv=qs@va -init_hw_device opencl=ocl@va -filter_hw_device va \\
+  -hwaccel vaapi -hwaccel_output_format vaapi -noautorotate -i input.mp4 -t 10 -an -sn -dn \\
+  -vf "setparams=range=tv:color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,scale_vaapi=format=p010,hwmap=derive_device=opencl:mode=read,silo_tonemap_opencl=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,hwmap=derive_device=vaapi:mode=write:reverse=1:extra_hw_frames=16,format=vaapi,scale_vaapi=format=nv12,hwmap=derive_device=qsv:mode=read+write,format=qsv,sidedata=mode=delete:type=MASTERING_DISPLAY_METADATA,sidedata=mode=delete:type=CONTENT_LIGHT_LEVEL,sidedata=mode=delete:type=DYNAMIC_HDR_PLUS,sidedata=mode=delete:type=DOVI_RPU_BUFFER,sidedata=mode=delete:type=DOVI_METADATA" \\
+  -c:v h264_qsv -preset veryfast -async_depth 1 -bf 0 -look_ahead 0 -global_quality 23 \\
+  -color_range tv -color_primaries bt709 -color_trc bt709 -f matroska /dev/null`,
   },
   {
     title: "Apple Silicon Metal (silo_tonemap_vt and silo_subtitles_vt)",
-    code: `# 4K HDR to 720p H.264 (set apply_dovi=1 for Dolby Vision Profile 5)
-ffmpeg -hwaccel videotoolbox -hwaccel_output_format videotoolbox_vld -t 10 -i input.mp4 \\
-  -vf "silo_tonemap_vt=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720" \\
-  -c:v h264_videotoolbox -f null -
+    code: `# 4K HDR to 720p H.264 (use color_trc=arib-std-b67 for HLG, apply_dovi=1 for Dolby Vision Profile 5)
+ffmpeg -hide_banner -nostdin -y -hwaccel videotoolbox -hwaccel_output_format videotoolbox_vld \\
+  -i input.mp4 -t 10 -an -sn -dn \\
+  -vf "setparams=range=tv:color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,silo_tonemap_vt=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,sidedata=mode=delete:type=MASTERING_DISPLAY_METADATA,sidedata=mode=delete:type=CONTENT_LIGHT_LEVEL,sidedata=mode=delete:type=DYNAMIC_HDR_PLUS,sidedata=mode=delete:type=DOVI_RPU_BUFFER,sidedata=mode=delete:type=DOVI_METADATA" \\
+  -c:v h264_videotoolbox -profile:v high -b:v 2000k -maxrate 2000k -bufsize 4000k \\
+  -color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709 -f matroska /dev/null
 
-# Zero-download GPU subtitle burn-in on VideoToolbox IOSurfaces
--vf "silo_tonemap_vt=tonemap=bt2390:format=nv12:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,silo_subtitles_vt=filename='subtitles.mks'"`,
+# GPU text subtitle burn-in on VideoToolbox frames (insert before sidedata=mode=delete)
+silo_subtitles_vt=filename='subtitles.mks':fontsdir='fonts/'`,
   },
   {
-    title: "CPU software SIMD (silo_tonemap on AVX-512 and NEON)",
+    title: "CPU software (silo_tonemap on Linux AVX-512 and Apple Silicon NEON)",
     code: `# 4K HDR to 720p H.264 (use color_trc=arib-std-b67 for HLG, apply_dovi=1 for Dolby Vision Profile 5)
-# Linux AVX-512 runs passed -threads 8 for decode and -threads 16 -filter_threads 16
-ffmpeg -threads 8 -t 5 -i input.mp4 \\
-  -vf "setparams=range=tv:color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,silo_tonemap=tonemap=bt2390:format=yuv420p:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720" \\
-  -threads 16 -filter_threads 16 -c:v libx264 -preset superfast -crf 23 -f null -`,
+# Both Linux AVX-512 and Apple Silicon NEON runs passed -threads 8 for decode and -threads 16 -filter_threads 16.
+ffmpeg -hide_banner -nostdin -y -threads 8 -i input.mp4 -t 5 -an -sn -dn \\
+  -vf "setparams=range=tv:color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,silo_tonemap=tonemap=bt2390:format=yuv420p:p=bt709:t=bt709:m=bt709:r=tv:apply_dovi=0:w=-2:h=720,sidedata=mode=delete:type=MASTERING_DISPLAY_METADATA,sidedata=mode=delete:type=CONTENT_LIGHT_LEVEL,sidedata=mode=delete:type=DYNAMIC_HDR_PLUS,sidedata=mode=delete:type=DOVI_RPU_BUFFER,sidedata=mode=delete:type=DOVI_METADATA" \\
+  -threads 16 -filter_threads 16 -c:v libx264 -preset superfast -crf 23 -pix_fmt yuv420p \\
+  -profile:v high -level 4.1 -x264-params sync-lookahead=0:rc-lookahead=0:sliced-threads=1 \\
+  -color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709 -f matroska /dev/null`,
   },
 ];
 

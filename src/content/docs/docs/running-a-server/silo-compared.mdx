@@ -1,49 +1,48 @@
 ---
 slug: docs/silo-compared
-keywords: ["Emby comparison", "HDR tone mapping benchmark", "PSNR", "SSIM", "libplacebo", "Dolby Vision benchmark", "subtitle burn-in benchmark", "silo-ffmpeg"]
+keywords: ["Silo vs Emby", "Jellyfin comparison", "Quick Sync", "NVENC benchmark", "VideoToolbox benchmark", "HDR transcoding speed", "hardcoded subtitles", "picture quality"]
 questions: ["How does Silo HDR tone mapping compare to Emby?", "How fast is Silo FFmpeg tone mapping on GPU and CPU?", "How close is Silo tone mapping to libplacebo?", "How fast is GPU subtitle burn-in in Silo compared to Emby?"]
 title: Silo Compared
-description: Measured HDR tone-mapping and subtitle burn-in benchmarks comparing Silo FFmpeg against Jellyfin FFmpeg, Homebrew ffmpeg-full, and Emby across four hardware platforms.
+description: Measured HDR tone-mapping and subtitle burn-in benchmarks comparing Silo FFmpeg against Jellyfin FFmpeg, Homebrew ffmpeg-full, and Emby on NVIDIA CUDA, Intel Arc, Apple Silicon, and CPU transcoding.
 ---
 
 import { Code } from '@astrojs/starlight/components';
 import SiloComparedReport from '../../../../components/docs/SiloComparedReport.astro';
 import { filtergraphs, testMedia, testSystems } from '../../../../data/silo-compared.mjs';
 
-This report compares HDR tone mapping and subtitle burn-in in Silo FFmpeg `v8.1.3-silo3`, proposed in [Silo-Server/silo-server#5972](https://github.com/Silo-Server/silo-server/pull/5972), against Silo's earlier FFmpeg builds and Emby Server `4.11.0.22`. Earlier Silo builds used `jellyfin-ffmpeg` on Linux and Homebrew `ffmpeg-full` on macOS. To turn tone mapping on or off for your server, see [Convert HDR for SDR screens](/docs/playback#convert-hdr-for-sdr-screens), which covers **Enable Hardware HDR Tone Mapping** and **Enable Software HDR Tone Mapping** under **Admin > Playback > Settings**.
+This page compares HDR tone mapping and subtitle burn-in in Silo FFmpeg `v8.1.3-silo3` with the FFmpeg builds Silo used before (`jellyfin-ffmpeg` on Linux, Homebrew `ffmpeg-full` on macOS) and with Emby Server `4.11.0.22`. To turn tone mapping on or off on your server, see [Convert HDR for SDR screens](/docs/playback#convert-hdr-for-sdr-screens), which covers **Enable Hardware HDR Tone Mapping** and **Enable Software HDR Tone Mapping** under **Admin > Playback > Settings**.
 
 ## What is compared
 
-Each platform tests three stacks on the same hardware and test clips:
+Each platform runs three FFmpeg builds on the same hardware and test clips:
 
-- Silo `v8.1.3-silo3`: Silo's FFmpeg overlay with fused tone-mapping and downscaling filters (`silo_tonemap_cuda`, `silo_tonemap_opencl`, `silo_tonemap_vt`, and CPU SIMD `silo_tonemap`) and GPU text subtitle filters (`silo_subtitles_cuda` and `silo_subtitles_vt`).
+- Silo `v8.1.3-silo3`: Silo's own FFmpeg build. Its tone-mapping filters (`silo_tonemap_cuda`, `silo_tonemap_opencl`, `silo_tonemap_vt`, and `silo_tonemap` on the CPU) convert HDR to SDR and downscale in a single step, and `silo_subtitles_cuda` and `silo_subtitles_vt` draw text subtitles on the GPU.
 - Silo before: `jellyfin-ffmpeg 8.1.3` on Linux (`tonemap_cuda`, `tonemap_opencl`, and `tonemapx`) and Homebrew `ffmpeg-full 9.0.1` on macOS (`scale_vt` and `tonemap=hable`).
-- Emby `4.11.0.22`: Emby's shipped FFmpeg (`8.0-emby_2026_11_06_r1` on Linux, and Emby's macOS build) using each platform's tone-mapping and subtitle filters.
+- Emby `4.11.0.22`: Emby's shipped FFmpeg (`8.0-emby_2026_11_06_r1` on both Linux and macOS) using each platform's tone-mapping and subtitle filters.
 
-The tests cover four hardware routes: NVIDIA CUDA and NVENC on Linux, Intel Arc QSV and OpenCL on Linux, Apple Silicon VideoToolbox Metal on macOS, and CPU software transcoding on Linux AVX-512 and Apple Silicon NEON.
+The tests cover five platforms: NVIDIA CUDA with NVENC on Linux, Intel Arc with QSV and OpenCL on Linux, Apple Silicon with VideoToolbox and Metal on macOS, and CPU-only transcoding on Linux (AVX-512) and Apple Silicon (NEON).
 
-Two sets of numbers appear for every signal:
+Each HDR format (HDR10, HLG, HDR10+, and Dolby Vision Profile 5) gets two kinds of numbers:
 
-- Speed and host load: full-transcode throughput in frames per second (FPS) when converting 4K HDR to 720p H.264, process CPU percentage, and resident memory (RSS) where measured.
-- Picture agreement: PSNR (in dB) and SSIM (from 0 to 1, where 1.00000 is identical) scored against `libplacebo v7.360.1`. PSNR is logarithmic: +3 dB halves mean squared pixel error (MSE), and +10 dB reduces MSE by 10x.
+- Speed and load: frames per second (FPS) when converting 4K HDR to 720p H.264, the process's CPU use, and its resident memory (RSS) where measured.
+- Picture accuracy: how closely each build's SDR frames match those from `libplacebo v7.360.1`, a high-quality GPU renderer used as the reference. PSNR (peak signal-to-noise ratio, in dB) is higher when the frames are closer: every 3 dB roughly halves mean squared pixel error (MSE), and 10 dB cuts it to a tenth. SSIM (structural similarity) runs from 0 to 1, where 1 means identical.
 
 ## HDR tone mapping results
 
-Select a hardware platform to compare PSNR agreement and 4K-to-720p transcode speed across HDR10, HLG, HDR10+, and Dolby Vision Profile 5, or select **All platforms** to show every platform at once.
+Select a platform to compare picture accuracy and 4K-to-720p transcode speed across HDR10, HLG, HDR10+, and Dolby Vision Profile 5, or select **All platforms** to show every platform at once.
 
 <SiloComparedReport section="tonemap" />
 
-Three platform details explain outliers in the charts:
+A few results need context:
 
-- On HDR10, `silo_tonemap_cuda` and `silo_tonemap_vt` average 52.09 dB and 52.11 dB across all 12 keyframes, while `silo_tonemap_opencl` averages 58.71 dB. On the six natural scenes in the IEC clip (keyframes 0 to 5), CUDA and Metal score 57.44 dB. Keyframes 6 to 11 are flat IEC gray test cards where `libplacebo` uses `R16F` weights and `RGBA16F` framebuffers, which shifts rounding by 0.15 to 0.38 LSB relative to FP32 math and caps FP32 pipelines near 49.9 dB on those cards. `silo_tonemap_opencl` stores intermediate scaled planes in `CL_HALF_FLOAT`, so its rounding matches `libplacebo` on the gray cards without altering the color pipeline.
-- On Intel Arc A310, `v8.1.3-silo3` replaced OpenCL `pow()` calls with `exp2(y * log2(x))` and dropped `-cl-unsafe-math-optimizations` to avoid an Intel IGC 2.34.4 compiler bug that produced flat gray frames.
-- On the same Arc A310 QSV host, Emby `4.11.0.22` hit two QSV failures: `hevc_qsv` returned `get_buffer() failed (-22)` on Dolby Vision Profile 5, and Emby's VPP QSV path returned `device failed (-17)` on HLG. The Arc A310 table reports Emby's working OpenCL VAAPI fallback for Dolby Vision Profile 5 and Emby's OpenCL QSV path for HDR10, HLG, and HDR10+.
+- On HDR10, `silo_tonemap_cuda` and `silo_tonemap_vt` average 52.09 dB and 52.11 dB over all 12 keyframes, and both score 57.44 dB on the first six keyframes, which are natural scenes. The last six are flat gray test cards. `libplacebo` stores its intermediate values at half precision (16-bit floating point), which rounds those flat grays slightly differently from full 32-bit math and caps 32-bit pipelines near 49.9 dB on the cards. `silo_tonemap_opencl` also stores intermediate scaled planes at half precision, so it rounds the same way and averages 58.71 dB across all 12 keyframes.
+- On the Intel Arc A310, the table shows Emby's OpenCL results because two of Emby's QSV paths failed: `hevc_qsv` decoding on Dolby Vision Profile 5 (`get_buffer() failed (-22)`) and Emby's QSV hardware tone-mapping filter on HLG (`device failed (-17)`). For HDR10, HLG, and HDR10+, Emby used QSV decoding with OpenCL tone mapping and QSV encoding. For Dolby Vision Profile 5, the measured Emby run used VAAPI decoding, OpenCL tone mapping, and QSV encoding.
 
 ## Subtitle burn-in results
 
-When a client needs burned-in text subtitles (`.mks` ASS tracks), `silo_subtitles_cuda` and `silo_subtitles_vt` rasterize text with `libass` and composite the active subtitle regions directly onto GPU frames. That avoids downloading every video frame to CPU memory and uploading it back to the GPU. On 1080p SDR60 with NVENC, throughput rises from 479.0 fps to 985.6 fps while host CPU load drops from 224.6% to 69.1%.
+When a client needs text subtitles burned into the picture, Silo FFmpeg can draw them on supported NVIDIA and Apple Silicon GPUs with `silo_subtitles_cuda` and `silo_subtitles_vt`. Each video frame stays on the GPU instead of being copied to the CPU and uploaded back. VideoToolbox uses this path for supported HDR streams and progressive 8-bit SDR; interlaced and 10-bit SDR stay on the CPU. The benchmarks below use ASS subtitle tracks in `.mks` files. On 1080p SDR with NVENC, GPU burn-in raises throughput from 479.0 fps to 985.6 fps and lowers host CPU use from 224.6% to 69.1%.
 
-Intel QSV and VAAPI still burn text subtitles on the CPU through `libass` in `v8.1.3-silo3` because Silo FFmpeg doesn't have an OpenCL GPU subtitle filter yet. Emby's OpenCL QSV GPU overlay runs faster on the Arc A310 subtitle test (263.7 fps vs 145.3 fps).
+On Intel GPUs, Silo FFmpeg draws text subtitles on the CPU through `libass`, so Emby's OpenCL GPU overlay is faster on the Arc A310 test (263.7 fps against 145.3 fps).
 
 <SiloComparedReport section="subtitles" />
 
@@ -54,7 +53,7 @@ The tone-mapping tests run on the same four public 4K HEVC Main 10 clips from Em
 <table>
   <thead>
     <tr>
-      <th scope="col">Signal</th>
+      <th scope="col">HDR format</th>
       <th scope="col">Clip and filename</th>
       <th scope="col">Format and color</th>
       <th scope="col">Duration and size</th>
@@ -87,9 +86,9 @@ The tone-mapping tests run on the same four public 4K HEVC Main 10 clips from Em
 
 Each speed test runs one warmup transcode followed by three timed runs and reports the median FPS and CPU percentage. GPU tone-mapping tests and all ASS subtitle burn-in tests transcode 10 seconds of media; CPU software tone-mapping tests transcode 5 seconds. Every 4K run scales output to 720p H.264 using the platform encoder flags listed in each hardware panel above.
 
-Quality tests extract 12 evenly spaced keyframes at 1280x720 and score them against `libplacebo v7.360.1` using `bt.2390`, `gamut_mode=perceptual`, `peak_detect=0`, `dithering=none`, and `contrast_recovery=0`. During live server playback, Silo also appends `sidedata=mode=delete` stages to strip HDR mastering and Dolby Vision side data from the converted SDR frames.
+Quality tests extract 12 evenly spaced keyframes at 1280x720 and score them against `libplacebo v7.360.1` (`bt.2390`, `gamut_mode=perceptual`, `peak_detect=0`, `dithering=none`, `contrast_recovery=0`), rendered with Jellyfin FFmpeg `8.1.3` because its `libplacebo` build includes Dolby Vision Profile 5 reshaping. Silo also strips HDR metadata (mastering display, content light level, HDR10+, and Dolby Vision) from the converted SDR frames so players don't treat them as HDR.
 
-Expand a backend to inspect the filtergraphs and encoder flags used for Silo `v8.1.3-silo3` and the `libplacebo` reference.
+Expand a platform to inspect the recorded filtergraphs and encoder flags used for Silo `v8.1.3-silo3` and the `libplacebo` reference (with placeholder filenames).
 
 {filtergraphs.map((fg) => (
   <details>
@@ -125,5 +124,5 @@ Expand a backend to inspect the filtergraphs and encoder flags used for Silo `v8
 
 - Plex Transcoder, AMD VAAPI and AMF, Windows DXVA2 and D3D11, and pre-Gen12 Intel Media SDK GPUs weren't tested.
 - Every speed figure measures one stream from decode through H.264 encode. Multi-stream concurrency saturation wasn't tested.
-- The 1080p SDR CUDA subtitle run and both Apple VideoToolbox subtitle runs were timed on `v8.1.3-silo2`, where `silo_subtitles_cuda` and `silo_subtitles_vt` match `v8.1.3-silo3` line for line. The RTX 5080 HDR10 subtitle run and Intel Arc A310 QSV HDR10 subtitle run were measured on `v8.1.3-silo3`.
-- On Apple Silicon CPU NEON, HDR10+ speed wasn't timed for Homebrew `ffmpeg-full` or Emby `4.11.0.22`; those rows include PSNR agreement on the same keyframes and mark speed as not timed.
+- The 1080p SDR CUDA subtitle run and both Apple VideoToolbox subtitle runs were timed on `v8.1.3-silo2`. `silo_subtitles_cuda` and `silo_subtitles_vt` match `v8.1.3-silo3` line for line, though the HDR10 VideoToolbox subtitle run also exercised `v8.1.3-silo2`'s `silo_tonemap_vt`. The RTX 5080 HDR10 subtitle run and Intel Arc A310 QSV HDR10 subtitle run were measured on `v8.1.3-silo3`.
+- On Apple Silicon CPU NEON, HDR10+ speed wasn't timed for Homebrew `ffmpeg-full` or Emby `4.11.0.22`; those rows include PSNR and SSIM accuracy on the same keyframes and mark speed as not timed.
