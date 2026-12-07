@@ -76,6 +76,7 @@ export const sidebar = [
         "docs/plugins",
         "docs/provision-plugins",
         "docs/playback",
+        "docs/silo-compared",
         "docs/transcode-nodes",
         "docs/node-status",
         "docs/subtitle-providers",
