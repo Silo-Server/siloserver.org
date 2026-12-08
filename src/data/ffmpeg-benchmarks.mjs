@@ -1,4 +1,4 @@
-// Structured benchmark data for the Silo Compared documentation report.
+// Structured benchmark data for the Silo FFmpeg tone-mapping and subtitle report.
 // Every figure here comes from measured runs against libplacebo v7.360.1 and
 // full 4K-to-720p H.264 transcodes (plus 1080p SDR subtitle workloads).
 

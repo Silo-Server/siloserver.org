@@ -71,7 +71,8 @@ export default defineConfig({
       customCss: ["./src/styles/docs.css"],
       plugins: [
         // Fails the build on broken internal links or anchors in docs pages.
-        // /news pages are custom Astro routes checked by scripts/test-news-structure.mjs.
+        // /news pages are custom Astro routes checked against built HTML and
+        // anchors by scripts/check-news-links.mjs.
         starlightLinksValidator({
           errorOnRelativeLinks: false,
           exclude: ["/news", "/news/*"],

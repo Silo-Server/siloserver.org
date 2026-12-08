@@ -10,7 +10,7 @@ import {
   testMedia,
   testSystems,
   tonemapPlatforms,
-} from "../../data/silo-compared.mjs";
+} from "../../data/ffmpeg-benchmarks.mjs";
 
 interface Props {
   section: "tonemap" | "subtitles" | "media" | "systems";
@@ -684,7 +684,7 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
 )}
 
 <script>
-  function initSiloComparedTabs() {
+  function initBenchmarkTabs() {
     const roots = document.querySelectorAll<HTMLElement>("[data-sc-tabs]");
     roots.forEach((root) => {
       if (root.dataset.scReady === "true") return;
@@ -762,7 +762,7 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
     });
   }
 
-  initSiloComparedTabs();
+  initBenchmarkTabs();
 </script>
 
 <style>
@@ -814,6 +814,10 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
     justify-content: space-between;
     gap: 0.5rem;
     margin-bottom: 1rem;
+  }
+
+  .sc-controls[hidden] {
+    display: none;
   }
 
   .sc-tablist {

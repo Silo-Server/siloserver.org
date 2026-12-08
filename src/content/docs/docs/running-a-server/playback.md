@@ -102,7 +102,7 @@ When a device can't show HDR, Silo converts HDR video to SDR while transcoding. 
 
 With both on, Silo uses the GPU when it can and the CPU otherwise. With both off, Silo doesn't convert HDR video: an HDR title plays only on devices that can play it as it is, and downloads of it use **Original**.
 
-For measured tone-mapping speed and accuracy across GPUs and CPUs, see [Silo Compared](/news/silo-compared).
+For measured tone-mapping speed and accuracy across GPUs and CPUs, see our [Silo FFmpeg benchmarks](/news/silo-ffmpeg-benchmarks).
 
 ## Limit how far ahead Silo converts
 
