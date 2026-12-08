@@ -102,6 +102,8 @@ When a device can't show HDR, Silo converts HDR video to SDR while transcoding. 
 
 With both on, Silo uses the GPU when it can and the CPU otherwise. With both off, Silo doesn't convert HDR video: an HDR title plays only on devices that can play it as it is, and downloads of it use **Original**.
 
+For measured tone-mapping speed and accuracy across GPUs and CPUs, see [Silo Compared](/news/silo-compared).
+
 ## Limit how far ahead Silo converts
 
 **Throttle transcoding**, under **Transcoding** on **Admin > Playback > Settings**, pauses a conversion once it is far enough ahead of the client and resumes it as the client catches up. This saves CPU, GPU, and disk space when someone pauses or stops watching. It's on by default. **Buffer ahead**, which appears while throttling is on, sets how far ahead Silo converts, 300 seconds by default and at least 60.

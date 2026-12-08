@@ -1,4 +1,5 @@
 import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
 import { docsLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
 import { z } from "astro/zod";
@@ -25,5 +26,18 @@ export const collections = {
       }).strict().refine(value => Object.values(value).some(Boolean),
         'Provide at least one version requirement').optional(),
     }) }),
+  }),
+  news: defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/news" }),
+    schema: z.object({
+      title: z.string().trim().min(1),
+      description: z.string().trim().min(1),
+      date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
+      category: z.enum(["Announcement", "Release", "Engineering", "Benchmarks"]).optional(),
+      author: z.string().trim().min(1).optional(),
+      discussionUrl: z.string().url().optional(),
+      draft: z.boolean().default(false),
+    }),
   }),
 };
