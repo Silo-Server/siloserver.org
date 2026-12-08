@@ -50,7 +50,7 @@ On Intel GPUs, Silo FFmpeg draws text subtitles on the CPU through `libass`, so 
 
 ## Test media
 
-The tone-mapping tests run on the same four public 4K HEVC Main 10 clips from Emby's published comparisons.
+The tone-mapping tests run on the same four public 4K HEVC Main 10 clips used in [Emby Compared](https://emby.media/compared/).
 
 <FfmpegBenchmarksReport section="media" />
 
@@ -79,3 +79,9 @@ Open a platform to see the exact filtergraphs and encoder flags used for Silo `v
 - Every speed figure measures one stream from decode through H.264 encode. We didn't test multiple concurrent streams.
 - The 1080p SDR CUDA subtitle run and both Apple VideoToolbox subtitle runs were timed on `v8.1.3-silo2`. `silo_subtitles_cuda` and `silo_subtitles_vt` match `v8.1.3-silo3` line for line, though the HDR10 VideoToolbox subtitle run also exercised `v8.1.3-silo2`'s `silo_tonemap_vt`. The RTX 5080 HDR10 subtitle run and Intel Arc A310 QSV HDR10 subtitle run were measured on `v8.1.3-silo3`.
 - On Apple Silicon CPU NEON, we didn't time HDR10+ speed for Homebrew `ffmpeg-full` or Emby `4.11.0.22`; those rows still report PSNR and SSIM on the same keyframes.
+
+## Credits
+
+Thanks to Emby for [Emby Compared](https://emby.media/compared/). Their published tone-mapping and subtitle burn-in comparisons inspired both the single-pass tone-mapping and GPU subtitle work in Silo FFmpeg and the benchmark format here, and we reused their four public 4K HDR test clips so the numbers can be compared on the same footage.
+
+Silo FFmpeg's filters are an independent implementation built on [jellyfin-ffmpeg](https://github.com/jellyfin/jellyfin-ffmpeg) and [FFmpeg](https://ffmpeg.org), with HDR color science adapted from [libplacebo](https://code.videolan.org/videolan/libplacebo). Source and license details are in the [silo-ffmpeg repository](https://github.com/Silo-Server/silo-ffmpeg).
