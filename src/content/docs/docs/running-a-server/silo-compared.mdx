@@ -8,7 +8,7 @@ description: Measured HDR tone-mapping and subtitle burn-in benchmarks comparing
 
 import { Code } from '@astrojs/starlight/components';
 import SiloComparedReport from '../../../../components/docs/SiloComparedReport.astro';
-import { filtergraphs, testMedia, testSystems } from '../../../../data/silo-compared.mjs';
+import { filtergraphs } from '../../../../data/silo-compared.mjs';
 
 This page compares HDR tone mapping and subtitle burn-in in Silo FFmpeg `v8.1.3-silo3` with the FFmpeg builds Silo used before (`jellyfin-ffmpeg` on Linux, Homebrew `ffmpeg-full` on macOS) and with Emby Server `4.11.0.22`. To turn tone mapping on or off on your server, see [Convert HDR for SDR screens](/docs/playback#convert-hdr-for-sdr-screens), which covers **Enable Hardware HDR Tone Mapping** and **Enable Software HDR Tone Mapping** under **Admin > Playback > Settings**.
 
@@ -50,37 +50,7 @@ On Intel GPUs, Silo FFmpeg draws text subtitles on the CPU through `libass`, so 
 
 The tone-mapping tests run on the same four public 4K HEVC Main 10 clips from Emby's published comparisons.
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">HDR format</th>
-      <th scope="col">Clip and filename</th>
-      <th scope="col">Format and color</th>
-      <th scope="col">Duration and size</th>
-      <th scope="col">Keyframes scored</th>
-    </tr>
-  </thead>
-  <tbody>
-    {testMedia.map((item) => (
-      <tr>
-        <th scope="row">{item.signal}</th>
-        <td>
-          {item.clip}<br />
-          <code>{item.file}</code>
-        </td>
-        <td>
-          {item.format}<br />
-          {item.color}
-        </td>
-        <td>{item.size}</td>
-        <td>
-          Linux / Arc: <code>[{item.linuxKeyframes}]</code><br />
-          macOS: <code>[{item.macosKeyframes}]</code>
-        </td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+<SiloComparedReport section="media" />
 
 ## How performance and quality were measured
 
@@ -99,26 +69,7 @@ Expand a platform to inspect the recorded filtergraphs and encoder flags used fo
 
 ## Test systems and builds
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">Environment</th>
-      <th scope="col">Hardware</th>
-      <th scope="col">Drivers and runtimes</th>
-      <th scope="col">FFmpeg and reference builds</th>
-    </tr>
-  </thead>
-  <tbody>
-    {testSystems.map((sys) => (
-      <tr>
-        <th scope="row">{sys.environment}</th>
-        <td>{sys.hardware}</td>
-        <td>{sys.drivers}</td>
-        <td>{sys.builds}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+<SiloComparedReport section="systems" />
 
 ## Scope and limits
 

@@ -7,11 +7,13 @@ import {
   formatRss,
   stackLegend,
   subtitleBenchmarks,
+  testMedia,
+  testSystems,
   tonemapPlatforms,
 } from "../../data/silo-compared.mjs";
 
 interface Props {
-  section: "tonemap" | "subtitles";
+  section: "tonemap" | "subtitles" | "media" | "systems";
 }
 
 const { section } = Astro.props;
@@ -610,6 +612,77 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
   </div>
 )}
 
+{section === "media" && (
+  <div class="sc-report sc-report--table-only not-content">
+    <div class="sc-table-wrap" tabindex="0" role="region" aria-label="Test media clips and scored keyframes">
+      <table class="sc-table sc-table--media">
+        <thead>
+          <tr>
+            <th scope="col">HDR format</th>
+            <th scope="col">Clip and filename</th>
+            <th scope="col">Format and color</th>
+            <th scope="col">Duration and size</th>
+            <th scope="col">Keyframes scored</th>
+          </tr>
+        </thead>
+        <tbody>
+          {testMedia.map((item) => (
+            <tr>
+              <th scope="row" class="sc-cell-signal">{item.signal}</th>
+              <td>
+                <div class="sc-cell-stack">
+                  <span class="sc-cell-title">{item.clip}</span>
+                  <code class="sc-inline-code">{item.file}</code>
+                </div>
+              </td>
+              <td>
+                <div class="sc-cell-stack">
+                  <span>{item.format}</span>
+                  <span class="sc-cell-note">{item.color}</span>
+                </div>
+              </td>
+              <td class="sc-cell-nowrap">{item.size}</td>
+              <td>
+                <div class="sc-cell-stack sc-keyframes">
+                  <span><span class="sc-kf-label">Linux / Arc:</span> <code class="sc-inline-code">[{item.linuxKeyframes}]</code></span>
+                  <span><span class="sc-kf-label">macOS:</span> <code class="sc-inline-code">[{item.macosKeyframes}]</code></span>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+{section === "systems" && (
+  <div class="sc-report sc-report--table-only not-content">
+    <div class="sc-table-wrap" tabindex="0" role="region" aria-label="Test systems, drivers, and FFmpeg builds">
+      <table class="sc-table sc-table--systems">
+        <thead>
+          <tr>
+            <th scope="col">Environment</th>
+            <th scope="col">Hardware</th>
+            <th scope="col">Drivers and runtimes</th>
+            <th scope="col">FFmpeg and reference builds</th>
+          </tr>
+        </thead>
+        <tbody>
+          {testSystems.map((sys) => (
+            <tr>
+              <th scope="row" class="sc-cell-env">{sys.environment}</th>
+              <td>{sys.hardware}</td>
+              <td>{sys.drivers}</td>
+              <td>{sys.builds}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
 <script>
   function initSiloComparedTabs() {
     const roots = document.querySelectorAll<HTMLElement>("[data-sc-tabs]");
@@ -693,10 +766,29 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
 </script>
 
 <style>
+  /* Widen Starlight's content column on the Silo Compared page only so wide
+     benchmark charts and tables render cleanly without cramped wrapping. */
+  @media (min-width: 50rem) {
+    :global(:root:has(.sc-report)) {
+      --sl-content-width: min(68rem, calc(100vw - var(--sl-sidebar-width) - 3rem));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    :global(:root:has(.sc-report)) {
+      --sl-content-width: clamp(45rem, calc(100vw - 32rem), 68rem);
+    }
+  }
+
   .sc-report {
+    container-type: inline-size;
     margin-block: 1.5rem 2rem;
     font-family: var(--sl-font);
     color: var(--sl-color-gray-2);
+  }
+
+  .sc-report--table-only {
+    margin-block: 1rem 1.75rem;
   }
 
   /* ---- Platform switcher ---- */
@@ -829,10 +921,16 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
 
   /* ---- Charts ---- */
   .sc-charts {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin-bottom: 1rem;
+  }
+
+  @container (min-width: 54rem) {
+    .sc-charts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .sc-card {
@@ -1070,6 +1168,53 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
 
   .sc-table--compact {
     min-width: 30rem;
+  }
+
+  .sc-table--media {
+    min-width: 54rem;
+  }
+
+  .sc-table--systems {
+    min-width: 48rem;
+  }
+
+  .sc-cell-title,
+  .sc-cell-env {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .sc-cell-env {
+    min-width: 11rem;
+  }
+
+  .sc-cell-nowrap {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--sl-color-gray-1);
+  }
+
+  .sc-inline-code {
+    display: inline-block;
+    width: fit-content;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.28rem;
+    padding: 0.08rem 0.35rem;
+    background-color: var(--sl-color-bg-inline-code);
+    font-family: var(--sl-font-mono);
+    font-size: 0.9em;
+    color: var(--sl-color-gray-1);
+    overflow-wrap: anywhere;
+  }
+
+  .sc-keyframes {
+    gap: 0.3rem;
+  }
+
+  .sc-kf-label {
+    color: var(--sl-color-gray-3);
+    font-weight: 600;
   }
 
   .sc-table th,
