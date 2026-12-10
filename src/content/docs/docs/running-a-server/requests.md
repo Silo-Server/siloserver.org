@@ -19,6 +19,8 @@ Requests let people ask for movies or series that your server doesn't have. Appr
 
 These are server-wide defaults. An [access group](/docs/manage-access) can set its own approval rule and limit, and its members can't request at all if **Allow media requests** is off for the group. To change the approval rule or limit for one account, open **Admin > Users**, select the account, open **Access & limits**, and choose **Edit** in the **Requests** section. To stop just that account from requesting, set **Can request media** to **Custom** and choose **No**. When someone can't request a title, check the account's **Can request media**, its access group, and the request limit.
 
+To show requested titles on Home once they're in your libraries, add the **Your requests** or **Recently requested** row in [Curate the home screen](/docs/home-sections#add-a-row).
+
 ## Review a request
 
 Review requests in the web app. The phone, tablet, and TV apps don't have approval controls, even for admins.

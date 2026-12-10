@@ -135,7 +135,9 @@ library page. Changes save as you go.
 
 - Turn a row's switch off to hide it, or drag rows into a new order.
 - Choose **Add row** to add your own row, for example one of your
-  [collections](/docs/collections).
+  [collections](/docs/collections). When your server has
+  [requests](/docs/requests) on, **Your requests** shows the titles you asked
+  for once they're in your library.
 - In a row's action menu, **Edit row…** renames it, and **Use the original
   name** undoes a rename.
 - Under **More**, **Export layout** saves your rows for every page to a file,
