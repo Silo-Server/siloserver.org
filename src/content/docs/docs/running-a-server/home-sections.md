@@ -28,7 +28,7 @@ Two rows show requested titles once they're available. **Your requests**, under 
 
 ### Build a row from a Sonarr or Radarr tag
 
-Silo reads the tags in a title's [NFO file](/docs/local-metadata) as its keywords, so a smart row can follow a Sonarr or Radarr tag. In Sonarr, turn on **Series Metadata**, or in Radarr **Movie Metadata**, under the **Kodi (XBMC) / Emby** metadata settings, so they write NFO files with the tags. Silo reads NFO files unless **Local metadata (NFO + artwork)** is off for the library. To show the titles with one tag:
+Silo reads the tags in a title's [NFO file](/docs/local-metadata) as its keywords, so a smart row can follow a Sonarr or Radarr tag. In Sonarr or Radarr, open **Settings > Metadata**, choose **Kodi (XBMC) / Emby**, turn on **Enable** (it's off by default), and check **Series Metadata** in Sonarr or **Movie Metadata** in Radarr, so they write NFO files with the tags. Silo reads NFO files unless **Local metadata (NFO + artwork)** is off for the library. To show the titles with one tag:
 
 1. In **Add row**, choose **Smart row** under **Collections & smart rows**.
 2. Choose **Add rule**, pick **Keyword** and **is**, and type the tag, for example `4k-remux`. Case doesn't matter, but the tag has to match the whole keyword.
