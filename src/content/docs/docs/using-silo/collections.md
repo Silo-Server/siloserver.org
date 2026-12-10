@@ -52,6 +52,10 @@ as you go. Under **Order**, choose how it's sorted and, if you want a cap,
 **Max titles**. When it shows **episodes**, **Title** becomes **Episode title**,
 and **Show title** matches each episode's show.
 
+**Keyword** takes text you type. It matches a title when one of its keywords
+is exactly that text, ignoring case: `heist` finds a title with the keyword
+`Heist`, but not one with only `heist movie`.
+
 A smart collection keeps itself up to date: titles added to your libraries
 later join it when they match. You can create it even if nothing matches yet.
 
