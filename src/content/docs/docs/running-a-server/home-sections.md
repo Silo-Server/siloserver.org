@@ -1,7 +1,7 @@
 ---
 slug: docs/home-sections
-keywords: ["homepage", "front page", "carousel", "featured banner", "spotlight", "hubs", "home layout", "rearrange rows", "Sonarr tag", "Radarr tag", "requested movies"]
-questions: ["How do I change the rows on the main page?", "How do I add a trending row for everyone?", "Why is the critically acclaimed row empty?", "Can next episodes get their own row?"]
+keywords: ["homepage", "front page", "carousel", "featured banner", "spotlight", "hubs", "home layout", "rearrange rows", "requested movies"]
+questions: ["How do I change the rows on the main page?", "How do I add a trending row for everyone?", "Why is the critically acclaimed row empty?", "Can next episodes get their own row?", "Can I make a row from a Sonarr or Radarr tag?"]
 title: Curate the home screen
 description: Add and arrange the rows everyone sees on Home and library pages.
 ---
@@ -24,17 +24,17 @@ To show a collection as a row, you can also start from the collection: see **Row
 
 **Trending worldwide** shows what's trending on TMDB, but only titles already in your libraries. Use **Period** to choose **Today** or **This week**, and **Show** to choose **Both**, **Movies**, or **TV shows**. **Both** is the default. A **Movies** or **TV shows** row picks from the same trending list as a **Both** row, so it can show fewer titles than a [TMDB chart](/docs/manage-collections#follow-a-list-with-a-synced-list) synced list set to movies or TV shows.
 
-Two rows show titles people asked for through [requests](/docs/manage-requests), once those titles are in your libraries. **Your requests**, under **Keep watching**, shows each profile the titles it requested, so you add it once and every profile sees its own. A profile with no requests in your libraries yet gets no row. **Recently requested**, under **What's new**, shows everyone's requests without saying who asked. Both show only titles the viewer can open. While requests are off, **Add row** doesn't offer them and Home leaves them out.
+Two rows show requested titles once they're available. **Your requests**, under **Keep watching**, shows each profile its own [requests](/docs/manage-requests), so one row covers every profile; a profile sees it once one of its requests is available. **Recently requested**, under **What's new**, shows recent requests from anyone without saying who asked. A season request counts once every requested season is available. Neither row shows a title the viewer's library access or profile restrictions hide. While requests are off, **Add row** doesn't offer them and existing ones don't appear.
 
 ### Build a row from a Sonarr or Radarr tag
 
-Sonarr and Radarr write their tags into each title's NFO file when their Kodi metadata is on, and Silo reads those tags as the title's keywords. To show the titles with one tag:
+Silo reads the tags in a title's [NFO file](/docs/local-metadata) as its keywords, so a smart row can follow a Sonarr or Radarr tag. In Sonarr, turn on **Series Metadata**, or in Radarr **Movie Metadata**, under the **Kodi (XBMC) / Emby** metadata settings, so they write NFO files with the tags. Silo reads NFO files unless **Local metadata (NFO + artwork)** is off for the library. To show the titles with one tag:
 
 1. In **Add row**, choose **Smart row** under **Collections & smart rows**.
-2. Add a rule with **Keyword**, **is**, and the tag, for example `4k-remux`. Matching ignores case, but the whole keyword has to match.
+2. Choose **Add rule**, pick **Keyword** and **is**, and type the tag, for example `4k-remux`. Case doesn't matter, but the tag has to match the whole keyword.
 3. Check the preview, then choose **Add row**.
 
-Keywords from metadata providers match too. If a tag you added later doesn't show up, [refresh that title's metadata](/docs/metadata#refresh-metadata). A [smart collection](/docs/manage-collections#create-a-collection) takes the same rule.
+When a title's NFO lists tags, those replace the keywords from its metadata provider; titles without NFO tags match on the provider's keywords. A tag added to an NFO later shows once Silo applies the changed NFO, as in [When changes don't appear](/docs/local-metadata#when-changes-dont-appear). A [smart collection](/docs/manage-collections#create-a-collection) takes the same rule.
 
 ## Change the order or turn a row off
 
