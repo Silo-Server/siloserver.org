@@ -34,7 +34,7 @@ A draining transcode node also has a line under its address that counts the work
 
 A transcode node that maps [library folders](/docs/transcode-nodes#choose-a-nodes-source-access) shows a warning under its address whenever a mapped folder can't be used:
 
-- **Library folder missing on this node:** (or **N library folders missing on this node:**) lists node paths the node can't find, usually an unmounted share, a share that stopped answering, or a Mac waiting for someone to allow a network volume prompt.
+- **Library folder missing on this node:** (or **N library folders missing on this node:**) lists node paths the node can't find, usually an unmounted share, a share that stopped answering, or a Mac whose network volume prompt nobody has answered yet.
 - **Library folder this node may not read:** (or **N library folders this node may not read:**) lists node paths the node sees but can't open. Fix the folder's permissions, or on a Mac allow `silo` under **Network Volumes** in **System Settings > Privacy & Security > Files & Folders**.
 
 Until a folder is readable again, jobs for files in it run on another node or the main server if **Routing** allows. The node's edit form repeats the warning under each affected row in **Library folders on this node**.

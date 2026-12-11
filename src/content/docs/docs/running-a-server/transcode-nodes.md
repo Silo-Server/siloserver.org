@@ -19,7 +19,7 @@ Transcode nodes only talk to the main server and proxy nodes, so they need no pu
 
 ## Prepare the node
 
-To use an Apple Silicon Mac as a transcode node, either alongside Docker Desktop or for a server on another machine, follow [Convert video with the Mac's hardware](/docs/mac#convert-video-with-the-macs-hardware) instead.
+To use an Apple Silicon Mac as a transcode node, follow [Convert video with the Mac's hardware](/docs/mac#convert-video-with-the-macs-hardware) instead.
 
 On the node's host, use the server repository's [`docker-compose.yml`](https://github.com/Silo-Server/silo-server/blob/main/docker-compose.yml) with the node's settings in `.env`; the node section of the repository's `.env.example` lists them. In these modes the container starts none of its bundled services.
 
@@ -91,7 +91,7 @@ If a node with **Library mount on the node** mounts your library at a different 
 2. Enter the server's path in **Folder on the server**, such as `/mnt/media`, and the node's path in **Same folder on this node**, such as `/Volumes/media`.
 3. Select **Save**.
 
-Up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
+You can map up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
 
 With **Library mount on the node**, mount the same library files the main server sees. Before starting a job, the node checks that it can open the file at the expected path (the server's path or its mapped folder) and that its size matches the server's copy; modification times can differ across mounts. If either check fails, the node refuses that job, and Silo converts it on another node or the main server if **Routing** allows.
 
