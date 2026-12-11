@@ -186,10 +186,11 @@ that collection for the profile. In the web app, from the primary profile:
 3. Tick each profile that should see the collection, or untick one to stop
    allowing it. Each change saves right away.
 
-The profile then sees these titles in search and on its library pages, as
-well as in the collection. Titles added to the collection later
-are allowed too, and titles removed from it stop being allowed. In a smart collection, newly matching titles are allowed
-after the next library scan, or otherwise within about an hour.
+Each ticked profile then sees the collection's titles in search and on its
+library pages, not only in the collection. Titles added to the collection
+later are allowed too, and titles removed from it stop being allowed. In a
+smart collection, newly matching titles are allowed after the next library
+scan, or otherwise within about an hour.
 
 An allowance lifts only the rating and advisory-age limits. Titles in a
 library the profile can't use stay hidden. The allowance pauses while the
