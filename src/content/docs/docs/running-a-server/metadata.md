@@ -114,15 +114,15 @@ Each episode metadata provider offers only the one still it has for the episode,
 
 A season's backdrop comes from a metadata provider that has backdrops for seasons, or from one you apply. The season page shows it in place of the series backdrop, and so do the Continue Watching and Next Up cards for the season's episodes.
 
-While a season's backdrop isn't locked, a **Quick Refresh** of the series or of that season, or a new match from **Match Item**, replaces it with the provider's. When no provider has one, Silo removes it and the season shows the series backdrop. A refresh that only fills in missing details leaves a stored season backdrop alone.
+While a season's backdrop isn't locked, a **Quick Refresh** of the series or of that season, or a new match from **Match Item**, replaces it with the provider's. When no provider has one, Silo removes it and the season shows the series backdrop. A refresh that only fills in missing details leaves a stored season backdrop alone, and so does a refresh that can't reach a season provider.
 
 ### Remove a season backdrop
 
 1. In **Edit Metadata** on the series, open the **Artwork** tab and find the season's backdrop: the row with the season's name and **Backdrop**.
-2. Select the lock icon on that row to unlock it. If the icon can't be changed, **Lock all artwork** is on. Choose **Unlock all artwork** first, and lock any other image you want to keep, since the refresh can replace every image that isn't locked on its own.
+2. If the lock icon on that row shows it's locked, select the icon to unlock it. If the icon can't be changed, **Lock all artwork** is on. Choose **Unlock all artwork** first, and lock any other image you want to keep, since the refresh can replace every image that isn't locked on its own.
 3. Select **Refresh metadata**, the circular arrow at the top of the editor.
 
-Afterward the season shows its provider's backdrop if there is one, or the series backdrop. The same steps clear a season backdrop left over from a wrong match. Edits you've locked on the series stay.
+Afterward the season shows its provider's backdrop if there is one, or the series backdrop. If a provider couldn't be reached, the old backdrop stays; refresh again later. The same steps clear a season backdrop left over from a wrong match. Edits you've locked on the series stay.
 
 ## Refresh metadata
 
