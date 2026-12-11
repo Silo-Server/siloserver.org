@@ -392,48 +392,7 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   </ul>
   <p>
     Roku does not ask users to grant app permissions, so Silo for Roku
-    requests none. It uses the local network as follows:
-  </p>
-  <ul>
-    <li>
-      <strong>Finding servers</strong> — while the server address screen is
-      open, it asks devices on your local network whether they are Silo
-      servers (a multicast DNS query for <code>_silo._tcp</code>). It then asks
-      each server it finds at a private or link-local address for its server
-      ID and name. These checks send no sign-in details.
-    </li>
-    <li>
-      <strong>Setting up from a phone</strong> — while the server address
-      screen is open, or while the sign-in screen is open and you are signed
-      out, it advertises itself (<code>_silopair-roku._tcp</code>) so a Silo
-      phone app on the same network can set it up. The advertisement includes
-      the Roku's device name, the app's installation ID, and, on the sign-in
-      screen, the Silo server's identifier. A phone that connects receives
-      the same details and can propose a server and account name. The app
-      asks you on the TV before it acts on that proposal; if you allow it,
-      the app sends the phone the sign-in codes to confirm and the result of
-      each sign-in. One approval can cover several sign-ins in that setup
-      session.
-    </li>
-    <li>
-      <strong>Remote control</strong> — while signed in, it advertises itself
-      (<code>_silocast-roku._tcp</code>) so Silo phone apps can control
-      playback. The advertisement includes the Roku's device name, the app's
-      installation ID, the Silo server's address and identifier, and whether
-      something is playing. The app accepts connections only from private,
-      link-local, or loopback addresses. A device that connects and says it
-      uses the same Silo server receives what is playing: the title, the next
-      episode's title when there is one, the position and duration, the audio
-      and subtitle tracks, and the identifiers Silo uses for the title and
-      playback session. The app cannot confirm that the device is a Silo app.
-      When a device asks to take over playback, the app may also tell it the
-      name of the profile that is watching and of the device controlling
-      playback.
-    </li>
-  </ul>
-  <p>
-    Any device on the same local network can see these advertisements. In
-    the released app, these local connections are not encrypted.
+    requests none.
   </p>
   <p>
     The apps do not request location, contacts, camera, or microphone access
