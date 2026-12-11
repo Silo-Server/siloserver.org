@@ -212,8 +212,8 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     remain on the device for review until you choose what to do with them.
     A report is not sent to the Silo-managed
     collector unless you explicitly select <strong>Send</strong>. Hosted
-    diagnostics are never uploaded automatically. Except in Silo for Roku,
-    they are not available to child profiles.
+    diagnostics are never uploaded automatically and are not available to
+    child profiles.
   </p>
 
   <h3>Silo-managed diagnostics</h3>
@@ -266,7 +266,8 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     You may instead choose the diagnostics endpoint on your active self-hosted
     Silo server. Those reports go to that server, not to the Silo-managed
     collector. Access, security, retention, and deletion are controlled by the
-    server operator.
+    server operator. Child profiles can send reports to this destination
+    only.
   </p>
 
   <h3>Diagnostics in Silo for Roku</h3>
@@ -285,9 +286,11 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
       closure again.
     </li>
     <li>
-      Reports always go to the Silo-managed collector, from any profile,
-      including a child profile. Silo for Roku cannot send diagnostics to your
-      own server.
+      Reports always go to the Silo-managed collector. Silo for Roku cannot
+      send diagnostics to your own server, so child profiles cannot send
+      reports at all: they see no <strong>Send Diagnostics Now</strong> and
+      no prompt after an unexpected closure, and a closure on a child profile
+      is not offered for reporting on another profile.
     </li>
     <li>
       Besides the items listed above, a Roku report includes the Roku's
@@ -439,9 +442,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   <p>
     The apps are general-audience tools for accessing a media server and are
     not directed at children. Hosted diagnostic capture and upload are
-    disabled for child profiles, except in Silo for Roku, where any profile
-    can send a report (see Section 5). Silo does not
-    use data from any user for advertising or tracking.
+    disabled for child profiles in every app. A child profile can send
+    diagnostic reports only to its own Silo server, in the apps that offer
+    that destination (see Section 5). Silo does not use data from any user
+    for advertising or tracking.
   </p>
 
   <h2>11. This website</h2>
