@@ -44,6 +44,8 @@ Genre shelves and TMDB franchise collections come from [starter packs](#add-a-st
 
 **Admin > Libraries > Collections** opens on **List**, which shows every collection. Choose a library at the top, search, or filter by **Type**. A row's switch shows or hides the collection on its libraries' **Collections** tabs. Select a row to edit the collection, or open its action menu to **Sync now**, add it to Home or a library page, or delete it.
 
+When you're on your primary profile and another profile on your account has a rating or advisory-age limit, the action menu of a collection shown on its tabs also has **Allow for…**. It lets that profile watch the collection's titles above its limit, as described in [Allow a server collection above a profile's limit](/docs/profiles#allow-a-server-collection-above-a-profiles-limit). Other accounts' primary profiles can do the same for their own profiles from **Collections**. Hiding a collection from its tabs pauses every allowance for it until you show it again.
+
 To change several at once, open **More**, choose **Select collections**, and tick up to 100. The bar at the bottom syncs the selected lists, or has **Show on tabs**, **Hide from tabs**, and **Delete…**. Syncing skips manual and smart collections.
 
 ## Arrange shelves
