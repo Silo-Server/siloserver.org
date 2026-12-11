@@ -66,6 +66,8 @@ Audiobooks use the same `MEDIA_ROOT` mount as movies and series, so you don't ne
 
 The first-party audiobook metadata plugin can add covers and book details. Install and configure it under **Admin > Integrations > Plugins**, then select it in the library's provider list. An accurate ASIN tag improves matching with providers that use it.
 
+ASINs differ between Audible stores, and the plugin looks books up in the United States store unless you pick another one. If your books come from another store, such as audible.co.uk, open the plugin's page, choose that store under **Audible store**, and select **Save Audible store**. Books that already matched keep their details. To try the unmatched ones again, choose **Rescan Metadata** from the library's **⋯** menu in **Admin > Libraries**, then **Refresh All Metadata**.
+
 A provider match doesn't change chapter order. Fix that in the filenames or embedded chapters.
 
 ## Playback
