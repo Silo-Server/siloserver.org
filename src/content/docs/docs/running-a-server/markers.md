@@ -1,7 +1,7 @@
 ---
 slug: docs/markers
 keywords: ["skip intro", "skip credits", "intro detection", "wrong intro time"]
-questions: ["Why does skip intro appear at the wrong spot?", "Why is there no skip credits button on movies?", "How do I stop marker detection hogging the CPU?", "Can a regular user fix skip times?", "Can I limit how long marker detection runs each night?"]
+questions: ["Why does skip intro appear at the wrong spot?", "Why is there no skip credits button on movies?", "How do I stop marker detection hogging the CPU?", "Can a regular user fix skip times?", "Can I limit how long marker detection runs each night?", "How do I undo a marker I changed by hand?"]
 title: Find and correct skip markers
 description: Configure marker detection and fix incorrect intro, recap, credits, or preview times.
 ---
@@ -71,8 +71,12 @@ To let a user edit markers, open **Admin > Users**, open the user, choose **Acce
 
 To remove a marker, use the clear button beside its segment, then choose **Save**. Silo keeps that kind of marker off the file through later lookups, detection, and rescans, including after you replace the file under the same name. To add it back, enter its times and save again. Other marker kinds and other versions of the title keep their markers. **Recent changes** in the same dialog shows who changed what, and **Admin > Playback > Skip Markers** lists recent manual edits across the server.
 
+To go back to automatic markers on a version, open **Edit Markers**, choose **Use automatic markers**, then confirm. The button appears only when a marker on that version was set or removed by hand. Silo drops your edits on that version, both the markers you set and the ones you removed, and keeps markers from detection and providers. It then asks the marker providers to fill that version again in the background, and the next **Detect markers on this server** run can find its intro and credits again.
+
+A reset can't be undone. **Recent changes** lists each kind it reset, for example **Reset Intro to automatic**. Silo doesn't send a reset to marker providers, so a marker you already shared stays with the provider.
+
 A saved change applies to everyone who plays that file. Players that are already open pick it up without a rescan.
 
-A manual marker takes priority over online and detected markers, so later lookups and detection don't replace it. Only another manual edit does.
+A manual marker takes priority over online and detected markers, so later lookups and detection don't replace it. Only another manual edit, or **Use automatic markers**, does.
 
 To show an image for each marker on the web player's seek bar, turn on [**Generate chapter thumbnails**](/docs/playback#generate-chapter-thumbnails) for the library. Where a video's [seek previews](/docs/timeline-previews) have loaded, the seek bar shows those instead.
