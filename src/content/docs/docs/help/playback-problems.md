@@ -135,4 +135,6 @@ inside the video file and `.sub` files can only use the delay. See
 - For a TV setup: the TV and receiver models and how they are connected.
 
 [Report the problem](/docs/report-a-problem) with those details. Don't attach
-the media file.
+the media file. If only one title is affected, [report an issue](/docs/issues)
+from the player instead, so the server's administrators get the playback
+details with it.
