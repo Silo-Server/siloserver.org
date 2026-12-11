@@ -34,6 +34,13 @@ A synced list reads a published list again on a schedule. Under **The list it fo
 - **TMDB chart**: trending, popular, top rated, now playing, upcoming, airing today, or on the air, for movies, TV shows, or both. These work without setup, because Silo includes a TMDB key.
 - **TMDB list**: paste a public TMDB list's link, such as `https://www.themoviedb.org/list/310-my-movie-list`. TMDB has no list search, so find the list on themoviedb.org first.
 
+For an MDBList list, choose under **MDBList order** which order its titles come in:
+
+- **MDBList ranking**, the default: the order MDBList ranks the list in. Keep it for lists nobody reordered.
+- **Custom order**: the order the list's owner set by hand with Custom Order on the list's MDBList page. Pasting a link that ends in `?sort=usort` selects it.
+
+A private list, which Silo reads with your MDBList API key, always comes in MDBList ranking. Starter packs add their MDBList lists in MDBList ranking too. The collection shows titles in the chosen order while its **Order** is **List order**. With **Max titles** set, that order also decides which titles the collection keeps.
+
 Choose under **Sync** how often Silo reads the list again, from **Every hour** to monthly, or **No automatic sync** to sync only when you ask. **Custom schedule…** takes a cron schedule in server time.
 
 The list syncs for the first time when you create it. The collection shows only titles that are already in your library, so a list of 100 trending movies may show far fewer. To sync again, open **More actions** in the editor and choose **Sync now**. Save your changes first, because a sync runs the saved list.

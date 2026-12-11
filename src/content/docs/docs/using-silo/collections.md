@@ -78,6 +78,10 @@ from:
   shows, or both.
 - **TMDB list**: paste the link to a public TMDB list.
 
+For an MDBList list, **MDBList order** keeps MDBList's ranking by default.
+Choose **Custom order** to follow the order the list's owner set by hand on
+MDBList. Titles show in that order while **Order** is set to **List order**.
+
 **Sync** sets how often the collection updates. It syncs for the first time
 when you create it, and it shows only titles that are already in your
 libraries, so a list of 100 trending movies may show far fewer. To update it
