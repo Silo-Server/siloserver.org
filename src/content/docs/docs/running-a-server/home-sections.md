@@ -1,7 +1,7 @@
 ---
 slug: docs/home-sections
-keywords: ["homepage", "front page", "carousel", "featured banner", "spotlight", "hubs", "home layout", "rearrange rows", "requested movies"]
-questions: ["How do I change the rows on the main page?", "How do I add a trending row for everyone?", "Why is the critically acclaimed row empty?", "Can next episodes get their own row?", "Can I make a row from a Sonarr or Radarr tag?"]
+keywords: ["homepage", "front page", "carousel", "featured banner", "spotlight", "hubs", "home layout", "rearrange rows", "fulfilled requests"]
+questions: ["How do I change the rows on the main page?", "How do I add a trending row for everyone?", "Why is the critically acclaimed row empty?", "Can next episodes get their own row?", "Can Home show everything I tagged in Sonarr or Radarr?"]
 title: Curate the home screen
 description: Add and arrange the rows everyone sees on Home and library pages.
 ---
