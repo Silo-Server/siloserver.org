@@ -38,8 +38,8 @@ covers every season that has aired and isn't in the library yet.
 
 To request the missing seasons of a series that's already in the library, open
 the series in the web app, open the **More actions** menu, and choose
-**Request Seasons**, which opens the same list. If it's missing, the server's
-download setup can't fetch single seasons.
+**Request Seasons**, which opens the same list. If it's missing, the server isn't
+set up to request single seasons.
 
 ## Get notified about someone else's request
 
@@ -81,8 +81,9 @@ In the Apple and Android apps, a request shows **Pending**, then **Queued**
 **In library**, or **Partly in library** for a series that's partly arrived.
 A request that ends early shows **Declined** or **Failed**. Some screens use
 longer wording, such as **Waiting for approval**. **Unavailable** means you
-can't request the title right now. Except on Android TV, your requests are
-grouped under **In progress**, **Needs you**, and **Available**.
+can't request the title right now. In the phone and tablet apps, **My
+Requests** groups requests under **In progress**, **Needs you**, and
+**Available**.
 
 If your requests are approved automatically, they skip **Pending**.
 
@@ -92,9 +93,10 @@ request's page. On Android TV, highlight the request on the Requests page to
 see it.
 
 When a request is complete, the title shows up in the library. Silo can also
-alert you when it arrives: in the web inbox, and as a
+alert you when it arrives, for example in the web inbox or as a
 [push notification](/docs/notification-inbox#phone-and-tablet-notifications)
-on an iPhone, iPad, or Android phone or tablet. Choose your alerts in
+on an iPhone, iPad, or Android phone or tablet. Choose your alerts and how they
+reach you in
 [Manage your notifications](/docs/notification-inbox#choose-what-notifies-you).
 
 ### Cancel a request
