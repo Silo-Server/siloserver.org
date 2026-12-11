@@ -172,6 +172,35 @@ on either one alone.
 Both settings only change what's displayed; the profile's age limit applies
 either way.
 
+### Allow a server collection above a profile's limit
+
+To let a profile with a rating or advisory-age limit watch every title in a
+server collection, allow the collection for it. In the web app, from the
+primary profile:
+
+1. Find the collection under **Server collections** on **Collections**, or on a
+   library's **Collections** tab, and select the ⋯ button on its poster. On
+   the collection's own page, open **More actions** instead.
+2. Choose **Allow for…**. It appears only when another profile on the account
+   has a rating or advisory-age limit.
+3. Tick each profile that should see the collection. Each tick saves right
+   away.
+
+Titles added to the collection later are allowed too, and titles removed from
+it are hidden again. A smart collection picks up
+newly matching titles after a library scan, or within an hour.
+
+An allowance lifts only the rating and advisory-age limits. Titles in a
+library the profile can't use stay hidden. If the server administrator hides
+the collection from its **Collections** tab, the allowance pauses until they
+show it again.
+
+To see or remove allowances, select **Edit** on the profile in
+**Settings > Profiles**. **Allowed collections**, under **Allowed titles**,
+lists each server collection with its title count, and says
+`Paused: this server collection is hidden` while it's hidden. Select the X
+beside a collection to stop allowing it.
+
 ### Keep a child in their profile on a shared device
 
 A PIN stops someone from switching into a profile, but a device that opens a
