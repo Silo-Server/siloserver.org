@@ -60,7 +60,7 @@ Audiobook, ebook, and comic libraries are Beta. See the
 
 ## Files are missing
 
-Make sure the host disk or network mount is available before scanning again. A folder that exists but is empty often means a disconnected drive. Silo pauses cleanup for a folder it can't open or that's completely empty, but when only some files go missing, their titles can be deleted within 24 hours. See [How long Silo keeps missing titles](#how-long-silo-keeps-missing-titles).
+Make sure the host disk or network mount is available before scanning again. A folder that exists but is empty often means a disconnected drive. If titles disappeared, see [How long Silo keeps missing titles](#how-long-silo-keeps-missing-titles).
 
 To check that Silo can reach every folder in a library, choose **Verify Mounts** from the library's **⋯** menu. The result appears under it in the menu.
 
@@ -72,17 +72,13 @@ If files are found but identified incorrectly, rename them using the [naming gui
 
 ### How long Silo keeps missing titles
 
-When a scan can't find a title's last file, the title drops out of browsing and search at once. Silo keeps a missing movie, show, or audiobook for 24 hours from that scan. If a scan finds the file again in that time, the title returns as it was, with its watch progress, metadata edits, artwork, and collections. After 24 hours, a scan deletes the title if its file is still missing, and a file that returns later is matched as a new title. Ebooks and comics are deleted as soon as a scan misses their files.
+When a scan can't find a title's last file, the title leaves browsing and search at once. Silo keeps a missing movie, show, or audiobook for 24 hours. If the file comes back in that time, the title returns with its watch progress, metadata edits, artwork, and collections. After that, a scan deletes it. Ebooks and comics are deleted straight away.
 
-The web app has no control for the 24 hours. To change it, send `PUT /api/v2/admin/settings/scanner.file_removal_grace` through the [admin API](/docs/api) with `If-Match: *` and a body such as `{"value": "72h"}` or `{"value": "7d"}`, then restart Silo. `0` deletes missing titles at once.
+To change the 24 hours, send `PUT /api/v2/admin/settings/scanner.file_removal_grace` through the [admin API](/docs/api) with `If-Match: *` and a body such as `{"value": "72h"}`, then restart Silo. `0` turns the hold off. The web app has no control for it.
 
-Silo deletes no titles from a library folder that looks like lost storage: one it can't open or that doesn't respond, or one that's completely empty while Silo still has titles from it. The same goes for a library where a scan finds no media files at all. Files a scan can't read, for example because of a permission error, aren't treated as missing either, and the row shows **Partial scan**.
+Silo pauses cleanup when storage looks lost: it can't reach a library folder, a folder is completely empty, or a scan finds no media files in the whole library. The library's row in **Admin > Libraries** then shows **Root unreachable** or **Empty root guarded**, which comes with **Scan found 0 media files for this library. Cleanup was paused to avoid accidental deletion.** Reconnect the storage and scan again. If you emptied a folder on purpose, choose **Confirm Cleanup** from the library's **⋯** menu, select **Confirm**, then scan.
 
-When Silo pauses cleanup, the library's row in **Admin > Libraries** shows a warning. **Empty root guarded** means a scan found no media files in the whole library, and comes with **Scan found 0 media files for this library. Cleanup was paused to avoid accidental deletion.** **Root unreachable** means a folder can't be opened, or one of several folders is empty. Reconnect the storage and scan again.
-
-If you emptied the folder on purpose, choose **Confirm Cleanup** from the library's **⋯** menu, select **Confirm**, then scan the library. That scan removes the titles from folders that came up empty. Titles in a folder Silo can't reach are still kept.
-
-Silo can't tell lost storage from deleted files when only part of a library folder is gone. If one drive behind a pooled or merged folder fails, or a mount inside a library folder drops and leaves an empty folder behind, Silo treats those files as deleted, and the removal times above apply. A mount that is itself one of the library's folders is protected like any other.
+Silo can't tell lost storage from deleted files when only part of a folder is gone, such as one drive behind a pooled folder or a mount inside a library folder. Those titles are removed as above. A mount added as its own library folder is protected.
 
 ## Resolve ambiguous roots
 
