@@ -72,7 +72,7 @@ When every version of an episode is above the limit, the Silo apps leave the epi
 
 If you run more than one API server, each one counts **Max streams** and **Max transcodes** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
 
-Video transcoding can be off for the whole server, on [**Admin > Playback > Settings**](/docs/playback#choose-and-test-acceleration), or for one person: **Allow video transcoding** in their group, or **Video transcoding** set to **Off** on their account's **Playback & streaming** card. In the Silo apps, a device that can't play a file's video then plays another version of the title whose video it can play as it is. If there's none, or the viewer picked a specific file in **Version**, it can't play the title.
+Video transcoding can be off for the whole server, on [**Admin > Playback > Settings**](/docs/playback#choose-and-test-acceleration), or for one person: **Allow video transcoding** in their group, or **Video transcoding** set to **Off** on their account's **Playback & streaming** card. In the Silo apps, a device that can't play a file's video then plays another version of the title whose video it can play as it is, if that version is within the person's quality limit and in a library they can use. If there's none, or the viewer picked a specific file in **Version**, it can't play the title.
 
 When a person has audio transcoding off as well as video, through **Allow audio transcoding** in their group or **Audio-only transcoding** set to **Not allowed** on their account, the other version's audio must also play as it is.
 
