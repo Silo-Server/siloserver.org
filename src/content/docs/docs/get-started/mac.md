@@ -33,7 +33,7 @@ On a Mac without a display, such as a Mac mini, turn on automatic login and keep
 
 ### Add a Mac
 
-1. In the web app, open **Admin > Playback > Nodes** and select **Add a Mac** under **Transcode Nodes**. If **Add a Mac** doesn't appear, your server build doesn't include the Mac node binary; [set up the node by hand](#set-up-the-node-by-hand) instead.
+1. In the web app, open **Admin > Playback > Nodes** and select **Add a Mac** under **Transcode Nodes**. If **Add a Mac** doesn't appear, [update Silo](/docs/updates) to a current official server image.
 2. Enter a **Name** (it starts as `Mac`).
 3. Under **How the server and the Mac reach each other**, choose **Local network** (also for Docker Desktop on the same Mac), **Tailscale**, or **Custom addresses**. For **Tailscale**, Tailscale must run on the server's machine itself, not only in the [Tailscale plugin](/docs/tailscale).
 4. Check that **Address the Mac uses for this server** is an address the Mac can reach, such as `http://192.168.1.10:8090`, and change it if not. With **Custom addresses**, also enter **Address the server uses for the Mac**, such as `http://mac-mini.example:8100`.
@@ -53,21 +53,21 @@ Paired Mac nodes start with **Source access** set to **Through the API servers**
 
 ### Set up the node by hand
 
-To add the node without a pairing, for example from a script or on a server build without Mac pairing:
+To add the node without a pairing, for example from a script:
 
 1. Open **Admin > Playback > Nodes** and select **Add Transcode**.
 2. Enter a **Name**, such as `Mac`.
 3. Enter `http://host.docker.internal:8100` as the **URL** if Silo runs in Docker Desktop on the same Mac, or the Mac's address and port `8100` if the server runs on another machine.
 4. Set **Source access** to **Through the API servers** (or keep **Library mount on the node** and map the folders) and select **Save**.
 5. Select **Issue key**, copy the **Node key** with the button beside it, and select **I saved the key**. The key isn't shown again, and the installer doesn't use **Server address for the node** or **Node settings** from this dialog. If you selected **Not now**, select **Issue key** under the node's address.
-6. While Silo is running, extract the node binary on the server and install it on the Mac without `sudo`. When Silo runs in Docker Desktop on the same Mac, run both commands from the folder with your Compose file (for a server on another machine, run `docker compose cp` there, copy `./silo` to the Mac with a tool such as `scp`, then run `./silo node install` on the Mac):
+6. While Silo is running, extract the node binary from the server container and install it on the Mac without `sudo`. When Silo runs in Docker Desktop on the same Mac, run both commands from the folder with your Compose file (for a server on another machine, run `docker compose cp` there, copy `./silo` to the Mac with a tool such as `scp`, then run `./silo node install --server <server-url>` on the Mac):
 
    ```sh
    docker compose cp silo:/usr/share/silo/nodes/silo-darwin-arm64 ./silo
    ./silo node install --server http://localhost:8090
    ```
 
-   Use the address the Mac reaches Silo at for `--server`, such as port `8090` from the install guide or the `PORT` in your `.env`. When the installer asks for the node key, paste it and press Return; the key doesn't appear as you paste it.
+   Use the address the Mac reaches Silo at for `--server`, such as `http://localhost:8090` on the same Mac (or the `PORT` in your `.env`) or `http://192.168.1.10:8090` for a server on another machine. When the installer asks for the node key, paste it and press Return; the key doesn't appear as you paste it.
 
 If Silo isn't ready yet, for example while it starts after an update, the installer stops without changing anything; run it again once Silo is up. If another program already uses port `8100`, choose a free port with `--port`, such as `--port 8101`, and change the node's **URL** to match.
 

@@ -93,7 +93,7 @@ If a node with **Library mount on the node** mounts your library at a different 
 
 Up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
 
-With **Library mount on the node**, the node must be able to open the file at the expected path (the server's path or its mapped folder), and the file must be the same size as the server's copy; modification times can differ across mounts. If its mount shows a different file, the node refuses that job, and Silo converts it on the main server if **Routing** allows that.
+With **Library mount on the node**, mount the same library files the main server sees. Before starting a job, the node checks that it can open the file at the expected path (the server's path or its mapped folder) and that its size matches the server's copy; modification times can differ across mounts. If either check fails, the node refuses that job, and Silo converts it on another node or the main server if **Routing** allows.
 
 On a Mac, macOS asks permission the first time the node tries to read a network share, usually soon after you save the mapping. Select **Allow**, or turn on **Network Volumes** for `silo` in **System Settings > Privacy & Security > Files & Folders**. Until you allow it, or while a share doesn't answer, the node refuses jobs for that folder and Silo runs them elsewhere if **Routing** allows. **Admin > Playback > Nodes** lists missing or unreadable folders under the node's address; see [Read node status](/docs/node-status#node-state).
 
