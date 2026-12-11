@@ -1,7 +1,7 @@
 ---
 slug: docs/manage-collections
 keywords: ["box set", "boxset", "dynamic collection", "auto-updating list", "holiday movies", "group movies together", "genre collections"]
-questions: ["How do I make a holiday movie shelf for everyone?", "Can I follow an MDBList list in my library?", "Why does my synced list show fewer movies than the original?", "Why can't one profile see a collection?", "Why is a collection's poster a grid of other posters?"]
+questions: ["How do I make a holiday movie shelf for everyone?", "Can I follow an MDBList list in my library?", "Why does my synced list show fewer movies than the original?", "Why can't one profile see a collection?", "Why is a collection's poster a grid of other posters?", "Can a collection hold TV episodes instead of movies?"]
 title: Create server collections
 description: Build a server collection by hand, from rules, or from a list, arrange shelves, and add starter packs.
 ---
@@ -37,6 +37,14 @@ A synced list reads a published list again on a schedule. Under **The list it fo
 Choose under **Sync** how often Silo reads the list again, from **Every hour** to monthly, or **No automatic sync** to sync only when you ask. **Custom schedule…** takes a cron schedule in server time.
 
 The list syncs for the first time when you create it. The collection shows only titles that are already in your library, so a list of 100 trending movies may show far fewer. To sync again, open **More actions** in the editor and choose **Sync now**. Save your changes first, because a sync runs the saved list.
+
+### MDBList lists of episodes or seasons
+
+An MDBList list can name episodes or seasons instead of movies and shows, such as a list of Christmas episodes. MDBList shares these lists only through its API, so a server collection needs an MDBList API key under **Lists** on **Admin > Integrations > Providers** to sync one. Without a key, a note under the link says so when you paste it.
+
+Silo adds the episodes and seasons of series already in your library and skips the rest. A list that mixes movies or shows with episodes syncs only its movies and shows. Personal collections cannot hold episodes or seasons, so a personal collection that follows one of these lists stays empty.
+
+Each sync of such a list uses MDBList API requests from the key's daily limit. When the key runs out, that sync fails and the next one tries again.
 
 Genre shelves and TMDB franchise collections come from [starter packs](#add-a-starter-pack).
 
@@ -97,3 +105,5 @@ A collection does not appear for a profile that can open none of its titles, in 
 The **Franchise Collections** and **All Defaults** packs add a **TMDB Franchise** list that does not follow a franchise yet. Its editor says `This list doesn't follow a TMDB collection yet. Add its ID so it can sync.` Enter the number from the collection's TMDB link under **TMDB collection ID**, for example `119` from `themoviedb.org/collection/119`, and choose **Save**.
 
 MDBList lists are kept by MDBList users, and a list can be removed there. The collection's sync then fails, and its editor shows the error while keeping the titles it already has. Choose **Change link** to follow another list, or delete the collection.
+
+An MDBList list of episodes or seasons cannot sync while the server has no MDBList API key. Its row in **Admin > Libraries > Collections** shows **Sync failed**, its editor says `MDBList shares this list only through its API. Add an MDBList API key in Settings › Providers, then sync again.`, and the collection keeps the titles it already has. Add the key under **Lists** on **Admin > Integrations > Providers**, then choose **Sync now**.
