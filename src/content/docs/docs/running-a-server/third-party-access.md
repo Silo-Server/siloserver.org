@@ -48,7 +48,7 @@ With this on, Silo plays a video for an app that didn't sign in when an app that
 
 Jellyfin for Android TV 0.19 and later plays with this off. Silo's own apps, the web app, and Jellyfin apps that sign in for every video don't use it.
 
-Subtitles follow the same two-hour rule even with this setting off, and you can't turn that off. An app that didn't sign in can load a file's subtitles, but not its video, when an app that did sign in at the same address asked to play that file. Some Apple TV apps rely on this because they hand subtitles to the Apple TV's own player, which doesn't sign in. Anyone who shares the address can read those subtitles too.
+Subtitles follow the same two-hour rule even with this setting off, and you can't turn that off. An app that didn't sign in can load a file's subtitles when an app that did sign in at the same address asked to play that file. With the setting off, it still can't play the video. Some Apple TV apps rely on this because they hand subtitles to the Apple TV's own player, which doesn't sign in. Anyone who shares the address can read those subtitles too.
 
 ## Seerr
 
