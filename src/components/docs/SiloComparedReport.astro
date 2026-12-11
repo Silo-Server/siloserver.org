@@ -758,7 +758,27 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
         });
       }
 
+      // A link to a heading inside a platform panel, such as a search result
+      // for #sc-heading-apple-cpu-neon, selects that panel so the target shows.
+      const showHashTarget = () => {
+        let target: HTMLElement | null = null;
+        try {
+          const id = decodeURIComponent(window.location.hash.slice(1));
+          target = id ? document.getElementById(id) : null;
+        } catch {
+          return;
+        }
+        const panel = target?.closest<HTMLElement>("[data-sc-panel]");
+        if (!target || !panel || !root.contains(panel) || !panel.hidden) return;
+        activeId = panel.dataset.scPanel ?? activeId;
+        showAll = false;
+        render();
+        target.scrollIntoView();
+      };
+
       render();
+      showHashTarget();
+      window.addEventListener("hashchange", showHashTarget);
     });
   }
 
