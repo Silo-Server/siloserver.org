@@ -51,9 +51,14 @@ Only upload a file you're happy for everyone on the server to use.
 
 **Web and the Android apps:**
 
-1. Open **Translate with AI…** in the web subtitle menu, or
-   **Translate with AI** in the Android subtitle list.
-2. Choose **From subtitles** to translate an existing subtitle track, or
+1. Open **Translate with AI…** in the web subtitle menu, or **Translate** in
+   the Android subtitle list (**Translate with AI** on Android TV). On the
+   web, the entry reads **Generate subtitles with AI…** when Silo can only
+   work from the audio: AI translation is turned off on your server, or the
+   title has no subtitles Silo can translate, such as subtitles that are
+   pictures.
+2. If you see **From subtitles** and **From audio**, choose
+   **From subtitles** to translate an existing subtitle track, or
    **From audio** to create subtitles from the soundtrack.
 3. Choose the source and the language you want, then select **Translate**.
    For audio, the button is **Generate** (**Transcribe** on Android TV).
