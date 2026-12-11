@@ -22,7 +22,7 @@ setup screen. Allow local-network access on the phone or tablet if it asks.
 4. Compare the code on both screens. Select **Yes, this matches** on the
    phone or tablet only if they're the same.
 5. When sign-in finishes, choose a profile on the TV. On Roku, if you signed in
-   to several accounts, choose one on **Change Account** first.
+   to several accounts, choose one on **Change account** first.
 
 Any phone or tablet can set up any of these TVs: an iPhone can set up an
 Android TV or Roku, and an Android phone can set up an Apple TV or Roku.
