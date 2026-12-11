@@ -82,7 +82,7 @@ If Silo can't read one library's folder, it goes by the images it found there la
 
 When no library has an image any more, a refresh can replace it with an online provider's image. Without one, the title keeps its poster, background, season poster, or episode image, but loses a banner, logo, landscape thumbnail, clear art, or disc art that came from a file or an NFO.
 
-When a title gets added to a second library or leaves one, its images can stay as they were until Silo next scans its libraries. So can a title that was already in more than one library when you updated Silo. The [daily library scan](/docs/autoscan) scans every library at 02:00 by default, or you can [scan the library](/docs/manage-libraries#scan-or-refresh) yourself.
+When a title gets added to a second library or leaves one, its images can stay as they were until Silo next scans its libraries. So can a title that was already in more than one library when you updated Silo. The [daily library scan](/docs/autoscan) runs at 02:00 by default, or you can [scan the library](/docs/manage-libraries#scan-or-refresh) yourself.
 
 ### If a movie has no poster
 
