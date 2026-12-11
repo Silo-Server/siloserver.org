@@ -24,17 +24,22 @@ To show a collection as a row, you can also start from the collection: see **Row
 
 **Trending worldwide** shows what's trending on TMDB, but only titles already in your libraries. Use **Period** to choose **Today** or **This week**, and **Show** to choose **Both**, **Movies**, or **TV shows**. **Both** is the default. A **Movies** or **TV shows** row picks from the same trending list as a **Both** row, so it can show fewer titles than a [TMDB chart](/docs/manage-collections#follow-a-list-with-a-synced-list) synced list set to movies or TV shows.
 
-Two rows show requested titles once they're available. **Your requests**, under **Keep watching**, shows each profile its own [requests](/docs/manage-requests), so one row covers every profile; a profile sees it once one of its requests is available. **Recently requested**, under **What's new**, shows recent requests from anyone without saying who asked. A season request counts once every requested season is available. Neither row shows a title the viewer's library access or profile restrictions hide. While requests are off, **Add row** doesn't offer them and existing ones don't appear.
+Two rows show requested titles once they're available:
+
+- **Your requests**, under **Keep watching**, shows each profile its own [requests](/docs/manage-requests), so one row covers every profile. A profile sees the row once one of its requests is available.
+- **Recently requested**, under **What's new**, shows recent requests from anyone without saying who asked.
+
+A season request counts once every requested season is available. Neither row shows a title the viewer's library access or profile restrictions hide. While requests are off, **Add row** doesn't offer them and existing ones don't appear.
 
 ### Build a row from a Sonarr or Radarr tag
 
-Silo reads the tags in a title's [NFO file](/docs/local-metadata) as its keywords, so a smart row can follow a Sonarr or Radarr tag. In Sonarr or Radarr, open **Settings > Metadata**, choose **Kodi (XBMC) / Emby**, turn on **Enable** (it's off by default), and check **Series Metadata** in Sonarr or **Movie Metadata** in Radarr, so they write NFO files with the tags. Silo reads NFO files unless **Local metadata (NFO + artwork)** is off for the library. To show the titles with one tag:
+Silo reads the tags in a title's [NFO file](/docs/local-metadata) as its keywords, so a smart row can follow a Sonarr or Radarr tag. In Sonarr or Radarr, open **Settings > Metadata**, choose **Kodi (XBMC) / Emby**, turn on **Enable** (it's off by default), check **Series Metadata** in Sonarr or **Movie Metadata** in Radarr, and choose **Save**. They write each title's NFO file, with its tags, the next time they scan it; **Refresh & Scan** on a title's page does it now. Silo reads NFO files unless **Local metadata (NFO + artwork)** is off for the library. To show the titles with one tag:
 
 1. In **Add row**, choose **Smart row** under **Collections & smart rows**.
 2. Choose **Add rule**, pick **Keyword** and **is**, and type the tag, for example `4k-remux`. Case doesn't matter, but the tag has to match the whole keyword.
 3. Check the preview, then choose **Add row**.
 
-When a title's NFO lists tags, those replace the keywords from its metadata provider; titles without NFO tags match on the provider's keywords. A tag added to an NFO later shows once Silo applies the changed NFO, as in [When changes don't appear](/docs/local-metadata#when-changes-dont-appear). A [smart collection](/docs/manage-collections#create-a-collection) takes the same rule.
+When a title's NFO lists tags, those replace the keywords from its metadata provider; titles without NFO tags match on the provider's keywords. A tag you add later shows once Sonarr or Radarr rewrites the NFO and Silo applies the change, as in [When changes don't appear](/docs/local-metadata#when-changes-dont-appear). A [smart collection](/docs/manage-collections#create-a-collection) takes the same rule.
 
 ## Change the order or turn a row off
 
