@@ -6,7 +6,7 @@ title: Run Silo Server on a Mac
 description: Run Silo Server in Docker Desktop on a Mac, or add an Apple Silicon Mac as a transcode node for hardware video conversion.
 ---
 
-Run Silo Server on a Mac in Docker Desktop, with the install guide's Compose file and a few Mac values. To convert video with the Mac's own hardware, add a transcode node that runs on the Mac outside Docker. You can also pair an Apple Silicon Mac as a transcode node for a Silo server running on another machine.
+Run Silo Server on a Mac in Docker Desktop, with the install guide's Compose file and a few Mac values. To convert video with the Mac's own hardware, add a transcode node that runs on the Mac outside Docker. If Silo already runs on another machine, [add the Mac](#add-a-mac) as a transcode node for it.
 
 ## Install the server
 
