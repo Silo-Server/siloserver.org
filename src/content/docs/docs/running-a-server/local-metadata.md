@@ -72,7 +72,7 @@ If **Could not load from LOCAL** appears above the images, Silo couldn't read so
 
 ### If a movie has no poster
 
-When a movie has no poster file beside it and no online provider has a poster for it, as with most home videos, Silo takes a frame from the video and crops it to a portrait poster. The frame appears within about 15 minutes of the scan that added the movie, or later when many movies need one. It happens on its own, and no setting turns it off.
+When a movie has no poster file beside it and no online provider has a poster for it, as with most home videos, Silo takes a frame from the video and crops it to a portrait poster. The frame appears within about 15 minutes of the scan that added the movie, or later when many movies need one. It happens on its own, except that an HDR movie follows the [HDR settings for chapter thumbnails](/docs/playback#hdr-chapter-thumbnails), which can skip HDR files.
 
 Any other poster replaces the frame: a poster file you add beside the video, a provider's poster once the movie is matched, or an image you apply or upload in **Edit Metadata**. Once you apply or upload another image, you can't go back to the frame.
 

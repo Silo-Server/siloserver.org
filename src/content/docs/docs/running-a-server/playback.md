@@ -139,8 +139,15 @@ Turning the switch off stops Silo making new images for that library. Unlike see
 
 With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Silo can extract the images on the GPU. To make them on a [transcode node](/docs/transcode-nodes) instead, set **Generate chapter thumbnails on** under **Preview images** on **Admin > Playback > Settings**. Until an enabled, healthy transcode node is connected, that setting sits under **Advanced** and its node options are unavailable.
 
+### HDR chapter thumbnails
+
+Silo converts frames from HDR video to SDR for these images, following two settings under **Advanced** in **Preview images** on **Admin > Playback > Settings**. The same settings apply to the card image Silo takes for an extra with no image file beside it, and to the [poster it takes from a frame](/docs/local-metadata#if-a-movie-has-no-poster) of a movie with no poster.
+
+- **HDR handling** is set to **Generate when possible** by default, which makes images from HDR files. Set it to **Skip HDR and Dolby Vision** to skip those files. After you set it back, skipped extra images and posters appear within about six hours.
+- **Software HDR tone mapping** lets Silo convert on the CPU. It's on by default and separate from **Enable Software HDR Tone Mapping**, which covers transcoding. With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Intel and NVIDIA GPUs and Macs convert on the GPU with the FFmpeg that comes with Silo. AMD GPUs can't, and neither can a GPU using a Linux distribution's own FFmpeg. With this setting off, a server that can't convert on its GPU skips HDR files.
+
 ### If previews don't appear
 
-Check that the file has chapters or skip markers and that **Generate chapter thumbnails** is on for its library. HDR files are skipped when **HDR handling** is set to **Skip HDR and Dolby Vision**. Without a GPU that can tone-map, HDR previews also need **Software HDR tone mapping**. Both settings are under **Advanced** in **Preview images** on **Admin > Playback > Settings**. **Software HDR tone mapping** is separate from the transcoding setting above and is on by default. If artwork can't be saved, check free space and permissions for local artwork storage, or the bucket credentials and endpoint for S3.
+Check that the file has chapters or skip markers and that **Generate chapter thumbnails** is on for its library. HDR files are skipped when **HDR handling** is set to **Skip HDR and Dolby Vision**, or when **Software HDR tone mapping** is off and the GPU can't [convert HDR](#hdr-chapter-thumbnails). If artwork can't be saved, check free space and permissions for local artwork storage, or the bucket credentials and endpoint for S3.
 
 Chapter menus and skip buttons work while previews are missing. Silo retries failed previews on its own, so a file that failed once can fill in later. To see why a file was skipped, filter **Admin > Logs > Server Log** by the `chapterthumbs` component.
