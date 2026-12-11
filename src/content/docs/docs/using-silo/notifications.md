@@ -45,6 +45,9 @@ approved automatically don't send an approval notice.
 
 Arrival and request alerts need **Enable notifications** but not **Next Up**.
 
+Replies to [issues you reported](/docs/issues#get-notified), and their
+resolution or dismissal, notify you too.
+
 ## Read the web inbox
 
 Open **Notifications** from the main menu. Open a notification or mark it

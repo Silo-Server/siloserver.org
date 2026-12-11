@@ -172,5 +172,8 @@
   {"query": "menus in spanish", "expect": ["docs/preferences"]},
   {"query": "help translate silo", "expect": ["docs/preferences"]},
   {"query": "how do I set up theme music", "expect": ["docs/media-folders"]},
-  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]}
+  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]},
+  {"query": "tell the admin a movie is broken", "expect": ["docs/issues"]},
+  {"query": "audio out of sync on one movie", "expect": ["docs/issues", "docs/playback-problems"]},
+  {"query": "reported problems queue", "expect": ["docs/manage-issues"]}
 ]
