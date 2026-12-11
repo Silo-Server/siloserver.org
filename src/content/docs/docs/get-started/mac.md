@@ -60,14 +60,14 @@ To add the node without a pairing, for example from a script:
 3. Enter `http://host.docker.internal:8100` as the **URL** if Silo runs in Docker Desktop on the same Mac, or the Mac's address and port `8100` if the server runs on another machine.
 4. Set **Source access** to **Through the API servers** (or keep **Library mount on the node** and map the folders) and select **Save**.
 5. Select **Issue key**, copy the **Node key** with the button beside it, and select **I saved the key**. The key isn't shown again, and the installer doesn't use **Server address for the node** or **Node settings** from this dialog. If you selected **Not now**, select **Issue key** under the node's address.
-6. While Silo is running, extract the node binary from the server container and install it on the Mac without `sudo`. When Silo runs in Docker Desktop on the same Mac, run both commands from the folder with your Compose file (for a server on another machine, run `docker compose cp` there, copy `./silo` to the Mac with a tool such as `scp`, then run `./silo node install --server <server-url>` on the Mac):
+6. While Silo is running, copy the node program out of the server's container and install it on the Mac, without `sudo`. With Silo in Docker Desktop on the same Mac, run these from the folder with your Compose file:
 
    ```sh
    docker compose cp silo:/usr/share/silo/nodes/silo-darwin-arm64 ./silo
    ./silo node install --server http://localhost:8090
    ```
 
-   Use the address the Mac reaches Silo at for `--server`, such as `http://localhost:8090` on the same Mac (or the `PORT` in your `.env`) or `http://192.168.1.10:8090` for a server on another machine. When the installer asks for the node key, paste it and press Return; the key doesn't appear as you paste it.
+   For a server on another machine, run the `docker compose cp` command there, copy `./silo` to the Mac, for example with `scp`, and run the install command on the Mac with the server's address, such as `--server http://192.168.1.10:8090`. Use the `PORT` from your `.env` if you changed it. When the installer asks for the node key, paste it and press Return; the key doesn't appear as you paste it.
 
 If Silo isn't ready yet, for example while it starts after an update, the installer stops without changing anything; run it again once Silo is up. If another program already uses port `8100`, choose a free port with `--port`, such as `--port 8101`, and change the node's **URL** to match.
 
