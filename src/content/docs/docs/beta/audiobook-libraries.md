@@ -1,7 +1,7 @@
 ---
 slug: docs/audiobook-libraries
-keywords: ["m4b", "audio book", "audiobook folder structure", "id3 tags", "wrong author", "chapters out of order", "add audiobooks"]
-questions: ["How should I organize my audiobook files and folders?", "Why does my audiobook show the wrong author or title?", "Why are my audiobook chapters out of order?", "Can I import my Audible books?"]
+keywords: ["m4b", "audio book", "audiobook folder structure", "id3 tags", "wrong author", "chapters out of order", "add audiobooks", "Audible region", "audible.co.uk"]
+questions: ["How should I organize my audiobook files and folders?", "Why does my audiobook show the wrong author or title?", "Why are my audiobook chapters out of order?", "Can I import my Audible books?", "Why don't my UK Audible books match?"]
 beta: true
 title: Set up an audiobook library (Beta)
 description: Arrange audiobook files, check their tags, and add them to Silo.
@@ -66,7 +66,13 @@ Audiobooks use the same `MEDIA_ROOT` mount as movies and series, so you don't ne
 
 The first-party audiobook metadata plugin can add covers and book details. Install and configure it under **Admin > Integrations > Plugins**, then select it in the library's provider list. An accurate ASIN tag improves matching with providers that use it.
 
-ASINs differ between Audible stores, and the plugin looks books up in the United States store unless you pick another one. If your books come from another store, such as audible.co.uk, open the plugin's page, choose that store under **Audible store**, and select **Save Audible store**. Books that already matched keep their details. To try the unmatched ones again, choose **Rescan Metadata** from the library's **⋯** menu in **Admin > Libraries**, then **Refresh All Metadata**.
+If your books come from an Audible store outside the United States, such as audible.co.uk, set the plugin to that store. ASINs differ between stores, and the plugin looks books up in the United States store by default, so books from another store may not match.
+
+1. Open **Admin > Integrations > Plugins** and select **Audiobook Metadata** under **Installed**.
+2. Under **Audible store**, set **Store** to your store, for example **United Kingdom (audible.co.uk)**. If **Audible store** is missing, [update the plugin](/docs/plugins#update-or-turn-off-a-plugin).
+3. Select **Save Audible store**.
+
+To retry books that didn't match, choose [**Rescan Metadata**](/docs/manage-libraries#scan-or-refresh) from the library's **⋯** menu in **Admin > Libraries**, then **Refresh All Metadata**. Silo reads each book's tags again and looks up the unmatched ones in the background. Books that already matched keep their match.
 
 A provider match doesn't change chapter order. Fix that in the filenames or embedded chapters.
 
