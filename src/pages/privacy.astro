@@ -27,10 +27,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   <p>
     This policy covers the first-party Silo client applications: Silo for
     Android, Silo for Android TV, Silo for iOS, Silo for tvOS, Silo for
-    macOS, and Silo for Roku, which the Roku Channel Store lists as "Silo
-    Media Player" (together, "the apps"), published by Silo Media L.L.C.
-    ("Silo Media", "we", or "us"). Where Silo for Roku works differently from
-    the other apps, this policy says so. It also describes the optional
+    macOS, and Silo for Roku (together, "the apps"), published by Silo Media
+    L.L.C. ("Silo Media", "we", or "us"). The Roku Channel Store lists Silo
+    for Roku as "Silo Media Player". Where Silo for Roku works differently
+    from the other apps, this policy says so. It also describes the optional
     Silo-managed diagnostics collector and push relay, which Silo Media L.L.C.
     operates.
     Section 4 also describes equivalent external-resource requests made by the
@@ -81,23 +81,46 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     <li>pending diagnostic reports and redacted diagnostic breadcrumbs.</li>
   </ul>
   <p>
-    You can remove locally retained diagnostics in the app. Signing out,
-    removing a server, clearing the app's data, or uninstalling the app removes
-    the applicable local data. Removing local data does not by itself delete
-    an account or data held by a self-hosted server.
+    Except in Silo for Roku, you can remove locally retained diagnostics in
+    the app. Signing out, removing a server, clearing the app's data, or
+    uninstalling the app removes the applicable local data. Removing local
+    data does not by itself delete an account or data held by a self-hosted
+    server.
   </p>
+  <p>Silo for Roku keeps the following in the Roku device's app storage:</p>
+  <ul>
+    <li>the servers you add;</li>
+    <li>
+      for each signed-in account, its username, sign-in tokens, the server's
+      most recent list of its profiles, and the profile you last chose;
+    </li>
+    <li>
+      a random installation ID that it sends to your servers to identify this
+      device;
+    </li>
+    <li>
+      your library sort and filter choices, profile-selection preference, and
+      app language;
+    </li>
+    <li>
+      for each server, account, and profile, the room, join code, and title of
+      the last Watch Party you were in, so you can rejoin it within a day of
+      its last update; and
+    </li>
+    <li>
+      once you send a diagnostic report, the collector's installation
+      credential, the references of the last five reports you sent, and
+      whether you already reported or dismissed the last unexpected closure.
+    </li>
+  </ul>
   <p>
-    Silo for Roku keeps its data in the Roku device's app storage: the
-    servers you add; for each account signed in to them, the username, sign-in
-    tokens, the profiles last listed, and the profile you last chose; a
-    random installation ID that it sends to your servers to identify this
-    device; your library sort and filter choices; the app language; and, for
-    up to a day, the last Watch Party you were in, so you can rejoin it. It
-    does not store your password or PIN, and it does not download media for
-    offline use. It also keeps a redacted diagnostic log of the current launch
-    and the one before it in Roku's cache storage. Each launch replaces the
-    older log, and Roku may clear the log when it needs the space. Silo for
-    Roku has no control that removes this log.
+    It does not store your password or PIN, and it does not download media
+    for offline use. It also keeps a redacted diagnostic log of the current
+    launch and the one before it in Roku's cache storage, or in temporary
+    storage that Roku clears when the app closes if cache storage is not
+    available. Each launch replaces the older log, and Roku may clear the log
+    when it needs the space. Silo for Roku has no control that removes this
+    log.
   </p>
 
   <h2>4. Third-party artwork, avatars, and trailers</h2>
@@ -145,8 +168,12 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   </ul>
   <p>
     Silo for Roku loads TMDB request artwork as described above. It does not
-    request DiceBear avatars or YouTube trailer thumbnails, and its trailers
-    are the extras stored on your Silo server.
+    generate DiceBear avatars or load SVG avatars, but it can load other
+    avatar images from addresses your server supplies, as described below. It
+    does not load YouTube trailer thumbnails; its trailers are the extras
+    stored on your Silo server. To measure your connection speed, it downloads
+    test data from an address your server supplies, which may be on another
+    host. That request carries no Silo sign-in details.
   </p>
   <p>
     A self-hosted server may also return an absolute artwork or avatar URL. If
@@ -181,8 +208,9 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     The Silo apps can create diagnostic reports for crashes, hangs,
     application-not-responding events, playback, networking, focus, casting,
     downloads, browsing, and app lifecycle problems. Availability varies by
-    app version and platform. Reports remain on the device for review until
-    you choose what to do with them. A report is not sent to the Silo-managed
+    app version and platform. Except in Silo for Roku (see below), reports
+    remain on the device for review until you choose what to do with them.
+    A report is not sent to the Silo-managed
     collector unless you explicitly select <strong>Send</strong>. Hosted
     diagnostics are never uploaded automatically. Except in Silo for Roku,
     they are not available to child profiles.
@@ -257,24 +285,26 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
       closure again.
     </li>
     <li>
-      Reports always go to the Silo-managed collector. Silo for Roku cannot
-      send diagnostics to your own server.
-    </li>
-    <li>
-      Any profile, including a child profile, can send a report.
+      Reports always go to the Silo-managed collector, from any profile,
+      including a child profile. Silo for Roku cannot send diagnostics to your
+      own server.
     </li>
     <li>
       Besides the items listed above, a Roku report includes the Roku's
-      language and country settings, the app's memory limits and use, the
-      display's type, mode, and size, the caption mode, whether Roku's audio
-      guide is on, and Roku's record of how the previous launch ended,
-      including the last console output Roku kept from it. Its logs cover the
-      current launch and the one before.
+      language and country settings; the app's memory limits and use; the
+      display's type, mode, and size; the caption mode; whether Roku's audio
+      guide is on; and Roku's record of how the previous launch ended. When
+      the report is about an unexpected closure you haven't already reported
+      or dismissed, it also includes a redacted excerpt of the app's last log
+      output that Roku kept. Its logs cover the current launch and the one
+      before.
     </li>
     <li>
       The app remembers the five reports it sent most recently.
       <strong>Settings > Diagnostics > Delete Sent Reports</strong> asks the
-      collector to delete them, and their report references stop working.
+      collector to delete them. A report's reference stops working once the
+      collector deletes it; the app keeps any reference it could not delete
+      and tries again the next time.
     </li>
   </ul>
 
@@ -361,38 +391,50 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     </li>
   </ul>
   <p>
-    Silo for Roku asks for no permissions, because Roku apps have none to
-    request. It uses the local network as follows:
+    Roku does not ask users to grant app permissions, so Silo for Roku
+    requests none. It uses the local network as follows:
   </p>
   <ul>
     <li>
       <strong>Finding servers</strong> — while the server address screen is
-      open, it sends multicast DNS queries for Silo servers
-      (<code>_silo._tcp</code>) and asks servers it finds at private or
-      link-local addresses for their identity and name. These checks send no
-      sign-in details.
+      open, it asks devices on your local network whether they are Silo
+      servers (a multicast DNS query for <code>_silo._tcp</code>). It then asks
+      each server it finds at a private or link-local address for its server
+      ID and name. These checks send no sign-in details.
     </li>
     <li>
       <strong>Setting up from a phone</strong> — while the server address
-      screen is open, or the sign-in screen when no account is signed in, it
-      advertises itself (<code>_silopair-roku._tcp</code>) so a Silo phone app
-      on the same network can set it up. The advertisement includes the
-      Roku's device name, the app's installation ID, and, on the sign-in
-      screen, the Silo server's identifier. The Roku asks you before it acts
-      on a phone's request.
+      screen is open, or while the sign-in screen is open and you are signed
+      out, it advertises itself (<code>_silopair-roku._tcp</code>) so a Silo
+      phone app on the same network can set it up. The advertisement includes
+      the Roku's device name, the app's installation ID, and, on the sign-in
+      screen, the Silo server's identifier. A phone that connects receives
+      the same details and can propose a server and account name. The app
+      asks you on the TV before it acts on that proposal; if you allow it,
+      the app sends the phone the sign-in codes to confirm and the result of
+      each sign-in. One approval can cover several sign-ins in that setup
+      session.
     </li>
     <li>
       <strong>Remote control</strong> — while signed in, it advertises itself
       (<code>_silocast-roku._tcp</code>) so Silo phone apps can control
       playback. The advertisement includes the Roku's device name, the app's
-      installation ID, the Silo server's host name and identifier, and
-      whether something is playing. The app accepts connections only from
-      private, link-local, or loopback addresses. A connected Silo app that
-      names the same Silo server receives the title that is playing, its
-      position, and its audio and subtitle tracks. These connections are not
-      encrypted, because Roku apps cannot accept encrypted connections.
+      installation ID, the Silo server's address and identifier, and whether
+      something is playing. The app accepts connections only from private,
+      link-local, or loopback addresses. A device that connects and says it
+      uses the same Silo server receives what is playing: the title, the next
+      episode's title when there is one, the position and duration, the audio
+      and subtitle tracks, and the identifiers Silo uses for the title and
+      playback session. The app cannot confirm that the device is a Silo app.
+      When a device asks to take over playback, the app may also tell it the
+      name of the profile that is watching and of the device controlling
+      playback.
     </li>
   </ul>
+  <p>
+    Any device on the same local network can see these advertisements. In
+    the released app, these local connections are not encrypted.
+  </p>
   <p>
     The apps do not request location, contacts, camera, or microphone access
     for diagnostics.
@@ -423,20 +465,23 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
       >Roku's privacy policy</a
     >. When you speak instead of typing on Roku's keyboard, Roku converts
     your speech into text, and it converts spoken playback requests such as
-    "pause" into commands. Silo receives only the
-    resulting text or command. Roku also shares your Roku account email address with Silo
-    for Roku only if you agree to it (see Section 2). Silo for Roku tells
-    Roku OS when it finishes launching and while it waits on setup and
-    sign-in screens, which Roku requires to measure launch time; these
-    signals carry no account or viewing details.
+    "pause" into commands. Silo receives only the resulting text or command.
+    Roku shares your Roku account email address with Silo for Roku only if
+    you agree (see Section 2).
+  </p>
+  <p>
+    Roku requires apps to report launch timing. Silo for Roku tells Roku OS
+    when it finishes launching and while it waits for you on setup, sign-in,
+    profile, and PIN screens. These signals carry no account or viewing
+    details.
   </p>
 
   <h2>10. Children</h2>
   <p>
     The apps are general-audience tools for accessing a media server and are
-    not directed at children. In every app except Silo for Roku, hosted
-    diagnostic capture and upload are disabled for child profiles; in Silo
-    for Roku, any profile can send a report (see Section 5). Silo does not
+    not directed at children. Hosted diagnostic capture and upload are
+    disabled for child profiles, except in Silo for Roku, where any profile
+    can send a report (see Section 5). Silo does not
     use data from any user for advertising or tracking.
   </p>
 
