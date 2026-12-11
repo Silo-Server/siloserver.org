@@ -176,5 +176,6 @@
   {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]},
   {"query": "tell the admin a movie is broken", "expect": ["docs/issues"]},
   {"query": "audio out of sync on one movie", "expect": ["docs/issues", "docs/playback-problems"]},
-  {"query": "reported problems queue", "expect": ["docs/manage-issues"]}
+  {"query": "reported problems queue", "expect": ["docs/manage-issues"]},
+  {"query": "how many tokens is silo using", "expect": ["docs/ai-services"]}
 ]
