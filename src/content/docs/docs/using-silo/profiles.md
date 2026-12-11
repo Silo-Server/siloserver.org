@@ -1,7 +1,7 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members"]
-questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "block a specific movie", "labels"]
+questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "How do I hide one show from my kid's profile?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
 ---
@@ -156,6 +156,28 @@ a title that exceeds your limit.
 Titles with no content rating are a separate case: the server's settings
 decide whether they appear under a content-rating limit. See
 [account access and profile restrictions](/docs/manage-access#check-household-restrictions).
+
+### Hide titles with tags
+
+To keep particular titles away from a profile whatever their rating, tag them
+and hide the tag. A server administrator, or an account with
+**Metadata Curation**, first adds
+[custom tags](/docs/metadata#add-custom-tags) to the titles, such as `Scary`.
+
+1. In the web app, from the primary profile, open **Settings > Profiles** and
+   select **Edit** on the profile.
+2. Under **Access**, turn on **Hide titles with tags**. If no title has a
+   custom tag yet, a note appears there instead of the switch.
+3. Choose the tags from the list, or search for one. The list shows each tag
+   already on a title and how many titles have it.
+4. Select **Save profile**.
+
+The profile can't see or play a title with any of those tags. A tag on a
+series also hides its seasons and episodes. Tags match regardless of case, so
+picking `Scary` also hides titles tagged `scary`.
+
+Allowing a title above the profile's limit doesn't lift a tag. When you allow
+a tagged title, the profile shows **Hidden by a tag** and can't be ticked.
 
 ### Show advisory ages
 

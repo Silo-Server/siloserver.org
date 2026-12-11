@@ -104,7 +104,8 @@ other profiles. Profile restrictions cannot grant access to libraries the
 account cannot use.
 
 The household's primary profile can configure **Maximum content rating**,
-**Maximum advisory age**, and **Restrict libraries** in the web profile editor.
+**Maximum advisory age**, **Restrict libraries**, and
+**Hide titles with tags** in the web profile editor.
 See [Set parental controls](/docs/profiles#set-parental-controls) for the steps.
 When both rating limits are set, titles must pass both.
 

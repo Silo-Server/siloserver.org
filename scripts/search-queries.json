@@ -47,6 +47,7 @@
   {"query": "unraid new files not showing up", "expect": ["docs/autoscan"]},
   {"query": "new episodes dont show up", "expect": ["docs/autoscan", "docs/manage-libraries"]},
   {"query": "forgot pin", "expect": ["docs/profiles"]},
+  {"query": "hide one movie from my kids", "expect": ["docs/profiles"]},
   {"query": "kids profile", "expect": ["docs/profiles"]},
   {"query": "block adult movies for my children", "expect": ["docs/profiles", "docs/manage-access"]},
   {"query": "subtitles out of sync", "expect": ["docs/subtitles"]},
