@@ -257,9 +257,9 @@ Search uses PostgreSQL unless you switch it. To use the Meilisearch in the conta
 
 While it's on, the fields it fills in on **Admin > Server > Search** are greyed out, with a note such as **Set by SILO_SEARCH_PROVIDER in the server's environment.** To turn it off, remove the line or set it to `false`, and recreate the container. Search goes back to PostgreSQL on that start. From the start after that, you can choose the engine on that page again.
 
-Silo limits the memory the bundled Meilisearch uses for indexing to an eighth of the container's memory limit, or of the host's memory if the container has no limit, between 256 MiB and 512 MiB. If Silo can't detect the memory, it logs a warning and uses 512 MiB. Meilisearch indexes with two threads, or one on a single-CPU host, and runs on at most four of the container's CPUs.
+The bundled Meilisearch indexes with up to 512 MiB of memory. With less than 4 GiB in the container, or on the host if the container has no limit, it gets an eighth of that, but at least 256 MiB. If Silo can't detect the memory, it logs a warning and uses 512 MiB. Meilisearch indexes with two threads, or one on a single-CPU host, and uses at most four CPUs, so rebuilding the index doesn't take over the server.
 
-To change these, add `MEILI_MAX_INDEXING_MEMORY` to `.env` in bytes or as a size such as `4Gb`, or `MEILI_MAX_INDEXING_THREADS` as a number, then recreate the container. More than four threads also lets Meilisearch run on every CPU. Meilisearch's [configuration reference](https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference) describes both values.
+To change these, add `MEILI_MAX_INDEXING_MEMORY` to `.env` in bytes or as a size such as `1Gb`, or `MEILI_MAX_INDEXING_THREADS` as a number, then recreate the container. Set more than four threads to let Meilisearch use all of the container's CPUs. Meilisearch's [configuration reference](https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference) describes both values.
 
 Meilisearch can't open data written by a different version. If it doesn't start after an update moves it to a new version, set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty `config/meilisearch/data` and let Silo rebuild the index.
 
@@ -281,7 +281,9 @@ With [separate containers](#run-the-services-in-separate-containers):
 4. Select **Check Connection**, save, and restart Silo.
 5. Silo builds the search index in the background and tries again on its own if a build fails. Test a known title once it finishes.
 
-Starting the container alone does not switch Silo's search engine. The Compose file gives Meilisearch 512 MiB of indexing memory and two indexing threads; set `MEILI_MAX_INDEXING_MEMORY` or `MEILI_MAX_INDEXING_THREADS` in `.env` to change them. Port 7700 is published on the host's loopback address; keep it off the public internet. The file pins the Meilisearch version. To upgrade, change `MEILISEARCH_IMAGE` and set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty the `meilisearch` directory and let Silo rebuild the index.
+Starting the container alone does not switch Silo's search engine. Port 7700 is published on the host's loopback address; keep it off the public internet. The file pins the Meilisearch version. To upgrade, change `MEILISEARCH_IMAGE` and set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty the `meilisearch` directory and let Silo rebuild the index.
+
+The Compose file gives Meilisearch 512 MiB of indexing memory and two indexing threads. To change them, set `MEILI_MAX_INDEXING_MEMORY` or `MEILI_MAX_INDEXING_THREADS` in `.env` and run `docker compose --profile search up -d`. If your copy of the file has no such lines under `meilisearch`, copy them from the [current file](https://github.com/Silo-Server/silo-server/blob/main/docker-compose.advanced.yml) first.
 
 ### Check search
 

@@ -220,7 +220,7 @@ These `.env` values adjust automatic tuning:
 | Variable | Default | What it sets |
 | --- | --- | --- |
 | `POSTGRES_TUNE_PROFILE` | `oltp` | Tuning profile. `oltp` is the only one. |
-| `POSTGRES_TUNE_MEMORY` | `auto` | Memory to tune for, such as `8GB`. A quarter of it goes to PostgreSQL's `shared_buffers`. With `auto`, that's at most 512MB, and `work_mem` is at most 16MB. Set a size to give it more: Silo uses it as it is, so `32GB` gives 8GB. |
+| `POSTGRES_TUNE_MEMORY` | `auto` | Memory to tune for, such as `8GB`. A quarter of it goes to PostgreSQL's `shared_buffers`. With `auto`, Silo caps `shared_buffers` at 512MB and `work_mem` at 16MB. A size you set lifts those caps, so `32GB` gives `shared_buffers` 8GB. |
 | `POSTGRES_TUNE_MEMORY_BUDGET_PERCENT` | `50`, or `25` for the bundled PostgreSQL | Share of detected memory given to PostgreSQL |
 | `POSTGRES_TUNE_CPUS` | `auto` | CPU count used for worker settings. With `auto`, Silo counts the CPUs its container may use, at most 8. Silo uses a number you set as it is, even above 8. |
 | `POSTGRES_TUNE_STORAGE` | `ssd` | `hdd`, `ssd`, `san`, or `nvme` |
@@ -228,7 +228,7 @@ These `.env` values adjust automatic tuning:
 | `POSTGRES_TUNE_CONNECTIONS` | `100` | PostgreSQL's `max_connections` |
 | `POSTGRES_SHM_SIZE` | `8gb` | `/dev/shm` size of the `postgres` container with separate containers |
 
-With `POSTGRES_TUNE_MEMORY=auto`, Silo uses the container's memory limit if it has one, and the host's memory otherwise. The default budget leaves half of it for Silo, Redis, plugins, transcodes, and the operating system. The bundled PostgreSQL shares its container with Silo, so it gets a quarter instead. If Silo runs in a container with no memory limit and can only see a figure above 128 GB, it skips tuning and logs `postgres auto-tuning disabled`. Set `POSTGRES_TUNE_MEMORY`, or mount `/proc/meminfo:/host/proc/meminfo:ro` on the `silo` service as the repository's Compose files do.
+With `POSTGRES_TUNE_MEMORY=auto`, Silo uses the container's memory limit if it has one, and the host's memory otherwise. By default, Silo tunes PostgreSQL for half of it, leaving the rest for Silo, Redis, plugins, transcodes, and the operating system. The bundled PostgreSQL shares its container with Silo, so Silo tunes it for a quarter. If Silo runs in a container with no memory limit and can only see a figure above 128 GB, it skips tuning and logs `postgres auto-tuning disabled`. Set `POSTGRES_TUNE_MEMORY`, or mount `/proc/meminfo:/host/proc/meminfo:ro` on the `silo` service as the repository's Compose files do.
 
 The main server and each proxy node open their own pool of up to **Maximum Postgres connections**, set under **Database** in **Admin > Server > General** (`20` by default). Transcode nodes don't connect to PostgreSQL. Silo raises `POSTGRES_TUNE_CONNECTIONS` to cover its own pool, but it doesn't count proxy nodes. With proxy nodes, set it to at least that number times the number of main servers and proxy nodes, plus a few for admin sessions.
 
