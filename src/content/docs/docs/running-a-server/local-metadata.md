@@ -74,7 +74,7 @@ If **Could not load from LOCAL** appears above the images, Silo couldn't read so
 
 ### If a title is in more than one library
 
-A movie or show can be in more than one library, such as a movie in both a Movies and a 4K Movies library. For each image, Silo checks the files in every library that holds the title and uses the name that comes first in the table above, whichever library it's in. An image named in an NFO comes after every file. The order Silo scans the libraries in doesn't change the result.
+A movie or show can be in more than one library, such as a movie in both a Movies and a 4K Movies library. An image you chose or locked in **Edit Metadata** stays. For each other image, Silo checks the files in every library that holds the title and uses the name that comes first in the table above, whichever library it's in. An image named in an NFO comes after every file. The order Silo scans the libraries in doesn't change the result.
 
 If two libraries each have a file with the same name, such as `poster.jpg`, Silo uses the one whose full path sorts first, so `/media/4k/...` comes before `/media/movies/...`. Extra backgrounds all come from the library that supplies the main one.
 
