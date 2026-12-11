@@ -141,10 +141,12 @@ With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Silo can
 
 ### HDR chapter thumbnails
 
-Silo converts frames from HDR video to SDR for these images, following two settings under **Advanced** in **Preview images** on **Admin > Playback > Settings**. The same settings apply to the card image Silo takes for an extra with no image file beside it, and to the [poster it takes from a frame](/docs/local-metadata#if-a-movie-has-no-poster) of a movie with no poster.
+Silo converts frames from HDR video to SDR for these images. Two settings under **Advanced** in **Preview images** on **Admin > Playback > Settings** control this. They also cover the card image Silo takes for an extra with no image file beside it, and the [poster it takes from a frame](/docs/local-metadata#if-a-movie-has-no-poster) of a movie with no poster.
 
-- **HDR handling** is set to **Generate when possible** by default, which makes images from HDR files. Set it to **Skip HDR and Dolby Vision** to skip those files. After you set it back, skipped extra images and posters appear within about six hours.
-- **Software HDR tone mapping** lets Silo convert on the CPU. It's on by default and separate from **Enable Software HDR Tone Mapping**, which covers transcoding. With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Intel and NVIDIA GPUs and Macs convert on the GPU with the FFmpeg that comes with Silo. AMD GPUs can't, and neither can a GPU using a Linux distribution's own FFmpeg. With this setting off, a server that can't convert on its GPU skips HDR files.
+- **HDR handling** makes images from HDR files when set to **Generate when possible**, the default. To skip those files, choose **Skip HDR and Dolby Vision** and save. After you switch back, the skipped images appear within about six hours, or later when many are waiting.
+- **Software HDR tone mapping**, on by default, lets Silo convert on the CPU when the GPU can't. It's separate from the setting with the same name under **Transcoding**. With it off, Silo skips HDR files its GPU can't convert.
+
+With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Intel and NVIDIA GPUs can convert HDR images using the FFmpeg in Silo's Docker image, and so can a [Mac transcode node](/docs/mac#convert-video-with-the-macs-hardware). AMD GPUs can't, and neither can FFmpeg from a Linux distribution.
 
 ### If previews don't appear
 
