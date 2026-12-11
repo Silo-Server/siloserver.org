@@ -57,7 +57,7 @@ The badge shows the encoder the node's FFmpeg verified with a real test encode o
 
 | Badge | Meaning |
 | --- | --- |
-| **QSV**, **VAAPI**, **NVENC**, or **VIDEOTOOLBOX** in green | The encoder passed its test. Hover to see the device. |
+| **QSV**, **VAAPI**, **NVENC**, or **VIDEOTOOLBOX** in green | The encoder passed its test. Hover to see the device, if it reports one. |
 | The same badges in amber | The encoder is set for this node but failed its test. Hover to see FFmpeg's reason. Transcodes still try it, because the node's **Hardware Acceleration** setting names it. |
 | The same badges, plain | The encoder is in use, but the node reported no test for it. This happens when it had no device to test. |
 | **SW** | No hardware encoder passed, so the node encodes in software. |
