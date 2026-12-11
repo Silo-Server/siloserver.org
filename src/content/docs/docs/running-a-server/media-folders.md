@@ -257,12 +257,12 @@ Silo doesn't read `.plexignore` itself. Lines starting with `#` are comments in 
 
 If you add an ignore file to a folder that was already scanned, the next scan treats its titles like deleted files: they disappear from the apps and are removed from the library later.
 
-Silo also skips these on its own in every library:
+Silo skips these on its own in every library:
 
-- Hidden files and folders, whose names start with a dot. These include `.trash` folders and the `._` files macOS writes beside each file it copies to a network share. The ignore files above start with a dot too, but Silo still reads them.
+- Hidden files and folders whose names start with a dot, such as `.trash` folders and the `._` files macOS writes beside each file it copies to a network share. Silo still reads the ignore files above, though their names start with a dot too.
 - The folders `@eaDir`, `@Recycle`, `#recycle`, `$RECYCLE.BIN`, and `__MACOSX`, in any letter case.
 
-If a hidden file is already in your library, such as a second version named `._Movie Name (2024).mkv`, the next scan of its folder or library treats it like a deleted file.
+A hidden file that's already in your library, such as a second version named `._Movie Name (2024).mkv`, disappears after the next scan of its folder or library, like a deleted file.
 
 In a Movies library Silo also skips `Sample`, `Samples`, `Subs`, and `Subtitles` folders, and sample files such as `Sample.mkv`, when it looks for videos. It still reads the subtitles in `Subs` and `Subtitles` folders.
 
