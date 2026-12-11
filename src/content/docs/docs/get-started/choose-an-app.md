@@ -18,7 +18,7 @@ media; you don't install anything server-side.
 | Apple TV | The same App Store app, installed from the TV's App Store. |
 | Android phone or tablet | [Silo on Google Play](https://play.google.com/store/apps/details?id=org.siloserver.silo) (beta). |
 | Android TV | The same Google Play listing, installed from the TV's Play Store. |
-| Roku | [Silo on the Roku Channel Store](https://my.roku.com/account/add/silo). |
+| Roku | [Silo on the Roku Channel Store](https://channelstore.roku.com/details/3870f32c3519de21064dfb40bd9c5e4d:290595e8fc2f8a2e115eb24059e53eee/silo-media-player). |
 
 The guides call the app on iPhone, iPad, and Android phones and tablets the
 mobile app, and the app on Apple TV, Android TV, and Roku the TV app. Where the
@@ -124,7 +124,7 @@ uninstall any copy in a work profile or Island too.
 
 ## Install on Roku
 
-Silo is on the [Roku Channel Store](https://my.roku.com/account/add/silo),
+Silo is on the [Roku Channel Store](https://channelstore.roku.com/details/3870f32c3519de21064dfb40bd9c5e4d:290595e8fc2f8a2e115eb24059e53eee/silo-media-player),
 which your Roku calls the **Streaming Store**. Search for Silo there, or open
 the link in a browser, sign in with the Roku account your TV uses, and add it.
 An app added from a browser can take a while to reach your TV. To get it
