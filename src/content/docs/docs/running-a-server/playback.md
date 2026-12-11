@@ -1,6 +1,6 @@
 ---
 slug: docs/playback
-keywords: ["hardware transcoding", "hardware acceleration", "GPU", "NVIDIA", "NVENC", "Intel Quick Sync", "QuickSync", "QSV", "VAAPI", "AMD", "4K", "HDR tone mapping", "FEL", "DV7"]
+keywords: ["hardware transcoding", "hardware acceleration", "GPU", "NVIDIA", "NVENC", "Intel Quick Sync", "QuickSync", "QSV", "VAAPI", "AMD", "4K", "HDR tone mapping", "FEL", "DV7", "encoder preset", "encoding speed"]
 questions: ["How do I make Silo use my graphics card?", "Why does Activity show SW instead of hardware?", "Why is my CPU maxed out when converting 4K?", "Why don't my chapters show preview pictures?", "Why is there no picture when I hover over a skip marker?", "Do I need transcoding on to play Dolby Vision profile 7 rips?"]
 title: Set up transcoding and chapter previews
 description: Give Silo access to a GPU and check whether it is used during playback.
@@ -73,6 +73,18 @@ Re-probing tests the node's hardware again with real test encodes and updates it
 Silo refuses a re-probe while the node is using its encoder: for playback, a prepared download, or thumbnail extraction. The message reads "Node reprobe was refused or could not be confirmed". Disable the node or wait for its work to end, then try again. If the test can't finish, the node keeps its previous report, and running it again is safe.
 
 After you fix a GPU, you don't need to re-probe: the node notices on its own within about 15 minutes. Re-probe to check it straight away. Then play something that needs conversion to test the whole path.
+
+## Choose a transcode preset
+
+**Transcode preset**, under **Transcoding** on **Admin > Playback > Settings** just below **Hardware acceleration**, sets whether Silo favors speed or picture quality when it converts video for streaming:
+
+- **Speed** favors faster conversion, so more streams fit on the same CPU or GPU, with a less detailed picture.
+- **Balanced**, the default, sits between the two.
+- **Quality** favors a more detailed picture, but each stream takes more CPU or GPU work.
+
+Try **Speed** if conversions can't keep up when several people watch at once, and **Quality** if your hardware has room to spare. The preset applies on the main server and on [transcode nodes](/docs/transcode-nodes). Converted [downloads](/docs/downloads#choose-a-quality) and HDR video that Silo [converts for an SDR screen](#convert-hdr-for-sdr-screens) use their own fixed settings, whatever the preset.
+
+After you save, Silo uses the new preset for each conversion it starts, without a restart. To try it on a video that's already playing, start the video again.
 
 ## Allow 4K and HEVC output
 
