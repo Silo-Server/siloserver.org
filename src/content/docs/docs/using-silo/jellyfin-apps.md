@@ -130,7 +130,7 @@ on features Silo doesn't provide.
 
 Findroid opens videos and downloads without signing in. It can play a file
 as it is or download it only after the person who runs your server turns on
-[**Play without sign-in from the same address**](/docs/third-party-access#let-apps-play-without-sign-in-from-the-same-address).
+[**Allow playback without sign-in from the same IP address**](/docs/third-party-access#let-apps-play-without-sign-in-from-the-same-address).
 Until then, its player stays at 00:00 and shows no error.
 
 These aren't available in Jellyfin-compatible apps:
