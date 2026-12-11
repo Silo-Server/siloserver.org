@@ -48,6 +48,8 @@ With this on, Silo plays a video for an app that didn't sign in when an app that
 
 Jellyfin for Android TV 0.19 and later plays with this off. Silo's own apps, the web app, and Jellyfin apps that sign in for every video don't use it.
 
+Silo always serves subtitles this way, even with this setting off. While an app that signed in is playing a file, an app at the same address can load that file's subtitles without signing in, but not its video. Some Apple TV apps rely on this: they hand the subtitles to the TV's own player, which doesn't sign in. Anyone who shares the address can read those subtitles too.
+
 ## Seerr
 
 Seerr (formerly Jellyseerr) connects to Silo as a Jellyfin server, but its setup can't finish with a Silo account, because Silo doesn't report any account as a Jellyfin administrator. If your Seerr already connects to Silo, people sign in to it with their Silo accounts, the same way they [sign in to Jellyfin apps with a profile](/docs/jellyfin-apps#sign-in-with-your-profile).
