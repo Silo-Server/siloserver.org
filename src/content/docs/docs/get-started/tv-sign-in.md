@@ -34,9 +34,9 @@ the devices apart. Use one of the methods below instead.
 
 First connect the TV to your server. On Apple TV and Android TV, select your
 server under **No phone nearby?**, or select **Enter server address**, type the
-address, including any port number, and select **Connect**. On Roku, the
-address field is already open, and servers on your network are listed under
-**Found nearby**. On Apple TV and Roku, **Advanced options** lets you set the
+address, including any port number, and select **Connect**. On Roku, select
+your server under **Found nearby**, or type the address in the field that's
+already open and select **Connect**. On Apple TV and Roku, **Advanced options** lets you set the
 protocol and port separately. If the TV asks **Connect without encryption?**,
 continue only if you trust the address and it's on your home network.
 
