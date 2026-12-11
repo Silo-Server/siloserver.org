@@ -34,7 +34,7 @@ outside provider have their own policies.
 | The browser's push service | When a browser that allowed notifications needs one | The encrypted notification, including its title and text | Yes |
 | Email (SMTP), Discord, and webhooks | When a [notification](/docs/notification-delivery) or email is sent through that channel | The notification or email content | No. Each needs setup |
 | Simkl, MDBList ([Beta sync](/docs/watch-sync)) | Only for a profile that connected an account | Watch history, progress, watchlist, ratings, and playback activity, depending on the options chosen | No |
-| MDBList lists | When an administrator creates or syncs a list-based collection, or pastes a list's link while the server has no MDBList API key | Requests for the list | No |
+| MDBList lists | When an administrator creates or syncs a list-based collection, or pastes a list's link while creating one on a server without an MDBList API key | Requests for the list, with the server's MDBList API key when Silo reads the list through MDBList's API | No |
 | plex.tv or Emby Connect | During a [watch-history import](/docs/import-watch-history) that signs in there | Your Plex or Emby Connect sign-in, then requests for your servers and watch history | No |
 | GitHub and npm, for Jellyfin's web player | When an administrator installs or updates the Jellyfin web player | Download requests | No |
 
