@@ -1,7 +1,7 @@
 ---
 slug: docs/ai-services
-keywords: ["LLM", "AI subtitles", "auto-generate subtitles", "captions from audio", "machine translation", "GPT", "translation cost"]
-questions: ["Can Silo translate subtitles into another language?", "How do I make subtitles for a video that has none?", "Can I use my ChatGPT subscription instead of an API key?", "Why does translation say usage is paused?"]
+keywords: ["LLM", "AI subtitles", "auto-generate subtitles", "captions from audio", "machine translation", "GPT", "translation cost", "token usage", "AI spending"]
+questions: ["Can Silo translate subtitles into another language?", "How do I make subtitles for a video that has none?", "Can I use my ChatGPT subscription instead of an API key?", "Why does translation say usage is paused?", "How many tokens has Silo used?"]
 title: Configure AI services
 description: Connect AI providers or a ChatGPT plan, choose a model and reasoning level, set limits, and test one subtitle or description job.
 ---
@@ -79,6 +79,20 @@ Keep the default batch and audio-request sizes unless the provider reports a req
 Generated subtitle tracks are saved on the server, and anyone who can play the item can select them. Manage saved files under [Subtitle Files](/docs/subtitle-providers#inspect-saved-tracks).
 
 When anyone asks again to translate the same subtitle track into the same language with the same model, Silo reuses the saved translation and doesn't send the request to the provider. To translate it again, delete the AI track under **Admin > Libraries > Subtitle Files** first. After the subtitle file is edited, or a video with built-in subtitles is replaced, the next request makes a new translation. Creating subtitles from audio always runs again.
+
+## Check AI usage
+
+To see how much Silo uses your providers, open **Admin > Insights** in the web app, choose the **AI usage** tab, and pick a time range. The tab counts requests and the tokens each provider reported for them:
+
+- **Tokens per day** charts the period. Under **Total**, split it **By model** or **By feature**, or switch to **Input** or **Output**.
+- **By model** lists each model with its provider. A ChatGPT plan shows as **ChatGPT**, and a provider you've since removed shows as **Removed provider**.
+- **By feature** shows which part of Silo made the requests: **Subtitle translation**, **Metadata translation** for descriptions, **Subtitle transcription**, **Recommendations & search** for [embeddings](/docs/recommendations), and **Other**.
+
+Speech-to-text models report audio length instead of tokens, which appears under **Audio transcribed**. The tab doesn't show prices; compare the counts with your provider's pricing.
+
+When Silo can't use a reply and asks again, the unusable reply still counts if the provider reported usage for it, because the provider bills it. Requests the provider refused don't count, and neither do **Test text model** and the other connection tests.
+
+Usage is kept per UTC day for the whole server, so this tab has no library or timezone filter. Silo started counting when your server was updated to a version with this tab. If the time range starts before that, a notice at the top gives the first day counted.
 
 ## A test or job fails
 
