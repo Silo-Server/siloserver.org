@@ -801,6 +801,11 @@ const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
     margin-bottom: 1rem;
   }
 
+  /* Without JavaScript the controls stay hidden and every platform shows. */
+  .sc-controls[hidden] {
+    display: none;
+  }
+
   .sc-tablist {
     display: flex;
     flex-wrap: wrap;
