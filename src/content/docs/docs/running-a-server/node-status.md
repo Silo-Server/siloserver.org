@@ -1,7 +1,7 @@
 ---
 slug: docs/node-status
 keywords: ["node offline", "node down", "GPU utilization", "Quick Sync", "software encoding", "hwaccel", "worker health", "failover"]
-questions: ["Why does my node say unhealthy?", "Is my node's GPU actually being used?", "What does the amber Drift marker mean?", "When is it safe to shut down a transcode node?"]
+questions: ["Why does my node say unhealthy?", "Is my node's GPU actually being used?", "What does the amber Drift marker mean?", "When is it safe to shut down a transcode node?", "Why does a healthy node say a library folder is missing?"]
 title: Read node status
 description: Understand the state, acceleration, load, and capacity readings in Admin > Playback > Nodes, and the metrics each node exports.
 ---
@@ -34,12 +34,12 @@ A draining transcode node also has a line under its address that counts the work
 
 A transcode node that maps [library folders](/docs/transcode-nodes#choose-a-nodes-source-access) shows a warning under its address whenever a mapped folder can't be used:
 
-- **Library folder missing on this node:** (or **N library folders missing on this node:**) lists node paths the node can't find, usually an unmounted share or a share that stopped answering. Jobs for files in those folders run on another node or the main server if **Routing** allows, until the folder is back.
-- **Library folder this node may not read:** (or **N library folders this node may not read:**) lists node paths the node sees but can't open. Fix the folder's permissions, or on a Mac allow `silo` under **Network Volumes** in **System Settings > Privacy & Security > Files & Folders**. Until then, jobs for files in those folders run on another node or the main server if **Routing** allows.
+- **Library folder missing on this node:** (or **N library folders missing on this node:**) lists node paths the node can't find, usually an unmounted share, a share that stopped answering, or a Mac waiting for someone to allow a network volume prompt.
+- **Library folder this node may not read:** (or **N library folders this node may not read:**) lists node paths the node sees but can't open. Fix the folder's permissions, or on a Mac allow `silo` under **Network Volumes** in **System Settings > Privacy & Security > Files & Folders**.
 
-Hover over either line for its explanation. Opening the node's edit form repeats the warning under each affected row in **Library folders on this node**.
+Until a folder is readable again, jobs for files in it run on another node or the main server if **Routing** allows. The node's edit form repeats the warning under each affected row in **Library folders on this node**.
 
-A node's state only says whether Silo can reach it and whether it's draining. A node whose GPU stopped working or whose mapped library folder is missing still shows **Healthy**. Check its **Acceleration** block, and see [After a driver or device change](/docs/playback#after-a-driver-or-device-change).
+A node's state only says whether Silo can reach it and whether it's draining. A node whose GPU stopped working still shows **Healthy**; check its **Acceleration** block, and see [After a driver or device change](/docs/playback#after-a-driver-or-device-change). A node with a missing or unreadable mapped library folder also stays **Healthy** and shows the warnings above.
 
 ## Groups
 

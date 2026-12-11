@@ -1,6 +1,6 @@
 ---
 slug: docs/transcode-nodes
-keywords: ["distributed transcoding", "remote transcoding", "load balancing", "worker node", "second machine", "multiple servers", "cluster", "scale out", "offload transcoding", "node key", "GPU box", "no shared storage", "share a GPU", "friend's computer", "different mount path", "SMB share", "Network Volumes"]
+keywords: ["distributed transcoding", "remote transcoding", "load balancing", "worker node", "second machine", "multiple servers", "cluster", "scale out", "offload transcoding", "node key", "GPU box", "no shared storage", "share a GPU", "friend's computer", "different mount path", "path mapping", "path substitution"]
 questions: ["How do I use a second computer's GPU for converting?", "Can another machine handle streaming to take load off my server?", "Why isn't my extra machine getting any transcodes?", "How do I update a node without stopping playback?", "Does a transcode node need my database password?", "Can a node convert video without mounting my library?"]
 title: Add and check transcode nodes
 description: Add proxy and transcode nodes on other machines and check that playback uses them.
@@ -91,11 +91,11 @@ If a node with **Library mount on the node** mounts your library at a different 
 2. Enter the server's path in **Folder on the server**, such as `/mnt/media`, and the node's path in **Same folder on this node**, such as `/Volumes/media`.
 3. Select **Save**.
 
-Both folders must be full paths starting with `/` and not `/` itself. Each server folder can be listed once, up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
+Up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
 
-With **Library mount on the node**, the node must see each file at the expected path (the server's path or its mapped folder) with the same size and modification time. If its mount shows a different file, the node refuses that job, and Silo converts it on the main server if **Routing** allows that.
+With **Library mount on the node**, the node must be able to open the file at the expected path (the server's path or its mapped folder), and the file must be the same size as the server's copy; modification times can differ across mounts. If its mount shows a different file, the node refuses that job, and Silo converts it on the main server if **Routing** allows that.
 
-On a Mac, macOS asks permission the first time the node tries to read a network share, such as an SMB share under `/Volumes`. Saving a folder mapping checks the folder soon after you save, so the prompt usually appears before the first playback. Select **Allow**, or turn on **Network Volumes** for `silo` in **System Settings > Privacy & Security > Files & Folders**. While permission is pending or denied, or while a share doesn't answer, the node refuses jobs for files in that folder and Silo runs them on another node or the main server if **Routing** allows. **Admin > Playback > Nodes** lists missing or unreadable folders under the node's address; see [Read node status](/docs/node-status#node-state).
+On a Mac, macOS asks permission the first time the node tries to read a network share, usually soon after you save the mapping. Select **Allow**, or turn on **Network Volumes** for `silo` in **System Settings > Privacy & Security > Files & Folders**. Until you allow it, or while a share doesn't answer, the node refuses jobs for that folder and Silo runs them elsewhere if **Routing** allows. **Admin > Playback > Nodes** lists missing or unreadable folders under the node's address; see [Read node status](/docs/node-status#node-state).
 
 A node set to **Through the API servers** can't burn in some text subtitles, such as those inside an MP4 file. Silo converts that playback on a node with a mount or on the main server instead.
 

@@ -1,7 +1,7 @@
 ---
 slug: docs/mac
-keywords: ["Mac mini", "MacBook", "iMac", "M1", "M4", "Docker for Mac", "media engine", "LaunchAgent", "Sequoia", "menu bar app"]
-questions: ["Can I host my media server on a Mac mini?", "How do I add a Mac as a transcode node?", "Why does Silo in Docker on my Mac convert on the CPU?", "Do I need Homebrew for a Mac transcode node?", "What does mounts denied for /opt/silo mean?"]
+keywords: ["Mac mini", "MacBook", "iMac", "M1", "M4", "Docker for Mac", "media engine", "LaunchAgent", "Sequoia", "Apple silicon transcoding"]
+questions: ["Can I host my media server on a Mac mini?", "Can my Mac convert video for a Linux server?", "Why does Silo in Docker on my Mac convert on the CPU?", "Do I need Homebrew for a Mac transcode node?", "What does mounts denied for /opt/silo mean?"]
 title: Run Silo Server on a Mac
 description: Run Silo Server in Docker Desktop on a Mac, or add an Apple Silicon Mac as a transcode node for hardware video conversion.
 ---
@@ -27,41 +27,40 @@ Follow [Install Silo Server](/docs/install) with these changes:
 
 ## Convert video with the Mac's hardware
 
-This needs an Apple Silicon Mac running macOS 15 or later and a macOS account that stays signed in. Run a transcode node on the Mac itself, outside Docker, to convert video with VideoToolbox, the Mac's video hardware. Docker on a Mac runs Linux in a virtual machine that can't use VideoToolbox, so Silo in Docker converts video on the CPU. The same Mac node can also convert video for a Silo server on another machine over your local network or Tailscale.
+This needs an Apple Silicon Mac running macOS 15 or later and a macOS account that stays signed in. Run a transcode node on the Mac itself, outside Docker, to convert video with VideoToolbox, the Mac's video hardware. Docker on a Mac runs Linux in a virtual machine that can't use VideoToolbox, so Silo in Docker converts video on the CPU.
 
-On a Mac without a display, such as a Mac mini, turn on automatic login and keep the Mac from sleeping, for example with **Prevent automatic sleeping when the display is off** in **System Settings > Energy**. The node keeps the Mac awake while it converts video, though a Mac that sleeps while idle goes offline until it wakes.
-
-The node installer downloads Silo FFmpeg beside the node on its own, so you don't need Homebrew. If that download fails, for example when the Mac can't reach GitHub, the installer uses Silo FFmpeg in `/opt/silo-ffmpeg` or Homebrew's `ffmpeg-full` if one is already installed; without one, it stops until the Mac can reach GitHub or you install `ffmpeg-full`.
+On a Mac without a display, such as a Mac mini, turn on automatic login and keep the Mac from sleeping, for example with **Prevent automatic sleeping when the display is off** in **System Settings > Energy**. The node keeps the Mac awake while it converts video, but a Mac that sleeps while idle is offline to Silo until it wakes.
 
 ### Add a Mac
 
-1. Open **Admin > Playback > Nodes** and select **Add a Mac**.
+1. In the web app, open **Admin > Playback > Nodes** and select **Add a Mac** under **Transcode Nodes**. If **Add a Mac** doesn't appear, your server build doesn't include the Mac node binary; [set up the node by hand](#set-up-the-node-by-hand) instead.
 2. Enter a **Name** (it starts as `Mac`).
-3. Under **How the server and the Mac reach each other**, choose **Local network** if the server and the Mac are on the same network (including Docker Desktop on the same Mac), **Tailscale** if both are on the same tailnet, or **Custom addresses** to enter both addresses yourself, for example behind a reverse proxy. With **Tailscale**, Tailscale has to run on the server's machine itself, not only in the [Tailscale plugin](/docs/tailscale).
-4. Check **Address the Mac uses for this server** and change it if needed. If you chose **Custom addresses**, also enter **Address the server uses for the Mac**, such as `http://mac-mini.example:8100`.
-5. Select **Create pairing**. If the server can't load its connection details (`Couldn’t load this server’s addresses, so a pairing can’t be created yet.`), wait until the server is ready and select **Retry**.
-6. Finish setup on the Mac from either tab. Each pairing works once and expires after an hour; select **Cancel pairing** if you want to stop before it finishes.
-   - On the **Silo Node app** tab (the default), select **Download Silo Node** to get the menu bar app from [GitHub Releases](https://github.com/Silo-Server/silo-node-mac/releases/latest) and open it. Copy the pairing text with **Copy**, paste it into Silo Node with **Paste**, choose the button naming your server (such as **Add This Mac to 192.168.1.10**), and confirm with **Install and Run**. Silo Node checks both the checksum and Silo's Apple Developer ID signature on the downloaded node binary, so it works with official Silo Server release images. If you built the server from source or a fork, use the **Terminal** tab instead.
+3. Under **How the server and the Mac reach each other**, choose **Local network** (also for Docker Desktop on the same Mac), **Tailscale**, or **Custom addresses**. For **Tailscale**, Tailscale must run on the server's machine itself, not only in the [Tailscale plugin](/docs/tailscale).
+4. Check that **Address the Mac uses for this server** is an address the Mac can reach, such as `http://192.168.1.10:8090`, and change it if not. With **Custom addresses**, also enter **Address the server uses for the Mac**, such as `http://mac-mini.example:8100`.
+5. Select **Create pairing**. If it's disabled with `Couldn’t load this server’s addresses, so a pairing can’t be created yet.`, wait until the server is ready and select **Retry** first.
+6. Finish setup on the Mac from either tab. Each pairing is for one Mac and expires after an hour; select **Cancel pairing** if you want to stop before it finishes.
+   - On the **Silo Node app** tab (the default), Silo Node installs only a node binary signed by Silo, so it works with official Silo Server release images; for a server built from source or a fork, use the **Terminal** tab. Select **Download Silo Node** to get the disk image from [GitHub Releases](https://github.com/Silo-Server/silo-node-mac/releases/latest), open the `.dmg`, drag **Silo Node** to **Applications**, and open it. Copy the pairing text with **Copy**, paste it into Silo Node with **Paste**, choose the button naming your server (such as **Add This Mac to 192.168.1.10**), and confirm with **Install and Run**.
    - On the **Terminal** tab, copy the command with **Copy**, open Terminal on the Mac, paste it, and press Return. Don't run it with `sudo`: the installer refuses to run as root. The command downloads the node binary from your server, verifies its checksum, and installs it.
+7. When the dialog shows your node is ready (for example, **Mac is ready and converts video with VideoToolbox.**), select **Done**.
 
-The installer downloads Silo FFmpeg, sets up the node for your macOS account so it starts each time you log in, and writes its log to `~/Library/Logs/Silo/node.log`. Silo checks that it can reach the Mac and that VideoToolbox passes, then adds the node enabled with **Hardware Acceleration** set to **VideoToolbox** and **Source access** set to **Through the API servers**. If a check fails, for example because the Mac's firewall blocks incoming connections, the dialog explains why and keeps retrying until the pairing expires.
+The installer downloads Silo FFmpeg beside the node, so you don't need Homebrew. If the Mac can't reach GitHub, the installer falls back to Silo FFmpeg in `/opt/silo-ffmpeg` or Homebrew's `ffmpeg-full` if one is already installed, or stops until the Mac can reach GitHub or you install `ffmpeg-full`. The installer sets up the node for your macOS account so it starts each time you log in, and writes its log to `~/Library/Logs/Silo/node.log`.
 
-If the Mac already runs a working Silo node, the installer stops instead of overwriting it and tells you to remove that node first.
+Silo checks that it can reach the Mac and that VideoToolbox passes, then enables the node with **Hardware Acceleration** set to **VideoToolbox**. If a check fails, for example because the Mac's firewall blocks incoming connections, **Add a Mac** explains why and the Mac keeps retrying until the pairing expires. If the Mac already runs a working Silo node, the installer stops instead of overwriting it and tells you to remove that node first.
 
-Once set up, the Silo Node menu bar app shows active conversions, the node's CPU and memory use, shared folder status, free space, and the FFmpeg and node versions. From its menu you can **Open Nodes in Silo**, **Show Node Log**, **Restart Node**, **Remove Node from This Mac…**, or turn on **Open at Login** to reopen the menu bar item when you log in. The node itself runs at login either way, and **Quit Silo Node** leaves the node running.
+The Silo Node menu bar app shows active conversions, the node's CPU and memory use, and shared folder status. Its menu lets you **Open Nodes in Silo**, **Show Node Log**, **Restart Node**, **Remove Node from This Mac…**, or turn on **Open at Login**. **Quit Silo Node** closes only the menu bar item; the node keeps running and starts at login either way.
 
-Because **Add a Mac** sets **Source access** to **Through the API servers**, the node reads your media through the server and needs no access to your library folder. If the Mac mounts your media directly, such as an SMB share under `/Volumes`, edit the node to switch **Source access** to **Library mount on the node** and map the folders as in [Choose a node's source access](/docs/transcode-nodes#choose-a-nodes-source-access).
+Paired Mac nodes start with **Source access** set to **Through the API servers**, so the node reads your media through the server and needs no access to your library folder. If the Mac mounts your media directly, such as an SMB share under `/Volumes`, edit the node to switch **Source access** to **Library mount on the node** and map the folders as in [Choose a node's source access](/docs/transcode-nodes#choose-a-nodes-source-access).
 
 ### Set up the node by hand
 
-If you prefer not to use **Add a Mac**, for example to script an install alongside Docker Desktop on the same Mac:
+To add the node without a pairing, for example from a script or on a server build without Mac pairing:
 
 1. Open **Admin > Playback > Nodes** and select **Add Transcode**.
 2. Enter a **Name**, such as `Mac`.
 3. Enter `http://host.docker.internal:8100` as the **URL** if Silo runs in Docker Desktop on the same Mac, or the Mac's address and port `8100` if the server runs on another machine.
 4. Set **Source access** to **Through the API servers** (or keep **Library mount on the node** and map the folders) and select **Save**.
 5. Select **Issue key**, copy the **Node key** with the button beside it, and select **I saved the key**. The key isn't shown again, and the installer doesn't use **Server address for the node** or **Node settings** from this dialog. If you selected **Not now**, select **Issue key** under the node's address.
-6. While Silo is running, copy `/usr/share/silo/nodes/silo-darwin-arm64` out of the server's container onto the Mac and run the installer without `sudo`. When Silo runs in Docker Desktop on the same Mac, run these from the folder with your Compose file:
+6. While Silo is running, extract the node binary on the server and install it on the Mac without `sudo`. When Silo runs in Docker Desktop on the same Mac, run both commands from the folder with your Compose file (for a server on another machine, run `docker compose cp` there, copy `./silo` to the Mac with a tool such as `scp`, then run `./silo node install` on the Mac):
 
    ```sh
    docker compose cp silo:/usr/share/silo/nodes/silo-darwin-arm64 ./silo
@@ -93,9 +92,9 @@ After you [update Silo](/docs/updates), update the Mac node so it matches the se
   ./silo node install
   ```
 
-- If Silo runs on another machine, copy `/usr/share/silo/nodes/silo-darwin-arm64` from the updated server container to the Mac and run `./silo node install`, or remove the node from the Mac and from **Admin > Playback > Nodes** and pair it again with **Add a Mac**.
+- If Silo runs on another machine, run `docker compose cp silo:/usr/share/silo/nodes/silo-darwin-arm64 ./silo` on the server, copy `./silo` to the Mac (for example with `scp`), and run `./silo node install` from that folder. You can also remove the node from the Mac and from **Admin > Playback > Nodes** and pair it again with **Add a Mac**, though re-pairing creates a new node entry and resets custom settings such as **Source access** and **Library folders on this node**.
 
-Running `./silo node install` keeps the node's server address, key, port, and any other variables in `node.env`, downloads the matching Silo FFmpeg release if it changed, and replaces the running node. If the node is converting video, it waits for those streams to finish first, for up to 10 minutes.
+Running `./silo node install` keeps the node's server address, key, port, and any other variables in `node.env`, downloads the matching Silo FFmpeg release if it changed, and replaces the running node. If the node is converting video, it waits for those streams to finish first, for up to 10 minutes by default.
 
 ## Remove the node
 
