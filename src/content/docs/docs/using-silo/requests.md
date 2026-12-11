@@ -22,11 +22,23 @@ account is allowed to use them. The person who runs the server sets this up in
 4. Follow its progress under **Yours** in the web app, or in the **Your
    requests** row on the Requests page in the other apps.
 
-If a title is already in the library, its page shows **Open in library**
-(**Open in Library** in the Apple and Android apps) instead of the request
-button. If it's already requested, the page shows the request's progress. If
+If a title is already in the library, opening it takes you to its page in the
+library. If it's already requested, the page shows the request's progress. If
 you can't request it, the page says why, for example **Request limit
 reached**.
+
+## Choose seasons of a series
+
+In the web app, **Request series** opens a list of the series' seasons. The
+seasons that have aired and aren't in the library are already picked. Change
+the picks if you want, including upcoming seasons, then send the request. In
+the other apps, a series request covers every season that has aired and isn't
+in the library yet.
+
+To request the missing seasons of a series that's already in the library, open
+the series in the web app, open the **More actions** menu, and choose
+**Request Seasons**. It's there only if the server can download single
+seasons.
 
 ## Get notified about someone else's request
 
@@ -55,24 +67,36 @@ as long as the request hasn't been sent to a download server yet.
 
 ## Request statuses
 
-In the web app and the Android apps, a request moves through **Pending**
-(waiting for approval), **Approved**, **Queued**, **Downloading**, and
-**Completed** (in the library and ready to watch). A request that ends early
-shows **Declined**, **Cancelled**, or **Failed**.
+In the web app, a request shows **Pending** (waiting for approval),
+**Approved**, **Processing** (sent for download), **Partially available**
+(some episodes of the requested seasons have arrived), or **Available** (in
+the library and ready to watch). A request that ends early shows **Declined**,
+**Cancelled**, or **Failed**. Under **Yours**, requests are grouped into
+**Needs attention**, **On the way**, **In your library**, and **Cancelled**.
+**What the statuses mean** explains each one.
 
-The Apple apps group these into five labels:
+In the Apple and Android apps, a request shows **Pending**, **Queued**,
+**Downloading**, **Adding to library**, **Partly in library**, or **In
+library**, or **Declined** or **Failed** if it ended early. Some screens spell
+these out, for example **Waiting for approval** or **Queued for download**.
+An approved request shows **Queued** until it starts downloading. **My
+Requests** groups requests under **In progress**, **Needs you**, and
+**Available**. **Unavailable** means you can't request the title right now.
 
-| Apple label | Meaning |
-| --- | --- |
-| **Pending** | Waiting for approval. You can cancel it from **My Requests** with **Cancel Request**. |
-| **On the way** | Approved, queued, or downloading. |
-| **In library** | Ready to watch. |
-| **Needs attention** | Declined or failed, with the reason when there is one. You can [remove a failed request](#remove-a-failed-request) if none of it arrived. |
-| **Unavailable** | Can't be requested right now, or the request was cancelled. |
+If your requests are approved automatically, a new request skips **Pending**.
+Until a request is sent for download, you can cancel it with **Cancel
+request** on the title's page or under **Yours** in the web app. In the Apple
+and Android apps, you can cancel a **Pending** request with **Cancel
+Request** on its page.
 
-When a request is complete, the title shows up in the library. You can also
-get an alert when it arrives through your
-[notification preferences](/docs/notification-inbox).
+If an admin declines a request and gives a reason, the web app and the Android
+apps show it with the request. You can
+[remove a failed request](#remove-a-failed-request) if none of it arrived.
+
+When a request is complete, the title shows up in the library. Silo can also
+alert you when it arrives: in the web inbox, and as a push notification on an
+iPhone, iPad, or Android phone or tablet. Choose your alerts in
+[Manage your notifications](/docs/notification-inbox).
 
 ### Remove a failed request
 
