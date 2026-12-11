@@ -137,8 +137,9 @@ library page. Changes save as you go.
 - Choose **Add row** to add your own row, for example one of your
   [collections](/docs/collections).
 - If your server has [requests](/docs/requests) on, **Add row** also offers
-  **Your requests**, under **Keep watching**, which shows the titles you asked
-  for once they're available.
+  two rows of requested titles once they're available: **Your requests**, under
+  **Keep watching**, for the ones you asked for, and **Recently requested**,
+  under **What's new**, for everyone's.
 - In a row's action menu, **Edit row…** renames it, and **Use the original
   name** undoes a rename.
 - Under **More**, **Export layout** saves your rows for every page to a file,
