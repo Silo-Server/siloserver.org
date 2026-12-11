@@ -119,8 +119,8 @@ While the party plays:
 - If someone's video stops to buffer, the party waits for them briefly. If
   they're still not ready, it keeps playing and they catch up.
 - Silo doesn't lower your quality on its own. If your connection can't keep
-  up, Silo offers to lower it for you. You can still change the quality
-  yourself.
+  up, the web, Apple, and Android apps offer to lower it for you. You can
+  still change the quality yourself.
 
 The host can send everyone back to the party to choose something else, with
 **Stop for everyone** in the web app or **Return everyone to lobby** in the
