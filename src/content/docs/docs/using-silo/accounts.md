@@ -124,9 +124,9 @@ recovery process.
 After 10 different wrong passwords for the same username or email address
 within 15 minutes, Silo locks that name for 15 minutes in every app.
 Retrying the same wrong password a few times doesn't add to the count. Once
-the name is locked, sign-in fails even with the right password. The web app shows
-`Too many failed sign-ins for this name. Try again later.`, and the Silo apps
-say there were too many attempts. Wait 15 minutes, then sign in again.
+the name is locked, sign-in fails even with the right password. The web app
+shows `Too many failed sign-ins for this name. Try again later.`, and the
+Silo apps say there were too many attempts. Wait 15 minutes, then sign in again.
 
 While the name is locked:
 

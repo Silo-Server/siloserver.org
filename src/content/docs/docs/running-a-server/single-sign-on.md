@@ -51,7 +51,7 @@ In the iPhone, iPad, Mac, and Android apps, signing in with the provider opens t
 
 People then sign in with their directory username and password in the usual sign-in form. An account that still has its own Silo password keeps signing in with that password until it's [connected to the directory](#choose-who-gets-an-account).
 
-Silo counts failed sign-ins for each directory username too. After 10 different wrong passwords within 15 minutes, Silo [locks the name](/docs/configuration#failed-sign-ins-per-name) and stops sending its passwords to the directory for 15 minutes. A repeated wrong password, such as an app retrying an old one, counts once toward Silo's limit, for up to 100 repeats in 15 minutes, but goes to the directory every time. A directory that locks accounts after a few failed attempts can lock the account before Silo does.
+Silo counts failed sign-ins for each directory username too. After 10 different wrong passwords within 15 minutes, Silo [locks the name](/docs/configuration#failed-sign-ins-per-name) and stops sending its passwords to the directory for 15 minutes. A repeated wrong password, such as an app retrying an old one, counts once toward Silo's limit for up to 100 repeats in 15 minutes. Silo still sends each retry to the directory, so a directory that locks accounts after a few failed attempts can lock the account before Silo does.
 
 ## Choose who gets an account
 
