@@ -138,7 +138,7 @@ Some tools write XML with a link on the line after it. Silo reads the XML and ad
 | `<namedseason number="1">` in `<tvshow>` | season | season name, when the season's `season.nfo` gives none |
 | `<title>`, `<aired>` (or `<premiered>` or `<releasedate>`), `<uniqueid>`, and `<thumb>` in `<episodedetails>` | episode | episode title, air date, provider IDs, and episode image |
 
-Ratings other than IMDb and TMDB show only after you turn them on under **Ratings** in **Admin > Settings > Library & Metadata**.
+Ratings other than IMDb and TMDB show only after you turn them on under **Ratings** in **Admin > Settings > Library & Metadata**. While a Rotten Tomatoes score is off, Silo doesn't sort by it, so a [smart collection](/docs/collections#fill-it-from-rules) ordered by that score lists its titles newest added first.
 
 An episode's `<uniqueid>` applies only to the episode it describes, so Silo skips it in an NFO that covers several episodes or gives numbers that don't match the file name.
 
