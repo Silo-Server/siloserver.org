@@ -55,7 +55,7 @@ and **Show title** matches each episode's show.
 **Keyword** takes text you type. With **is**, it matches a title when one of
 its keywords is exactly that text, ignoring case: `heist` finds a title with
 the keyword `Heist`, but not one with only `heist movie`. **is not** leaves
-those titles out.
+those titles out. For episodes, it checks the show's keywords.
 
 A smart collection keeps itself up to date: titles added to your libraries
 later join it when they match. You can create it even if nothing matches yet.
