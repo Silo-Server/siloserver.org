@@ -13,7 +13,7 @@ Requests let people ask for movies or series that your server doesn't have. Appr
 1. Open **Admin > Requests > Settings**.
 2. Turn on **Allow requests**.
 3. Under **Approval**, choose **An admin approves** to review each request, or **Approve automatically**.
-4. Set **Request limit** and **Limit window**. Declined and failed requests don't count toward the limit. Admin accounts have no limit, even one set for their access group or account, but approval still applies to them.
+4. Set **Request limit** and **Limit window**. Declined and failed requests don't count toward the limit. Admin accounts have no limit, but the approval rule still applies to them.
 5. Choose **Save**.
 6. Ask one user to submit a request, and look for it in **Admin > Requests > Queue**.
 
