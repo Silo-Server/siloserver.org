@@ -55,11 +55,12 @@ and **Show title** matches each episode's show.
 A smart collection keeps itself up to date: titles added to your libraries
 later join it when they match. You can create it even if nothing matches yet.
 
-If you choose **RT Critic Rating** or **RT Audience Rating** under **Order**
-and the person who runs your server later turns that score off, the collection
-keeps the same titles, including its **Max titles** cap. Its page and Home row
-list them newest added first until they turn the score back on. A sort you pick
-on the collection's page still applies.
+If you set **Order** to **RT Critic Rating** or **RT Audience Rating** and the
+person who runs your server later turns that score off, the collection's page
+and Home row list its titles newest added first until the score is back on. The
+score still picks which titles it holds, so with **Max titles** set you see the
+same titles in a different order. On the collection's page, any other sort you
+choose while browsing still applies.
 
 ### Follow a list
 
