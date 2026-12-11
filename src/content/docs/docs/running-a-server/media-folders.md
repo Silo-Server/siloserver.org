@@ -116,9 +116,11 @@ Silo reads these forms as well.
 | Editions | `{edition-Director's Cut}`, or words such as `Extended`, `Theatrical`, or `Director's Cut` in the name |
 | Multipart movies | `Movie Name (2024) cd1.mkv`, `disc2`, `part1`, `pt2` |
 
-A file named for several episodes, such as `S01E03-E05`, appears under each episode in its range, and each of those episodes plays the file. Finishing the file marks every episode in the range watched. If you stop partway, your place is saved on the first episode. A file covers at most 11 episodes: its first and the 10 after it.
+A file named for several episodes, such as `S01E03-E05`, shows as one entry in its season, on the first episode. The entry has the first episode's title, the range (S01E03–E05), and a tag with the number of episodes, such as **3 episodes**. When the episodes have different descriptions, the entry's page has a tab for each. The other episodes in the range don't get entries of their own, but search still finds them, and opening one leads you to the entry that plays it. A file covers at most 11 episodes: its first and the 10 after it.
 
-After you upgrade from a version that listed only the first episode, existing files like this stay that way until Silo scans the library again. The [daily library scan](/docs/autoscan) does that on its own. If you've turned it off, [scan the library](/docs/manage-libraries#scan-or-refresh).
+Marking the entry watched or unwatched, or finishing the file, marks every episode in the range. If you stop partway, your place is saved on the first episode. [Jellyfin-compatible apps](/docs/jellyfin-apps) still list each episode separately.
+
+After you upgrade from a version that played such a file only as its first episode, the other episodes don't play it until Silo scans the library again. The [daily library scan](/docs/autoscan) does that on its own. If you've turned it off, [scan the library](/docs/manage-libraries#scan-or-refresh).
 
 [Editions](#other-names-for-the-same-edition) and multipart files of one movie are grouped under the same title.
 
