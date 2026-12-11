@@ -122,7 +122,7 @@ Start with **Admin > Autoscan > Activity**. In **Polls**, expand an event to see
 
 **Activity** keeps 30 days of polls and webhook deliveries. The **Database Maintenance** task in **Admin > Server > Scheduled Tasks** removes older ones every day, at 05:00 by default. An event whose scan is still queued or running stays until the scan ends. A scan in **Scans** stays listed after its event is removed, but it shows **Autoscan** instead of the source's name and has no poll status. To keep events for longer, change the stored setting `autoscan.events_retention_days` through the [admin API](/docs/api). It accepts 1 to 3650 days and has no control in the web app. The next maintenance run uses the new value.
 
-**Debounce** under **Polling defaults** on **Admin > Autoscan > Settings** skips repeat reports of an unchanged file that arrive within that many seconds. It never skips a changed or deleted file. After an event is handled, look in the library to see whether the file was scanned and matched.
+**Debounce window** under **Polling defaults** on **Admin > Autoscan > Settings** skips repeat reports that arrive within that many seconds for a file whose size and modification time haven't changed. Deleted files, and files with a new size or modification time, are still scanned. After an event is handled, look in the library to see whether the file was scanned and matched.
 
 ## If old titles stay after a folder rename
 
