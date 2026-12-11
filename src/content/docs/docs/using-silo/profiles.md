@@ -174,32 +174,32 @@ either way.
 
 ### Allow a server collection above a profile's limit
 
-To let a profile with a rating or advisory-age limit watch every title in a
-server collection, allow the collection for it. In the web app, from the
-primary profile:
+To let a profile watch the movies and series in a collection your server
+administrator made, even ones above its rating or advisory-age limit, allow
+that collection for the profile. In the web app, from the primary profile:
 
-1. Find the collection under **Server collections** on **Collections**, or on a
-   library's **Collections** tab, and select the ⋯ button on its poster. On
+1. Open **Collections**, or a library's **Collections** tab. Point to the
+   collection's poster and select the ⋯ button that appears in its corner. On
    the collection's own page, open **More actions** instead.
 2. Choose **Allow for…**. It appears only when another profile on the account
    has a rating or advisory-age limit.
-3. Tick each profile that should see the collection. Each tick saves right
-   away.
+3. Tick each profile that should see the collection, or untick one to stop
+   allowing it. Each change saves right away.
 
 Titles added to the collection later are allowed too, and titles removed from
-it are hidden again. A smart collection picks up
-newly matching titles after a library scan, or within an hour.
+it stop being allowed. In a smart collection, newly matching titles are allowed
+after the next library scan, or otherwise within about an hour.
 
 An allowance lifts only the rating and advisory-age limits. Titles in a
-library the profile can't use stay hidden. If the server administrator hides
-the collection from its **Collections** tab, the allowance pauses until they
-show it again.
+library the profile can't use stay hidden. The allowance pauses while the
+server administrator hides the collection from its **Collections** tab, or
+while your account can't use any of the collection's libraries.
 
 To see or remove allowances, select **Edit** on the profile in
 **Settings > Profiles**. **Allowed collections**, under **Allowed titles**,
 lists each server collection with its title count, and says
-`Paused: this server collection is hidden` while it's hidden. Select the X
-beside a collection to stop allowing it.
+`Paused: this server collection is hidden` while its allowance is paused.
+Select the X beside a collection to stop allowing it.
 
 ### Keep a child in their profile on a shared device
 
