@@ -1,7 +1,7 @@
 ---
 slug: docs/requests
 keywords: ["request a movie", "ask for a movie", "missing movie", "Seerr", "Overseerr", "Jellyseerr", "delete a request", "request failed"]
-questions: ["How can I ask for a show that isn't on the server?", "What does pending mean on my request?", "Why don't I see a Requests option?", "Can I get an alert when a show someone else asked for arrives?", "How do I get rid of a request that failed?"]
+questions: ["How can I ask for a show that isn't on the server?", "What does pending mean on my request?", "Why don't I see a Requests option?", "Can I get an alert when a show someone else asked for arrives?", "How do I get rid of a request that failed?", "Why can I request a movie the server already has?"]
 title: Request a movie or series
 description: Request a missing title and follow its progress.
 ---
@@ -23,7 +23,9 @@ account is allowed to use them. The person who runs the server sets this up in
    requests** row on the Requests page in the other apps.
 
 Opening a title that's already in the library, from search or Requests, takes
-you straight to it. In the Apple, Android, and Roku apps, a series that still
+you straight to it. If the server has a movie or series only at a higher
+quality than you're allowed to play, such as 4K when you're limited to 1080p,
+you can request it like a title the library doesn't have. In the Apple, Android, and Roku apps, a series that still
 has a request for missing seasons opens that request instead. If a title is
 already requested, its page shows the request's progress. If you can't request
 it, the page says why, for example **Request limit reached**.
@@ -56,6 +58,12 @@ When you add a title the library doesn't have to your
 requests it for you, or follows the request someone else already made for it.
 Request limits and approval work the same as for the request button. When the
 title arrives, you're notified as for any request you made.
+
+The same goes for a title the library has only at a higher quality than you're
+allowed to play, when you add it from its request page in the web app rather
+than from the library. If someone already has an open request for it, Silo
+doesn't follow that request for you. Choose **Notify me when available** on its
+page instead.
 
 To keep watchlist titles without requesting them, open **Settings > Requests**
 in the web app and turn off **Request titles I add to my watchlist**. You're
