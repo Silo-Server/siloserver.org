@@ -60,7 +60,7 @@ Under **Advanced** in the channel:
 
 - **Webhooks per person** (10 by default) limits how many destinations each person can add.
 - **Deliveries per person** (60 per minute by default) limits how many posts about new media each person's webhooks send. Posts over the limit are dropped, but those notifications still reach the inbox.
-- **Allow webhooks to private addresses** lets webhooks reach LAN and localhost addresses. It is meant for development, so leave it off.
+- **Allow webhooks to private addresses** lets webhooks reach LAN and localhost addresses. It's meant for development, so leave it off.
 
 ## Server channels
 
@@ -68,7 +68,7 @@ Under **Advanced** in the channel:
 
 Server channels post every selected event, whatever each viewer's own preferences, so use them only where the whole audience should see the announcements.
 
-Under **Advanced** in the channel, **Batch window** holds new media for 300 seconds by default, so a season that arrives together posts as one message. **Mention the requester on Discord** tags the person who asked for a title in request posts. Someone who hasn't linked Discord appears by their Silo username instead.
+Under **Advanced** in the channel, **Batch window** holds new media for 300 seconds by default, so a season that arrives together posts as one message. Turn on **Mention the requester on Discord**, which is off by default, to tag the person who asked for a title in request posts. Someone who hasn't linked Discord appears by their Silo username instead.
 
 ## Missing or delayed notifications
 
