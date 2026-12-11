@@ -32,7 +32,14 @@ Under a transcode node's address, **Key issued** means you've issued the node it
 
 A draining transcode node also has a line under its address that counts the work left, such as **Draining · 2 transcodes left**. Once nothing is left, a node you drained shows **Drained · safe to stop**, and a node that's stopping shows **Drained · no work left** just before it exits. A node you drained shows **Draining · not answering** while it's **Unhealthy**, such as while it's stopped, and **Drain requested** while its switch is off. Turning the switch back on doesn't resume it.
 
-A node's state only says whether Silo can reach it and whether it's draining. A node whose GPU stopped working still shows **Healthy**. Check its **Acceleration** block, and see [After a driver or device change](/docs/playback#after-a-driver-or-device-change).
+A transcode node that maps [library folders](/docs/transcode-nodes#choose-a-nodes-source-access) shows a warning under its address whenever a mapped folder can't be used:
+
+- **Library folder missing on this node:** (or **N library folders missing on this node:**) lists node paths the node can't find, usually an unmounted share or a share that stopped answering. Jobs for files in those folders run on another node or the main server if **Routing** allows, until the folder is back.
+- **Library folder this node may not read:** (or **N library folders this node may not read:**) lists node paths the node sees but can't open. Fix the folder's permissions, or on a Mac allow `silo` under **Network Volumes** in **System Settings > Privacy & Security > Files & Folders**. Until then, jobs for files in those folders run on another node or the main server if **Routing** allows.
+
+Hover over either line for its explanation. Opening the node's edit form repeats the warning under each affected row in **Library folders on this node**.
+
+A node's state only says whether Silo can reach it and whether it's draining. A node whose GPU stopped working or whose mapped library folder is missing still shows **Healthy**. Check its **Acceleration** block, and see [After a driver or device change](/docs/playback#after-a-driver-or-device-change).
 
 ## Groups
 
@@ -50,7 +57,7 @@ The badge shows the encoder the node's FFmpeg verified with a real test encode o
 
 | Badge | Meaning |
 | --- | --- |
-| **QSV**, **VAAPI**, or **NVENC** in green | The encoder passed its test. Hover to see the device. |
+| **QSV**, **VAAPI**, **NVENC**, or **VIDEOTOOLBOX** in green | The encoder passed its test. Hover to see the device. |
 | The same badges in amber | The encoder is set for this node but failed its test. Hover to see FFmpeg's reason. Transcodes still try it, because the node's **Hardware Acceleration** setting names it. |
 | The same badges, plain | The encoder is in use, but the node reported no test for it. This happens when it had no device to test. |
 | **SW** | No hardware encoder passed, so the node encodes in software. |
