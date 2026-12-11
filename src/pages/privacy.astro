@@ -242,15 +242,14 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   </p>
 
   <h3>Diagnostics in Silo for Roku</h3>
-  <p>Silo for Roku handles diagnostics differently in these ways:</p>
   <ul>
     <li>
-      It always keeps a diagnostic log, redacted as each line is written, on
-      the device as described in Section 3. It assembles a report only when
-      you send one.
+      Silo for Roku always keeps a diagnostic log, redacted as each line is
+      written, on the device as described in Section 3. It assembles a report
+      only when you send one.
     </li>
     <li>
-      You send a report from <strong>Settings › Diagnostics › Send
+      You send a report from <strong>Settings > Diagnostics > Send
       Diagnostics Now</strong>, or by selecting <strong>Send Report</strong>
       when the app asks after Roku closed it unexpectedly. Both describe what
       a report contains first. <strong>Don't Send</strong> or
@@ -274,7 +273,7 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     </li>
     <li>
       The app remembers the five reports it sent most recently.
-      <strong>Settings › Diagnostics › Delete Sent Reports</strong> asks the
+      <strong>Settings > Diagnostics > Delete Sent Reports</strong> asks the
       collector to delete them, and their report references stop working.
     </li>
   </ul>
@@ -362,8 +361,8 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     </li>
   </ul>
   <p>
-    Silo for Roku asks for no permissions; Roku apps have none to request. It
-    uses the local network in these ways:
+    Silo for Roku asks for no permissions, because Roku apps have none to
+    request. It uses the local network as follows:
   </p>
   <ul>
     <li>
@@ -422,9 +421,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     On Roku, Roku handles voice input under
     <a href="https://docs.roku.com/published/userprivacypolicy/en/us"
       >Roku's privacy policy</a
-    >: it turns speech on its keyboard into text, and spoken playback
-    commands such as "pause" into commands, and Silo receives only the text
-    or command. Roku also shares your Roku account email address with Silo
+    >. When you speak instead of typing on Roku's keyboard, Roku converts
+    your speech into text, and it converts spoken playback requests such as
+    "pause" into commands. Silo receives only the
+    resulting text or command. Roku also shares your Roku account email address with Silo
     for Roku only if you agree to it (see Section 2). Silo for Roku tells
     Roku OS when it finishes launching and while it waits on setup and
     sign-in screens, which Roku requires to measure launch time; these
