@@ -1,7 +1,7 @@
 ---
 slug: docs/downloads
 keywords: ["offline", "airplane", "save to phone", "watch without internet"]
-questions: ["Can I take movies with me on a trip with no Wi-Fi?", "Why is Original the only quality I can pick?", "Why don't I see a download button?", "How do I delete downloaded episodes from my phone?"]
+questions: ["Can I take movies with me on a trip with no Wi-Fi?", "Why is Original the only quality I can pick?", "Why don't I see a download button?", "How do I delete downloaded episodes from my phone?", "Can I download a show's 1080p copy instead of the 4K one?"]
 title: Download for offline use
 description: Save movies and episodes on a phone or tablet to watch without a connection.
 ---
@@ -33,13 +33,21 @@ one go.
 2. Tap **Download** next to **Watchlist**.
 3. Under **One Time**, choose the season, such as **Season 2**, or **All
    Episodes**.
-4. Pick a **Quality** if you don't want your default, then tap **Download**.
+4. If the show has more than one cut, choose one under **Edition**. If it has
+   more than one version, choose one under **Version**. Both start on what the
+   show's page shows, so you don't need to change them there first.
+5. Pick a **Quality** if you don't want your default, then tap **Download**.
 
-Each episode follows the **Version** shown on the show's page. If the page
-shows a 1080p SDR version, for example, each episode gets its own version
-closest to that one. Episodes already on your device keep the file they have,
-so downloading the season again with another version adds only the episodes
-you don't have yet.
+Each episode gets its own version closest to the one you chose. If you choose
+a 1080p SDR version, for example, each episode gets its 1080p SDR file, or the
+nearest it has. Episodes already on your device keep the file they have, so
+downloading the season again with another version adds only the episodes you
+don't have yet.
+
+On Android phones and tablets, tap **Download** on the show's page and choose
+**Download series** if the app asks. The app saves every episode in
+**Original**, and Silo picks each one's version from what you've watched in the
+show, or the highest resolution if you haven't watched it.
 
 ## Choose a quality
 
