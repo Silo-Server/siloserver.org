@@ -74,6 +74,18 @@ Silo refuses a re-probe while the node is using its encoder: for playback, a pre
 
 After you fix a GPU, you don't need to re-probe: the node notices on its own within about 15 minutes. Re-probe to check it straight away. Then play something that needs conversion to test the whole path.
 
+## Choose a transcode preset
+
+**Transcode preset**, below **Hardware acceleration** on **Admin > Playback > Settings**, sets whether Silo favors speed or picture quality when it converts video for streaming:
+
+- **Speed** converts fastest, so more streams fit on the same CPU or GPU, but the picture is less detailed.
+- **Balanced**, the default, sits between the two.
+- **Quality** gives the most detailed picture but takes more CPU or GPU work per stream, so fewer streams fit at once.
+
+Try **Speed** if conversions can't keep up when several people watch at once, and **Quality** if your hardware has room to spare. The preset applies on the main server and on [transcode nodes](/docs/transcode-nodes). It doesn't change converted [downloads](/docs/downloads#choose-a-quality), or HDR video that Silo [converts for an SDR screen](#convert-hdr-for-sdr-screens).
+
+A change applies to playback that starts after you save, without a restart. Streams already playing keep their preset.
+
 ## Allow 4K and HEVC output
 
 Both settings are under **Transcoding** on **Admin > Playback > Settings**. On a new server, **Allow 4K transcoding** is on and **Allow HEVC encoding** is off. Each applies to streaming and to converted [downloads](/docs/downloads#choose-a-quality).
