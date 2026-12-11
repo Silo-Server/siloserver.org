@@ -45,11 +45,10 @@ Open **Notifications** from the main menu. Open a notification or mark it
 read, or mark them all read to clear the unread count. If an email or mobile
 alert seems to be missing, look here first.
 
-The Silo apps on iPhone, iPad, and Android phones and tablets show alerts as
-push notifications, but they don't have a notification list. One exception: on
-an Android phone or tablet, tapping an alert that isn't about a specific title
-opens an in-app inbox. On other devices, use the web inbox to find older
-alerts.
+On iPhone, iPad, and Android phones and tablets, alerts arrive as push
+notifications. The apps don't keep a notification list, except that on an
+Android phone or tablet, tapping an alert that isn't about a specific title
+opens an in-app inbox. To find older alerts, use the web inbox.
 
 ## Set up delivery
 

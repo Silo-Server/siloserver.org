@@ -22,23 +22,24 @@ account is allowed to use them. The person who runs the server sets this up in
 4. Follow its progress under **Yours** in the web app, or in the **Your
    requests** row on the Requests page in the other apps.
 
-If a title is already in the library, opening it takes you to its page in the
-library. If it's already requested, the page shows the request's progress. If
-you can't request it, the page says why, for example **Request limit
-reached**.
+Opening a title that's already in the library, from search or Requests, takes
+you straight to it. In the Apple and Android apps, a series that still has a
+request for missing seasons opens that request instead. If a title is already
+requested, its page shows the request's progress. If you can't request it, the
+page says why, for example **Request limit reached**.
 
 ## Choose seasons of a series
 
-In the web app, **Request series** opens a list of the series' seasons. The
-seasons that have aired and aren't in the library are already picked. Change
-the picks if you want, including upcoming seasons, then send the request. In
-the other apps, a series request covers every season that has aired and isn't
-in the library yet.
+In the web app, **Request series** opens a list of the series' seasons, with
+the aired seasons the library doesn't fully have already picked. Add upcoming
+seasons or clear any you don't want, then select the button that names your
+picks, such as **Request Season 2**. In the other apps, a series request
+covers every season that has aired and isn't in the library yet.
 
 To request the missing seasons of a series that's already in the library, open
 the series in the web app, open the **More actions** menu, and choose
-**Request Seasons**. It's there only if the server can download single
-seasons.
+**Request Seasons**, which opens the same list. If it's missing, the server's
+download setup can't fetch single seasons.
 
 ## Get notified about someone else's request
 
@@ -73,30 +74,36 @@ In the web app, a request shows **Pending** (waiting for approval),
 the library and ready to watch). A request that ends early shows **Declined**,
 **Cancelled**, or **Failed**. Under **Yours**, requests are grouped into
 **Needs attention**, **On the way**, **In your library**, and **Cancelled**.
-**What the statuses mean** explains each one.
+Select **What the statuses mean** on that tab for a short explanation of each.
 
-In the Apple and Android apps, a request shows **Pending**, **Queued**,
-**Downloading**, **Adding to library**, **Partly in library**, or **In
-library**, or **Declined** or **Failed** if it ended early. Some screens spell
-these out, for example **Waiting for approval** or **Queued for download**.
-An approved request shows **Queued** until it starts downloading. **My
-Requests** groups requests under **In progress**, **Needs you**, and
-**Available**. **Unavailable** means you can't request the title right now.
+In the Apple and Android apps, a request shows **Pending**, then **Queued**
+(approved, not downloading yet), **Downloading**, **Adding to library**, and
+**In library**, or **Partly in library** for a series that's partly arrived.
+A request that ends early shows **Declined** or **Failed**. Some screens use
+longer wording, such as **Waiting for approval**. **Unavailable** means you
+can't request the title right now. Except on Android TV, your requests are
+grouped under **In progress**, **Needs you**, and **Available**.
 
-If your requests are approved automatically, a new request skips **Pending**.
-Until a request is sent for download, you can cancel it with **Cancel
-request** on the title's page or under **Yours** in the web app. In the Apple
-and Android apps, you can cancel a **Pending** request with **Cancel
-Request** on its page.
+If your requests are approved automatically, they skip **Pending**.
 
-If an admin declines a request and gives a reason, the web app and the Android
-apps show it with the request. You can
-[remove a failed request](#remove-a-failed-request) if none of it arrived.
+If an admin declines a request and gives a reason, the web app shows it under
+**Yours**. On an Android phone or tablet, it's in **My Requests** and on the
+request's page. On Android TV, highlight the request on the Requests page to
+see it.
 
 When a request is complete, the title shows up in the library. Silo can also
-alert you when it arrives: in the web inbox, and as a push notification on an
-iPhone, iPad, or Android phone or tablet. Choose your alerts in
-[Manage your notifications](/docs/notification-inbox).
+alert you when it arrives: in the web inbox, and as a
+[push notification](/docs/notification-inbox#phone-and-tablet-notifications)
+on an iPhone, iPad, or Android phone or tablet. Choose your alerts in
+[Manage your notifications](/docs/notification-inbox#choose-what-notifies-you).
+
+### Cancel a request
+
+- In the web app, select **Cancel request** next to the request under
+  **Yours**, then confirm. You can cancel until the request is sent for
+  download.
+- In the Apple and Android apps, open the request and choose **Cancel
+  Request**. You can cancel only while it's **Pending**.
 
 ### Remove a failed request
 
