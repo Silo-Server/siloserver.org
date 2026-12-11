@@ -105,7 +105,8 @@ account cannot use.
 
 The household's primary profile can configure **Maximum content rating**,
 **Maximum advisory age**, **Restrict libraries**, and
-**Hide titles with tags** in the web profile editor.
+[**Hide titles with tags**](/docs/profiles#hide-titles-with-tags) in the web
+profile editor.
 See [Set parental controls](/docs/profiles#set-parental-controls) for the steps.
 When both rating limits are set, titles must pass both.
 

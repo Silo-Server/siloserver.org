@@ -1,6 +1,6 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "block a specific movie", "labels"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "block a specific movie"]
 questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "How do I hide one show from my kid's profile?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
@@ -159,25 +159,30 @@ decide whether they appear under a content-rating limit. See
 
 ### Hide titles with tags
 
-To keep particular titles away from a profile whatever their rating, tag them
-and hide the tag. A server administrator, or an account with
-**Metadata Curation**, first adds
-[custom tags](/docs/metadata#add-custom-tags) to the titles, such as `Scary`.
+To keep particular titles away from a profile whatever their rating,
+[tag them](/docs/metadata#add-custom-tags), such as `Scary`, then hide the
+tag. Tagging needs a server administrator or an account with
+**Metadata Curation**.
 
 1. In the web app, from the primary profile, open **Settings > Profiles** and
    select **Edit** on the profile.
 2. Under **Access**, turn on **Hide titles with tags**. If no title has a
-   custom tag yet, a note appears there instead of the switch.
-3. Choose the tags from the list, or search for one. The list shows each tag
-   already on a title and how many titles have it.
+   custom tag yet, a note replaces the switch; tag some titles first.
+3. Select **Search tags** and pick at least one tag. The list shows the tags
+   on titles you can see and how many titles have each; type to narrow it.
 4. Select **Save profile**.
 
-The profile can't see or play a title with any of those tags. A tag on a
-series also hides its seasons and episodes. Tags match regardless of case, so
-picking `Scary` also hides titles tagged `scary`.
+Silo hides titles with any of those tags from the profile, and the profile
+can't play them. A tag on a series also hides its seasons and episodes. Tags
+match regardless of case, so picking `Scary` also hides titles tagged
+`scary`. Titles found through [requests](/docs/requests) or on the
+[watchlist](/docs/saved-titles#watchlist-titles-you-dont-have-yet) come from
+TMDB and have no tags, so a tagged title can still appear there, but the
+profile can't open or play it.
 
-Allowing a title above the profile's limit doesn't lift a tag. When you allow
-a tagged title, the profile shows **Hidden by a tag** and can't be ticked.
+A tag still hides a title you've allowed above the profile's rating limit. In
+a title's **Allow for…** dialog, a profile that a tag hides shows
+**Hidden by a tag**, and its box can't be ticked.
 
 ### Show advisory ages
 
