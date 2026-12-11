@@ -27,7 +27,7 @@ To show a collection as a row, you can also start from the collection: see **Row
 Two rows show requested titles once they're available:
 
 - **Your requests**, under **Keep watching**, shows each profile its own [requests](/docs/manage-requests), so one row covers every profile. A profile sees the row once one of its requests is available.
-- **Recently requested**, under **What's new**, shows the newest titles anyone on your server requested, but not who asked for them.
+- **Recently requested**, under **What's new**, shows the newest titles anyone on your server requested, but not who requested them.
 
 A season request counts once every requested season is available. Neither row shows a title the viewer's library access or profile restrictions hide. While requests are off, **Add row** doesn't offer them and existing ones don't appear.
 
