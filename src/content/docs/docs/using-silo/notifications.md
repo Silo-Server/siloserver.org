@@ -1,6 +1,6 @@
 ---
 slug: docs/notification-inbox
-keywords: ["push notifications", "web push", "not getting notified", "new episode alert", "stop emails", "Discord DM", "remind me", "notify me", "mute a series"]
+keywords: ["push notifications", "web push", "not getting notified", "new episode alert", "stop emails", "Discord DM", "remind me", "notify me", "mute a series", "request rejected", "request denied"]
 questions: ["How do I get told when a new episode comes out?", "Why does my browser say notifications aren't supported?", "How do I start or stop emails about new episodes?", "Can I get alerts as a Discord message?", "Why did browser notifications stop after I signed out?", "Why did I get one alert when a whole season arrived?"]
 title: Manage your notifications
 description: Choose which events reach you and check browser, mobile, email, or Discord delivery.
@@ -29,21 +29,31 @@ an episode, the series doesn't notify you until you finish an episode.
 Removing the series from **Next Up** on Home also stops its notifications.
 
 To check which series will notify you, select **See which series notify
-you** under **New Episode Notifications**. Turn off the switch next to a
-series to stop its new-episode notifications.
+you** under **New Episode Notifications**. It opens the **Series** view of
+the inbox. Turn off the switch next to a series to stop its new-episode
+notifications.
 
 You're also notified when a title you're waiting for arrives: one you
 requested, one you
 [asked to be told about](/docs/requests#get-notified-about-someone-elses-request),
-or one you added to your watchlist before the server had it. These alerts
-need **Enable notifications** but not **Next Up**. If you both requested and
-watchlisted a title, you're notified once.
+or one you added to your watchlist before the server had it. If you both
+requested and watchlisted a title, you're notified once.
+
+When an admin approves or declines your request, you're notified too. A
+decline includes the admin's reason if they gave one. Requests that are
+approved automatically don't send an approval notice.
+
+Arrival and request alerts need **Enable notifications** but not **Next Up**.
 
 ## Read the web inbox
 
 Open **Notifications** from the main menu. Open a notification or mark it
 read, or mark them all read to clear the unread count. If an email or mobile
 alert seems to be missing, look here first.
+
+To handle several at once, choose **Select**, pick the notifications, then
+choose **Mark read** or **Mute series**. Muting stops new-episode
+notifications for those series.
 
 The Silo apps don't have a notification list, with one exception: on an
 Android phone or tablet, tapping an alert that isn't about a specific title
@@ -82,7 +92,10 @@ or your device asks. If you declined earlier, turn them on in your device's
 notification settings for Silo. When you tap an alert, the app needs to reach
 the server to open it.
 
-Your event choices still come from the web settings above.
+Your event choices come from the web settings above. On an Android phone or
+tablet, you can also change them in the app under **Settings >
+Notifications**, where **In-App Notifications** is the **Enable
+notifications** switch.
 
 ### Email
 
@@ -127,6 +140,13 @@ If **Webhooks** appears, select **Add webhook**, enter a name and HTTPS URL,
 choose which events it sends (**Next Up**, **Requests and watchlist**, or
 both), then use **Test**. Keep the URL and signing secret private.
 A webhook can send fewer events than your profile's choices, but not more.
+
+### Other destinations
+
+**Other destinations** appears when your server has a plugin that adds
+notification services. Select **Add destination**, choose the service under
+**Kind** if there's more than one, and fill in what it asks for. Choose which events it sends, the
+same as for a webhook, then select **Add** and use **Test**.
 
 ## If notifications don't arrive
 
