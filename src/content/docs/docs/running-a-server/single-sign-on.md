@@ -25,7 +25,7 @@ The sections below follow the page's steps in order. The page also has a **Butto
 
 Set the **Silo public URL** in **Admin > Server > General** first. The provider sends people back to that address after they sign in, and the **Redirect URI** doesn't appear until it's set.
 
-1. Under **Register Silo at your provider**, copy the **Redirect URI**. At your provider, create a confidential client for Silo, add that URI as its redirect (or callback) URL, and give the client an RSA, ECDSA, Ed25519, or ML-DSA (post-quantum) signing key. Silo can't use Ed448 keys.
+1. Under **Register Silo at your provider**, copy the **Redirect URI**. At your provider, create a confidential client for Silo, add that URI as its redirect (or callback) URL, and give the client an RSA, ECDSA, Ed25519, or ML-DSA (post-quantum) signing key. ML-DSA requires plugin version 0.3.0 or later, and Silo can't use Ed448 keys.
 2. Under **Client**, enter the **Issuer URL**, **Client ID**, and **Client secret** from the provider. Enter the issuer exactly as the provider shows it, including any trailing slash; authentik's has one.
 3. Under **Sign-in request**, turn on **Request the groups scope** if your provider needs it to send groups. The field's description lists which ones do. To let Silo [re-check people](#re-check-access-at-the-provider), turn on **Request offline access** too.
 4. Under **Access rules**, enter **Allowed groups** to limit who can sign in, and **Admin groups** for people who should be Silo admins. Enter one group per line. Leave **Admin groups** empty to manage roles in Silo instead. Below them, choose whether to keep **Create accounts on first sign-in** on (see [Choose who gets an account](#choose-who-gets-an-account)), then save.
