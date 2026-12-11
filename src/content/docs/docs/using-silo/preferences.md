@@ -51,15 +51,17 @@ has none of them.
 | iPhone, iPad, Apple TV, and Mac | **Settings > General > App Language** |
 | Android phones and tablets | **Settings > Interface > App language** |
 | Android TV | **Settings > General > App language** |
+| Roku | **Settings > General > App language** |
 
 Before you sign in, the web app's sign-in page has its own language menu in
 the top corner.
 
-Every app offers the same 21 languages besides English: Arabic, Chinese
-(Simplified and Traditional), Croatian, Czech, Danish, Dutch, Finnish,
-French, German, Italian, Japanese, Korean, Norwegian Bokmål, Polish,
-Portuguese (Brazil), Russian, Spanish, Swedish, Turkish, and Ukrainian. The
-list shows each one in its own language, such as **Deutsch** or **日本語**.
+The web, Apple, and Android apps offer the same 21 languages besides English:
+Arabic, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch,
+Finnish, French, German, Italian, Japanese, Korean, Norwegian Bokmål, Polish,
+Portuguese (Brazil), Russian, Spanish, Swedish, Turkish, and Ukrainian. Roku
+offers 16 of them (all except Arabic, Chinese, Japanese, and Korean). The list
+shows each one in its own language, such as **Deutsch** or **日本語**.
 
 **Match device** reads Norwegian as Norwegian Bokmål, and Chinese for
 Taiwan, Hong Kong, or Macau as Traditional Chinese. Apple devices also read
@@ -69,8 +71,8 @@ language.
 To use a different language on one device, choose it for Silo in the
 device's own settings. It applies to the profile you're using, on that
 device only. iPhone, iPad, Mac, and Android phones and tablets running
-Android 13 or later have this setting; Apple TV and Android TV don't. If you
-later pick a language inside Silo, it's saved for your profile and clears
+Android 13 or later have this setting; Apple TV, Android TV, and Roku don't. If
+you later pick a language inside Silo, it's saved for your profile and clears
 this device's choice. Other devices keep their own.
 
 App language doesn't change titles, descriptions, audio, or subtitles. Those
@@ -102,8 +104,9 @@ repository on GitHub. A merged fix shows up in a later app update.
 
 In the web app, they're under **Quality** in **Settings > Playback**, where
 **Resolution** is called **Preferred quality**. On iPhone, iPad, Apple TV,
-and Mac, open **Settings > Playback** and look under **Quality**. On Android
-phones, tablets, and TVs, look under **Streaming** in **Settings > Playback**.
+Mac, and Roku, open **Settings > Playback** and look under **Quality**. On
+Android phones, tablets, and TVs, look under **Streaming** in **Settings >
+Playback**.
 
 Choosing a quality in the player doesn't change these settings. See
 [Controls while you watch](/docs/watch-movies-and-series#controls-while-you-watch).
@@ -162,12 +165,13 @@ speed**, the latest speed measured for this device on this network. A line
 under it, such as "Auto plays videos up to 35 Mbps without converting them",
 gives the highest bitrate **Auto** plays as it is at that speed.
 
-Select **Test speed** to measure again. The test takes up to 10 seconds, and
-nothing can be playing while it runs. If the server is busy with other tests,
-Silo says how long to wait. The apps also run a short test on their own when
-the server has no recent speed for the device and network. A speed that
-starts with "Faster than" is the least the connection has managed, from a
-short test or from playback, rather than a full measurement.
+Select **Test speed** to measure again. On Roku, select the **Connection
+Speed** row itself. The test takes up to 10 seconds, and nothing can be playing
+while it runs. If the server is busy with other tests, Silo says how long to
+wait. The apps also run a short test on their own when the server has no recent
+speed for the device and network. A speed that starts with "Faster than" is the
+least the connection has managed, from a short test or from playback, rather
+than a full measurement.
 
 Speed tests don't run on mobile data or a metered network. There the group
 says that tests are skipped, and **Test speed** is hidden.
@@ -198,10 +202,9 @@ on a combined badge. Both are off by default:
 - **Resolution + HDR (combined)** shows one badge such as `4K DV` in place of
   **Resolution** and **HDR / Dolby Vision**. Audio keeps its own badge.
 - **Resolution + HDR + Audio (combined)** shows one badge such as
-  `4K DV DTS-HD` in the web app, the iPhone, iPad, Apple TV, and Mac apps, and
-  the Android phone, tablet, and TV apps, in place of **Resolution**, **HDR / Dolby Vision**, **Audio Codec**, and
-  **Resolution + HDR (combined)**. A file
-  without HDR shows only its resolution and audio, such as `4K DTS-HD`.
+  `4K DV DTS-HD` in place of **Resolution**, **HDR / Dolby Vision**, **Audio
+  Codec**, and **Resolution + HDR (combined)**. A file without HDR shows only
+  its resolution and audio, such as `4K DTS-HD`.
 
 While a combined badge is on, the badges it replaces stay hidden, and their
 rows say so, for example "Hidden while the combined Resolution + HDR + Audio
@@ -230,10 +233,10 @@ In the mobile and TV apps, most settings on the **Playback** page apply to
 that device only. **Skip Back** and **Skip Forward** follow your profile to
 every device. To go back to your profile's value for a setting your profile
 also has, choose **Use Profile Setting** at the top of its list (**Use profile
-setting** on Android). On Android, a switch for one of these settings shows a
-**Use Profile Setting** row under it once the device has its own value. **Use
-Profile Settings** at the bottom of the page removes every change on the
-device.
+setting** on Android and Roku). On Android, a switch for one of these settings
+shows a **Use Profile Setting** row under it once the device has its own value.
+In the Apple and Android apps, **Use Profile Settings** at the bottom of the
+page removes every change on the device.
 
 A setting changed on a device wins over your profile's value on that device,
 except **Show title art** while **Apply to all devices** is on. In the web

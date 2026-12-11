@@ -19,6 +19,7 @@ instead.
 | Server, web app, or libraries | [Server issues](https://github.com/Silo-Server/silo-server/issues) |
 | iPhone, iPad, Apple TV, or Mac app | [Apple issues](https://github.com/Silo-Server/silo-apple/issues) |
 | Android phone, tablet, or TV app | [Android issues](https://github.com/Silo-Server/silo-android/issues) |
+| Roku app | [Roku issues](https://github.com/Silo-Server/silo-roku/issues) |
 
 Search open and closed issues first, and add to an existing report when it
 matches yours.
@@ -26,9 +27,9 @@ matches yours.
 The server's bug form asks what happened, the steps to reproduce it, what
 you expected, the Silo version, how you deployed it, which apps are
 affected, and raw logs. It also asks whether you used AI tools. Give the
-same details in an Apple or Android issue, plus the app version and device
-model. Name the screen and control you used, and keep what you saw separate
-from any theory about the cause.
+same details in an Apple, Android, or Roku issue, plus the app version and
+device model. Name the screen and control you used, and keep what you saw
+separate from any theory about the cause.
 
 If only one file fails, describe its format without sharing the file or
 private library details.
@@ -39,13 +40,15 @@ Don't post security problems in a public issue. Report them privately
 through GitHub's vulnerability reporting for the
 [server](https://github.com/Silo-Server/silo-server/security/advisories/new),
 [Apple apps](https://github.com/Silo-Server/silo-apple/security/advisories/new),
-or [Android apps](https://github.com/Silo-Server/silo-android/security/advisories/new).
+[Android apps](https://github.com/Silo-Server/silo-android/security/advisories/new),
+or [Roku app](https://github.com/Silo-Server/silo-roku/security/advisories/new).
 
 ## Native app diagnostics
 
 A native app can send a diagnostic report with device details and recent
 logs. Open **Diagnostics** in the app's settings (under **Support** on
-iPhone and iPad), and choose where reports go under **Send Reports To**.
+iPhone and iPad), and choose where reports go under **Send Reports To** in the
+Apple and Android apps.
 [Where information goes](/docs/privacy#where-diagnostic-reports-go)
 explains the two destinations.
 
@@ -54,6 +57,10 @@ explains the two destinations.
 - On an Android phone or tablet, **Send diagnostics now** opens **Report
   details** so you can review the report. Select **Send** to upload it.
 - On Android TV, **Send Diagnostics Now** opens the same review screen.
+- On Roku, **Send Diagnostics Now** asks you to confirm, then sends the report
+  to Silo Diagnostics. After a crash, Silo asks the next time it opens whether
+  to **Send Report**. **Delete Sent Reports** removes this Roku's last five
+  reports from Silo Diagnostics.
 
 Include the report ID in your issue or message. Sending diagnostics doesn't
 open a GitHub issue.

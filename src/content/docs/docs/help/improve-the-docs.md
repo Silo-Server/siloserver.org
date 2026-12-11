@@ -37,12 +37,12 @@ and give the closest page under **Page**.
   The docs name apps by type:
   - **Mobile**, or "the mobile app", is the Silo app on iPhone, iPad, and
     Android phones and tablets. In steps, say "on your phone or tablet".
-  - **TV** is the Silo app on Apple TV and Android TV. "The mobile and TV
-    apps" means every app works the same way.
+  - **TV** is the Silo app on Apple TV, Android TV, and Roku. "The mobile and
+    TV apps" means every app works the same way.
   - **Web app** is Silo in a browser, including a phone's browser.
-  - When the Apple and Android apps really differ, write "iPhone and iPad"
-    or "Android phones and tablets", and "Apple TV" or "Android TV". Don't
-    write "Android" alone, or "phone" when you mean phone or tablet.
+  - When apps really differ, write "iPhone and iPad" or "Android phones and
+    tablets", and "Apple TV", "Android TV", or "Roku". Don't write "Android"
+    alone, or "phone" when you mean phone or tablet.
 - If another guide already covers a step, link to it instead of repeating
   its steps.
 - Issues are public. Crop screenshots to the controls that matter, and

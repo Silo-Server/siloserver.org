@@ -13,7 +13,7 @@ While a title is playing, open the subtitle list and choose a track:
 - **Web:** select the captions button in the player controls.
 - **iPhone and iPad:** open **Audio & Subtitles**.
 - **Android phones and tablets:** open **Audio and subtitles**.
-- **Apple TV and Android TV:** open the playback options and choose the
+- **Apple TV, Android TV, and Roku:** open the playback options and choose the
   **Subtitles** tab.
 
 Choose **Off** to hide subtitles. The same language can appear more than
@@ -51,10 +51,16 @@ apps have a **Subtitles** page under **Settings**. There you can choose:
 - when subtitles appear (the behavior setting)
 - whether to show forced subtitles, which cover only selected dialogue or
   on-screen text
-- the size, font, color, background, and position of the text
+- the size, font, color, background, and position of the text (web, Apple, and
+  Android)
 
-The look you choose is saved for your profile, so your other devices use it
-too.
+Your subtitle style is saved to your profile and follows you across the web,
+Apple, and Android apps.
+
+On Roku, Silo's **Settings > Subtitles** has the first three. To change
+how captions look, use the caption style in the Roku's own **Settings >
+Accessibility**. That style applies to that Roku only. While watching, choose
+when captions appear under **Captions** on the **Subtitles** tab.
 
 You can also change the look while you watch: choose **Appearance…** in the
 web subtitle menu, **Appearance** in **Playback Settings** on iPhone and
@@ -65,8 +71,8 @@ Some subtitles are pictures or carry their own styling, so not every setting
 changes them.
 
 To use the device's own caption style instead, turn on
-**Use Device Settings** on the **Subtitles** settings page in the mobile and
-TV apps.
+**Use Device Settings** on the **Subtitles** settings page in the Apple and
+Android apps.
 
 To keep a different look on one device, turn off **Use Device Settings** if
 it's on, then turn on **Only on This Device** on that page in the iPhone,

@@ -177,5 +177,7 @@
   {"query": "tell the admin a movie is broken", "expect": ["docs/issues"]},
   {"query": "audio out of sync on one movie", "expect": ["docs/issues", "docs/playback-problems"]},
   {"query": "reported problems queue", "expect": ["docs/manage-issues"]},
-  {"query": "how many tokens is silo using", "expect": ["docs/ai-services"]}
+  {"query": "how many tokens is silo using", "expect": ["docs/ai-services"]},
+  {"query": "how do I get silo on roku", "expect": ["docs/choose-an-app"]},
+  {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]}
 ]

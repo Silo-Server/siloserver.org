@@ -217,6 +217,7 @@ Theme music is off until each person turns it on:
 
 - In the web app, turn on **Theme music** in **Settings > Title Pages**.
 - On iPhone, iPad, and Mac, turn on **Play Theme Music** in **Settings > Interface**. On Apple TV, it's under **Theme Music** in **Settings > General**. Either way it changes only that device.
+- On Roku, turn on **Play Theme Music** under **THEME MUSIC** in **Settings > General**. It changes only that Roku.
 - On Android phones and tablets, turn on **Theme Music** in **Settings > Interface**. On Android TV, it's in **Settings > General**.
 
 **Loop theme music** repeats the theme until you leave the page.
