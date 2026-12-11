@@ -1,6 +1,6 @@
 ---
 slug: docs/transcode-nodes
-keywords: ["distributed transcoding", "remote transcoding", "load balancing", "worker node", "second machine", "multiple servers", "cluster", "scale out", "offload transcoding", "node key", "GPU box", "no shared storage", "share a GPU", "friend's computer"]
+keywords: ["distributed transcoding", "remote transcoding", "load balancing", "worker node", "second machine", "multiple servers", "cluster", "scale out", "offload transcoding", "node key", "GPU box", "no shared storage", "share a GPU", "friend's computer", "different mount path", "path mapping", "path substitution"]
 questions: ["How do I use a second computer's GPU for converting?", "Can another machine handle streaming to take load off my server?", "Why isn't my extra machine getting any transcodes?", "How do I update a node without stopping playback?", "Does a transcode node need my database password?", "Can a node convert video without mounting my library?"]
 title: Add and check transcode nodes
 description: Add proxy and transcode nodes on other machines and check that playback uses them.
@@ -19,7 +19,7 @@ Transcode nodes only talk to the main server and proxy nodes, so they need no pu
 
 ## Prepare the node
 
-To convert video on the same Apple Silicon Mac that runs your server in Docker Desktop, follow [Convert video with the Mac's hardware](/docs/mac#convert-video-with-the-macs-hardware) instead.
+To use an Apple Silicon Mac as a transcode node, follow [Convert video with the Mac's hardware](/docs/mac#convert-video-with-the-macs-hardware) instead.
 
 On the node's host, use the server repository's [`docker-compose.yml`](https://github.com/Silo-Server/silo-server/blob/main/docker-compose.yml) with the node's settings in `.env`; the node section of the repository's `.env.example` lists them. In these modes the container starts none of its bundled services.
 
@@ -32,7 +32,7 @@ A transcode node connects to no database and holds none of the main server's sec
 - `MODE=transcode`.
 - `SILO_CORE_URL`, an address where the node can reach the main server, such as `http://192.168.1.10:8090`. A LAN address, a VPN address such as a Tailscale one, or your public URL all work. If you run several API servers, use their load-balanced address.
 - `SILO_NODE_KEY`, the key you issue for this node when you [add it](#add-the-node).
-- The media mounted at the same container path the main server uses, such as `/mnt/media`. A node whose **Source access** is **Through the API servers** doesn't need it; see [Choose a node's source access](#choose-a-nodes-source-access).
+- Your media mounted on the node, either at the same path the main server uses (such as `/mnt/media`) or mapped under **Library folders on this node**. A node whose **Source access** is **Through the API servers** doesn't need it; see [Choose a node's source access](#choose-a-nodes-source-access).
 - A writable transcode directory with free space.
 - For GPU encoding, its own driver and device access, set up as in [Set up transcoding](/docs/playback).
 - `SILO_STOP_GRACE_PERIOD=11m`, so it can [drain](#maintain-a-node) before Docker stops it.
@@ -80,12 +80,22 @@ Then play something that needs conversion, or from a client that uses the proxy.
 
 **Source access**, in a transcode node's add and edit forms, sets how the node reads your media:
 
-- **Library mount on the node** is the default. The node reads each file from its own mount, at the same container path the main server uses.
-- **Through the API servers** needs no mount. The node reads each file from the main server over the network, at the address in `SILO_CORE_URL`.
+- **Library mount on the node** is the default for nodes added with **Add Transcode**. The node reads each file from its own mount, either at the same path the main server uses or at a mapped folder.
+- **Through the API servers** needs no mount, and is the default for nodes added with **Add a Mac**. The node reads each file from the main server over the network, at the address in `SILO_CORE_URL`.
 
 Choose **Through the API servers** for a machine that can't mount your library, such as a GPU machine at another site. Everything the node reads then passes through the main server, so the main server needs the bandwidth for it. A change applies to the work the node starts after you save; streams already running keep reading the way they started.
 
-With **Library mount on the node**, the node must see each file exactly as the main server does: the same path, size, and modification time. If its mount shows a different file, the node refuses that job, and Silo converts it on the main server if **Routing** allows that.
+If a node with **Library mount on the node** mounts your library at a different path than the main server, such as a Mac that mounts an SMB share under `/Volumes`, map its folders in the node's add or edit form:
+
+1. Under **Library folders on this node**, select **Add folder**.
+2. Enter the folder as your library uses it on the server in **Folder on the server**, such as `/mnt/media` inside the server's container; the field suggests your library folders. Enter the same folder as the node sees it in **Same folder on this node**, such as `/Volumes/media`.
+3. Select **Save**.
+
+You can map up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
+
+With **Library mount on the node**, mount the same library files the main server sees. Before starting a job, the node checks that it can open the file at the expected path (the server's path or its mapped folder) and that its size matches the server's copy; modification times can differ across mounts. If either check fails, the node refuses that job, and Silo converts it on another node or the main server if **Routing** allows.
+
+On a Mac, macOS asks permission the first time the node tries to read a network share, usually soon after you save the mapping. Select **Allow**, or turn on **Network Volumes** for `silo` in **System Settings > Privacy & Security > Files & Folders**. Until you allow it, or while a share doesn't answer, the node refuses jobs for that folder and Silo runs them elsewhere if **Routing** allows. **Admin > Playback > Nodes** lists missing or unreadable folders under the node's address; see [Read node status](/docs/node-status#node-state).
 
 A node set to **Through the API servers** can't burn in some text subtitles, such as those inside an MP4 file. Silo converts that playback on a node with a mount or on the main server instead.
 
@@ -161,7 +171,7 @@ The original video uses your upload and the converted video uses theirs. Viewers
 
 ## If work does not reach the node
 
-Check that the node is enabled, **Healthy**, and below its limit. A transcode node also needs its key: check that it shows **Key issued**. With **Library mount on the node**, check that it can read the file at the same path. For a grouped node, check that every enabled node in its [group](/docs/node-status#groups) is **Healthy**.
+Check that the node is enabled, **Healthy**, and below its limit. A transcode node also needs its key: check that it shows **Key issued**. With **Library mount on the node**, check that it can read the file at the expected path and that no missing or unreadable library folders are listed under its address. For a grouped node, check that every enabled node in its [group](/docs/node-status#groups) is **Healthy**.
 
 A transcode node that stays **Unhealthy** after it starts usually can't sign in to the main server. Check that the node can reach the address in `SILO_CORE_URL`, that `SILO_NODE_KEY` is the key you issued last, and that its clock is within 30 seconds of the main server's. A proxy node can show **Healthy** and still refuse work when its clock is that far off.
 
