@@ -1,7 +1,7 @@
 ---
 slug: docs/s3-storage
-keywords: ["object storage", "cloud storage", "image cache", "poster cache", "presigned URLs", "migrate artwork", "metadata images", "bucket permissions"]
-questions: ["Can my movie files live in an S3 bucket?", "Where are posters saved on my server?", "How do I move artwork to Cloudflare R2 or a new disk?", "What does private storage identity mismatch mean?", "Why did Silo stop saving posters when my disk got full?"]
+keywords: ["object storage", "cloud storage", "image cache", "poster cache", "presigned URLs", "migrate artwork", "metadata images", "bucket permissions", "Cache-Control", "image caching"]
+questions: ["Can my movie files live in an S3 bucket?", "Where are posters saved on my server?", "How do I move artwork to Cloudflare R2 or a new disk?", "What does private storage identity mismatch mean?", "Why did Silo stop saving posters when my disk got full?", "How long can a CDN keep Silo's images?"]
 title: Storage, artwork, and capacity
 description: Choose local or S3 artwork storage, change it later, and know which data must persist.
 ---
@@ -58,6 +58,8 @@ Then connect the bucket:
 - **Anyone with the link** needs the bucket, or a domain in front of it, to serve files without a signature. Enter that domain in **Address clients download from**, under **Advanced**, for example `https://cdn.example.com`. Anyone who has a file's address can download it.
 - **Cloudflare signed token** is for an R2 bucket behind a custom domain, with a Cloudflare rule that checks each link. Silo signs the links and Cloudflare checks them. See [Cloudflare R2](#cloudflare-r2).
 
+Silo saves most images with a cache header, so apps, browsers, and a CDN or proxy in front of the bucket can keep them instead of downloading them again. Artwork, chapter images, and seek previews get `public, max-age=2592000, immutable`: any cache may keep them for 30 days and serve them to anyone with the address. Posters for personal collections get `private, max-age=604800, immutable`, so only the device that loaded one keeps it, for 7 days. A replaced image gets a new address, so no cache shows the old one. Images stored in S3 by older versions of Silo have no cache header.
+
 ### Cloudflare R2
 
 Connect an R2 bucket the same way for every link option:
@@ -92,7 +94,15 @@ This needs a Cloudflare Pro plan or higher, for the `is_timed_hmac_valid_v0()` r
 
 If images don't load, look for blocked requests in the zone's security events. Check that the secret, the parameter length, and the lifetime are the same in the rule and in Silo.
 
-**Link lifetime** is in seconds; the default, `10800`, is three hours. Silo reuses each artwork link for a while so clients and Cloudflare keep their cached images, and every link it hands out works for at least three quarters of **Link lifetime**. A longer lifetime means links change less often, and a leaked link keeps working longer.
+**Link lifetime** is in seconds; the default, `10800`, is three hours. Silo keeps each image's link the same for a while so clients and Cloudflare reuse their cached copies. Up to `19200` (5 hours 20 minutes), every link works for at least three quarters of **Link lifetime**; above that, for at least 4 hours. A longer lifetime means links change less often, and a leaked link keeps working longer.
+
+To keep an image's link the same for up to three days, raise the lifetime to `273600` (3 days 4 hours), in this order:
+
+1. In the Cloudflare rule, change `10800` to `273600` and select **Deploy**.
+2. In Silo, set **Link lifetime** to `273600` and save.
+3. Restart every Silo server.
+
+Change the rule first: while its lifetime is shorter than Silo's, Cloudflare blocks images. A longer rule lifetime does no harm. A value above `273600` still changes links every three days and only makes each one work longer.
 
 ### Garage
 
