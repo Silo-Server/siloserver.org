@@ -56,9 +56,9 @@ explains the two destinations.
   details** so you can review the report. Select **Send** to upload it.
 - On Android TV, **Send Diagnostics Now** opens the same review screen.
 - On Roku, **Send Diagnostics Now** asks you to confirm, then sends the report
-  to Silo Diagnostics. After a crash, Home also asks whether to **Send
-  Report**. **Delete Sent Reports** deletes up to five recent reports that this
-  Roku tracks.
+  to Silo Diagnostics. After a crash, Silo asks the next time it opens whether
+  to **Send Report**. **Delete Sent Reports** removes this Roku's last five
+  reports from Silo Diagnostics.
 
 Include the report ID in your issue or message. Sending diagnostics doesn't
 open a GitHub issue.
