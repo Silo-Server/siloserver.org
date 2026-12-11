@@ -55,10 +55,10 @@ To handle several at once, choose **Select**, pick the notifications, then
 choose **Mark read** or **Mute series**. Muting stops new-episode
 notifications for those series.
 
-The Silo apps don't have a notification list, with one exception: on an
+On iPhone, iPad, and Android phones and tablets, alerts arrive as push
+notifications. The apps don't keep a notification list, except that on an
 Android phone or tablet, tapping an alert that isn't about a specific title
-opens an in-app inbox. That inbox is a [Beta feature](/docs/beta). On other
-devices, use the web inbox to find older alerts.
+opens an in-app inbox. To find older alerts, use the web inbox.
 
 ## Set up delivery
 
