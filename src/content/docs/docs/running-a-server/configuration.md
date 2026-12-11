@@ -255,7 +255,9 @@ Rate limiting is on by default. Control it with **Enable rate limiting** under *
 
 The account allowance covers all of the account's household profiles, sessions, devices and API keys. Switching profiles, signing in on another device or creating another key doesn't give the account more requests. An API key's own limit applies as well, and choosing **Elevated** for a key doesn't raise the account allowance. Separate accounts behind the same proxy each get their own account allowance, but they still share the limits for their client address and the whole server.
 
-The limits also cover [Jellyfin-compatible apps](/docs/jellyfin-apps). A sign-in from one of these apps counts against the same sign-in limit as Silo's own apps and web, per client address, so switching apps doesn't reset the count. Browsing and playback in them count against the same per-address, account and server-wide limits, and images and artwork aren't limited. Once an address has used up the sign-in limit, Silo still lets in a sign-in from a Jellyfin-compatible app on a device that signed in to the same account from that address in the last 30 days, so a household's apps that sign in often aren't turned away. Wrong passwords from that device still count toward [Failed sign-ins per name](#failed-sign-ins-per-name).
+The limits also cover [Jellyfin-compatible apps](/docs/jellyfin-apps). A sign-in from one of these apps counts against the same sign-in limit as Silo's own apps and web, per client address, so switching apps doesn't reset the count. Browsing and playback in them count against the same per-address, account and server-wide limits, and images and artwork aren't limited.
+
+Some Jellyfin-compatible apps sign in again every few minutes, and a household's devices often share one address. So once an address has used up the sign-in limit, Silo still accepts a Jellyfin-compatible sign-in from a device that signed in to the same account with its password from that address in the last 30 days. Wrong passwords from that device still count toward [Failed sign-ins per name](#failed-sign-ins-per-name).
 
 Per-address limits count a public IPv6 address by its /64 network, so every device on one IPv6 home connection shares a limit, as devices behind one IPv4 address do. Unique local and link-local IPv6 addresses, which come only from your local network, each count on their own.
 
@@ -265,7 +267,7 @@ If you run more than one API server, configure Redis, then set **Where counters 
 
 Silo also counts failed password sign-ins for each username or email address, wherever they come from. After 10 different wrong passwords within 15 minutes, Silo locks the name for 15 minutes. Until the lock ends, every sign-in with that name gets HTTP `429` and a `Retry-After` delay, even with the right password. The web app shows `Too many failed sign-ins for this name. Try again later.` A successful sign-in clears the count.
 
-Silo checks a repeated wrong password each time but counts it once in those 15 minutes, so an app that keeps retrying an old password gets a wrong-password answer and doesn't lock the name. Silo lets through up to 100 of these repeats in 15 minutes; after that, each repeat counts as a new attempt.
+A repeated wrong password still gets a wrong-password answer but counts only once, so an app that keeps retrying an old password doesn't lock the name. After 100 repeats within the 15 minutes, further repeats count as new attempts.
 
 The count covers every password sign-in: the web app, the Silo apps, [Jellyfin-compatible](/docs/jellyfin-apps) and [Audiobookshelf-compatible](/docs/audiobookshelf) apps, and connecting an account to an [LDAP directory](/docs/single-sign-on#connect-an-ldap-directory), which counts the directory username. A name without an account is counted and locked the same way, so the lock doesn't show which names exist.
 
