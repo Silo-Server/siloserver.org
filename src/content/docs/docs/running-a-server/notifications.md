@@ -1,6 +1,6 @@
 ---
 slug: docs/notification-delivery
-keywords: ["SMTP", "email not sending", "outgoing mail", "new episode alerts", "new movie alerts", "phone notifications", "notifications not working", "Discord bot"]
+keywords: ["SMTP", "email not sending", "outgoing mail", "new episode alerts", "new movie alerts", "phone notifications", "notifications not working"]
 questions: ["How do I get Silo to send emails?", "Why aren't push notifications working in my browser?", "How do I post new movies to a Discord channel?", "Why didn't anyone get told about new episodes?"]
 title: Configure notification delivery
 description: Set up email, browser or mobile push, and server-owned announcement channels.
@@ -8,7 +8,7 @@ description: Set up email, browser or mobile push, and server-owned announcement
 
 Open **Admin > Integrations > Notifications** to choose how your server sends notifications. Each channel under **Delivery channels** has its own switch; select a channel's name to show its setup. People choose what they hear about and their personal channels in [their notification settings](/docs/notification-inbox).
 
-On a new server, **In-app**, **Email**, **Web push**, **Silo Push Relay**, and **Server channels** are already on. **In-app** is each person's [notification inbox](/docs/notification-inbox#read-the-web-inbox). **Discord** and **Personal webhooks** stay off until you turn them on. Email still needs a mail server before it can send anything.
+On a new server, **In-app**, **Email**, **Web push**, **Silo Push Relay**, and **Server channels** are already on. **In-app** is each person's [notification inbox](/docs/notification-inbox#read-the-web-inbox). **Discord** and **Personal webhooks** stay off until you turn them on. Email still needs a [mail server](#set-up-email) before it can send anything.
 
 ## Set up email
 
@@ -18,7 +18,7 @@ To set up email from the [server's environment](/docs/configuration#server-setti
 2. Enter the **From address**, **From name**, **Mail server address**, **Port**, **Encryption**, and the sign-in details from your mail provider.
 3. Save. Enter a recipient next to **Send test**, send a test email, and look for it in the inbox and spam folder.
 4. For notification emails, open **Admin > Integrations > Notifications** and check that the **Email** channel is on. Its card shows **Mail server set up** once steps 1 to 3 are done.
-5. **Allow per-episode emails** lets people choose an email for each episode as well as the daily summary. It's on by default; turn it off to send only the daily summary. The **Daily summary hour** is under **Advanced** in the channel.
+5. Leave **Allow per-episode emails** on to let people choose an email for each episode, or turn it off to send only the daily summary. Set when the summary goes out with **Daily summary hour** under **Advanced** in the channel.
 6. Save.
 
 Emails link back to Silo through the **Public URL** in **Admin > Server > General**. Use an address recipients can open, not a Docker-only hostname.
@@ -44,19 +44,23 @@ If the channel shows **Re-registration required**, choose **Re-register relay** 
 
 1. Turn on the **Discord** channel.
 2. Open **Setup guide** in the channel and follow it to create a Discord application. The redirect URL it asks you to add must start with your **Public URL**.
-3. Enter the **Client ID**, **Client secret**, and **Bot token**, choose **Save**, then choose **Test bot token**.
+3. Enter the **Client ID**, **Client secret**, and **Bot token**, choose **Save** below them, then choose **Test bot token**.
 4. Choose **Invite bot to server** and add the bot to your Discord server. The bot can only message people who share a Discord server with it.
-5. Save the page to keep the channel on.
+5. Save the page to keep the **Discord** channel on.
 
-Each Silo account's primary profile then links a Discord account in **Settings > Notifications**. The linked account receives direct messages covering every profile on that Silo account; the primary profile manages the link and delivery frequency. **Allow per-episode DMs** works like the email setting: it's on by default, and turning it off sends only the daily summary.
+Each Silo account's primary profile then links a Discord account in **Settings > Notifications**. The linked account receives direct messages covering every profile on that Silo account; the primary profile manages the link and delivery frequency. **Allow per-episode DMs**, in the channel, is on by default. Turn it off to send only the daily summary.
 
-Discord messages link to TMDB, IMDb, and TVDB, never to your server. **Artwork**, under **Advanced** in the channel, sets which pictures they show. The default, **Provider images only**, keeps your server's address out of them. **Provider and server images** also uses images from your server, which shows its address to everyone who sees the message.
+Every Discord message Silo sends, including server channel posts, links to TMDB, IMDb, and TVDB, never to your server. **Artwork**, under **Advanced** in the **Discord** channel, sets which pictures they all show. The default, **Provider images only**, keeps your server's address out of them. **Provider and server images** also uses images from your server, which shows its address to everyone who sees the message.
 
 ## Personal webhooks
 
 Turn on **Personal webhooks** only if you want people to add their own Discord or generic webhook destinations. A destination receives details of that person's notifications.
 
-Under **Advanced** in the channel, **Webhooks per person** (10 by default) limits how many destinations each person can add, and **Deliveries per person** (60 per minute) limits how many posts each person's webhooks send. Posts over the limit are dropped, but those notifications still reach the inbox. **Allow webhooks to private addresses** lets webhooks reach LAN and localhost addresses; it is meant for development, so leave it off.
+Under **Advanced** in the channel:
+
+- **Webhooks per person** (10 by default) limits how many destinations each person can add.
+- **Deliveries per person** (60 per minute by default) limits how many posts each person's webhooks send. Posts over the limit are dropped, but those notifications still reach the inbox.
+- **Allow webhooks to private addresses** lets webhooks reach LAN and localhost addresses. It is meant for development, so leave it off.
 
 ## Server channels
 

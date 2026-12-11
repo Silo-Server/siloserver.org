@@ -1,6 +1,6 @@
 ---
 slug: docs/notification-inbox
-keywords: ["push notifications", "web push", "not getting notified", "new episode alert", "stop emails", "Discord DM", "remind me", "notify me", "mute a series", "request declined", "request approved"]
+keywords: ["push notifications", "web push", "not getting notified", "new episode alert", "stop emails", "Discord DM", "remind me", "notify me", "mute a series", "request rejected", "request denied"]
 questions: ["How do I get told when a new episode comes out?", "Why does my browser say notifications aren't supported?", "How do I start or stop emails about new episodes?", "Can I get alerts as a Discord message?", "Why did browser notifications stop after I signed out?", "Why did I get one alert when a whole season arrived?"]
 title: Manage your notifications
 description: Choose which events reach you and check browser, mobile, email, or Discord delivery.
@@ -53,8 +53,7 @@ alert seems to be missing, look here first.
 
 To handle several at once, choose **Select**, pick the notifications, then
 choose **Mark read** or **Mute series**. Muting stops new-episode
-notifications for those series. The **Series** view lists every series that
-can notify you.
+notifications for those series.
 
 The Silo apps don't have a notification list, with one exception: on an
 Android phone or tablet, tapping an alert that isn't about a specific title
@@ -146,7 +145,7 @@ A webhook can send fewer events than your profile's choices, but not more.
 
 **Other destinations** appears when your server has a plugin that adds
 notification services. Select **Add destination**, choose the service under
-**Kind**, and fill in what it asks for. Choose which events it sends, the
+**Kind** if there's more than one, and fill in what it asks for. Choose which events it sends, the
 same as for a webhook, then select **Add** and use **Test**.
 
 ## If notifications don't arrive
