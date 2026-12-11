@@ -60,7 +60,7 @@ Audiobook, ebook, and comic libraries are Beta. See the
 
 ## Files are missing
 
-Make sure the host disk or network mount is available before scanning again. A folder that exists but is empty often means a disconnected drive. Titles whose files stay missing are deleted after 24 hours. See [How long Silo keeps missing titles](#how-long-silo-keeps-missing-titles).
+Make sure the host disk or network mount is available before scanning again. A folder that exists but is empty often means a disconnected drive. Movies, shows, and audiobooks whose files stay missing are deleted after 24 hours. See [How long Silo keeps missing titles](#how-long-silo-keeps-missing-titles).
 
 To check that Silo can reach every folder in a library, choose **Verify Mounts** from the library's **⋯** menu. The result appears under it in the menu.
 
@@ -80,7 +80,7 @@ Silo deletes no titles from a library folder that looks like lost storage: one i
 
 The library's row in **Admin > Libraries** then shows **Root unreachable** or **Empty root guarded**, with a warning such as **Scan found 0 media files for this library. Cleanup was paused to avoid accidental deletion.** Reconnect the storage and scan again. If you emptied the folder on purpose, choose **Confirm Cleanup** from the library's **⋯** menu, select **Confirm**, then scan the library. That scan cleans up the empty folder's titles. A folder Silo can't open stays protected.
 
-Silo can't tell lost storage from deleted files when only part of a library is gone. If one drive behind a pooled or merged folder fails, or a mount inside a library folder drops and leaves an empty folder behind, Silo treats those files as deleted, and the 24 hours are all the time you have. A mount that is itself one of the library's folders is protected like any other.
+Silo can't tell lost storage from deleted files when only part of a library folder is gone. If one drive behind a pooled or merged folder fails, or a mount inside a library folder drops and leaves an empty folder behind, Silo treats those files as deleted, and the 24 hours are all the time you have. A mount that is itself one of the library's folders is protected like any other.
 
 ## Resolve ambiguous roots
 
