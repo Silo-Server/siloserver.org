@@ -88,7 +88,7 @@ Choose **Through the API servers** for a machine that can't mount your library, 
 If a node with **Library mount on the node** mounts your library at a different path than the main server, such as a Mac that mounts an SMB share under `/Volumes`, map its folders in the node's add or edit form:
 
 1. Under **Library folders on this node**, select **Add folder**.
-2. Enter the server's path in **Folder on the server**, such as `/mnt/media`, and the node's path in **Same folder on this node**, such as `/Volumes/media`.
+2. Enter the folder as your library uses it on the server in **Folder on the server**, such as `/mnt/media` inside the server's container; the field suggests your library folders. Enter the same folder as the node sees it in **Same folder on this node**, such as `/Volumes/media`.
 3. Select **Save**.
 
 You can map up to 32 folders per node. Library folders you don't list are read at the server's path, and when two mappings overlap, Silo uses the more specific one.
