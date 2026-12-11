@@ -43,14 +43,14 @@ If the channel shows **Re-registration required**, choose **Re-register relay** 
 ## Discord direct messages
 
 1. Turn on the **Discord** channel.
-2. Open **Setup guide** in the channel and follow it to create a Discord application. The redirect URL it asks you to add must start with your **Public URL**.
+2. Open **Setup guide** in the channel and follow it to create a Discord application. In the redirect URL it shows, replace `<public URL>` with your **Public URL**, exactly as it's set.
 3. Enter the **Client ID**, **Client secret**, and **Bot token**, choose **Save** below them, then choose **Test bot token**.
 4. Choose **Invite bot to server** and add the bot to your Discord server. The bot can only message people who share a Discord server with it.
 5. Save the page to keep the **Discord** channel on.
 
 Each Silo account's primary profile then links a Discord account in **Settings > Notifications**. The linked account receives direct messages covering every profile on that Silo account; the primary profile manages the link and delivery frequency. **Allow per-episode DMs**, in the channel, is on by default. Turn it off to send only the daily summary.
 
-Every Discord message Silo sends, including server channel posts, links to TMDB, IMDb, and TVDB, never to your server. **Artwork**, under **Advanced** in the **Discord** channel, sets which pictures they all show. The default, **Provider images only**, keeps your server's address out of them. **Provider and server images** also uses images from your server, which shows its address to everyone who sees the message.
+Every Discord message Silo sends, including server channel posts, links only to TMDB, IMDb, or TVDB, never to your server. **Artwork**, under **Advanced** in the **Discord** channel, sets which pictures they all show. The default, **Provider images only**, keeps your server's address out of them. **Provider and server images** can use images from your server when the providers have none, which shows its address to everyone who sees the message.
 
 ## Personal webhooks
 
@@ -59,12 +59,12 @@ Turn on **Personal webhooks** only if you want people to add their own Discord o
 Under **Advanced** in the channel:
 
 - **Webhooks per person** (10 by default) limits how many destinations each person can add.
-- **Deliveries per person** (60 per minute by default) limits how many posts each person's webhooks send. Posts over the limit are dropped, but those notifications still reach the inbox.
+- **Deliveries per person** (60 per minute by default) limits how many posts about new media each person's webhooks send. Posts over the limit are dropped, but those notifications still reach the inbox.
 - **Allow webhooks to private addresses** lets webhooks reach LAN and localhost addresses. It is meant for development, so leave it off.
 
 ## Server channels
 
-**Server channels** is on by default. Use **Add server channel** to post new media or request activity to a shared Discord channel or webhook. Enter a name and URL, choose its events, and choose **Create**. Use **Test** to send a sample post.
+**Server channels** is on by default. Use **Add server channel** to post new media or request activity to a shared Discord channel or webhook. Enter a name and an HTTPS URL, choose its events, and choose **Create**. Use **Test** to send a sample post.
 
 Server channels post every selected event, whatever each viewer's own preferences, so use them only where the whole audience should see the announcements.
 
@@ -74,7 +74,7 @@ Under **Advanced** in the channel, **Batch window** holds new media for 300 seco
 
 The first library scan adds existing media without notifying anyone about it. After that, Silo waits 30 seconds after a scan records a new episode, then starts notifying people. If it can't start within 72 hours of that scan, for example because the server stopped, Silo skips those notifications.
 
-A file that Silo matches more than 14 days after it was added to a library doesn't notify anyone, for example one that matched only after you renamed it.
+When Silo matches a file more than 14 days after it was added to a library, for example after you rename it, it doesn't announce the file as new. A request for that title still notifies the requester.
 
 When several episodes of a series arrive together, each person hears only about their next one, on every channel they use. See [Choose what notifies you](/docs/notification-inbox#choose-what-notifies-you). Server channels still announce the new episodes, grouped by series.
 
