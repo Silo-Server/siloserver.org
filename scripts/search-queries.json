@@ -24,6 +24,7 @@
   {"query": "NVIDIA gpu not being used", "expect": ["docs/playback"]},
   {"query": "intel hardware acceleration", "expect": ["docs/playback"]},
   {"query": "new files not showing up", "expect": ["docs/manage-libraries", "docs/autoscan"]},
+  {"query": "drive disconnected will my movies be deleted", "expect": ["docs/manage-libraries"]},
   {"query": "wrong movie poster", "expect": ["docs/metadata"]},
   {"query": "how should I name episodes", "expect": ["docs/media-folders"]},
   {"query": "Radarr tell Silo about new movies", "expect": ["docs/autoscan"]},
