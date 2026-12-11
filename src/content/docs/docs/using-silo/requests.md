@@ -23,12 +23,14 @@ account is allowed to use them. The person who runs the server sets this up in
    requests** row on the Requests page in the other apps.
 
 Opening a title that's already in the library, from search or Requests, takes
-you straight to it. If the server has a movie or series only at a higher
-quality than you're allowed to play, such as 4K when you're limited to 1080p,
-you can request it like a title the library doesn't have. In the Apple, Android, and Roku apps, a series that still
+you straight to it. In the Apple, Android, and Roku apps, a series that still
 has a request for missing seasons opens that request instead. If a title is
 already requested, its page shows the request's progress. If you can't request
 it, the page says why, for example **Request limit reached**.
+
+If the server has a movie or series only at a higher quality than you're
+allowed to play, such as 4K when you're limited to 1080p, its page offers the
+request button, as for a title the library doesn't have.
 
 ## Choose seasons of a series
 
@@ -59,11 +61,11 @@ requests it for you, or follows the request someone else already made for it.
 Request limits and approval work the same as for the request button. When the
 title arrives, you're notified as for any request you made.
 
-The same goes for a title the library has only at a higher quality than you're
-allowed to play, when you add it from its request page in the web app rather
-than from the library. If someone already has an open request for it, Silo
-doesn't follow that request for you. Choose **Notify me when available** on its
-page instead.
+In the web app, adding a title from **Requests** or search also requests it
+when the library has it only at a higher quality than you're allowed to play.
+Adding the library's copy to your watchlist doesn't. If someone already
+requested the title, choose **Notify me when available** on its page to hear
+when it arrives.
 
 To keep watchlist titles without requesting them, open **Settings > Requests**
 in the web app and turn off **Request titles I add to my watchlist**. You're

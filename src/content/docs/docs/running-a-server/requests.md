@@ -33,15 +33,17 @@ If it stays unfulfilled, compare the library match with the requested movie, ser
 
 ### If someone requests a title you have in 4K
 
-People can request a movie or series your libraries have only above their **Maximum playback quality**, such as a 4K-only movie for someone limited to **Standard**, because they can't play that copy. Their request stays open until a version they may play, such as 1080p, is added, even if the download server reports it finished.
+People limited to **Standard** can request a movie or series your libraries have only in 4K, since they can't play that copy. The request stays open until a version they can play, such as 1080p, is added, even if the download server reports it finished.
 
-Library access works differently. If someone can't use the library that holds the 4K copy, the title still counts as in the library for them, so they can't request it. To let them request it, limit them to **Standard** in [Maximum playback quality](/docs/manage-access#choose-limits-that-fit-the-task) instead.
+Hiding the 4K library from someone doesn't let them request the title: without a quality limit, it still counts as in your library, and Silo refuses the request. Limit them to **Standard** on their group, or **1080p** on their account, in [Maximum playback quality](/docs/manage-access#choose-limits-that-fit-the-task) instead.
 
 ## Requests from watchlists
 
 To stop watchlist adds from creating requests, open **Admin > Requests > Settings**, turn off **Request titles added to a watchlist**, and choose **Save**. It's on by default. People can still save titles the library doesn't have to their watchlist.
 
-While it's on, adding such a title to a watchlist requests it for that person, or adds them to an open request for it. Request limits, approval, and routing apply as they do for any other request, and the queue marks these requests **via watchlist**. In the web app, adding a title from its request page also requests it when your libraries have it only above the person's quality limit, but only while nobody has an open request for it. Each profile can also turn this off for itself in **Settings > Requests**.
+While it's on, adding such a title to a watchlist requests it for that person, or adds them to an open request for it. Request limits, approval, and routing apply as they do for any other request, and the queue marks these requests **via watchlist**. Each profile can also turn this off for itself in **Settings > Requests**.
+
+In the web app, adding a title from **Requests** or search also requests it when your libraries have it only above the person's quality limit, but only while nobody has an open request for it. Adding the library's copy to a watchlist doesn't.
 
 ## Connect an acquisition service
 
