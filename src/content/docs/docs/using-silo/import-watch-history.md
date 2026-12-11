@@ -1,7 +1,7 @@
 ---
 slug: docs/import-watch-history
-keywords: ["migrate from Plex", "switch from Plex", "move from Jellyfin", "watched history", "transfer watch history"]
-questions: ["Can I keep my watched shows when switching to Silo?", "Why are some titles unmatched after importing?", "Will my Jellyfin favorites and resume points carry over?"]
+keywords: ["migrate from Plex", "switch from Plex", "move from Jellyfin", "switch from Emby", "watched history", "transfer watch history"]
+questions: ["Can I keep my watched shows when switching to Silo?", "Why are some titles unmatched after importing?", "Will my Jellyfin favorites and resume points carry over?", "Can I bring over my Emby history without Emby Connect?"]
 title: Import your history from Plex, Jellyfin, or Emby
 description: Bring your own Plex, Jellyfin, or Emby viewing history into a Silo profile.
 ---
@@ -21,8 +21,11 @@ Open **Settings > History Import** and choose the service.
   **Jellyfin Username**, and your **Jellyfin Password**.
 - **Emby:** under **Emby Connect**, enter your Emby Connect email or username
   and password, select **Find Servers**, and choose a server. Or, under
-  **Saved Server**, choose a server added by the person who runs Silo and
-  enter your **Emby Username** and **Emby Password**.
+  **Server URL**, enter the **Emby Server URL**, your **Emby Username**, and
+  your **Emby Password**. Or, under **Saved Server**, choose a server added by
+  the person who runs Silo and enter your **Emby Username** and
+  **Emby Password**. Leave **Emby Password** blank if your Emby account has
+  none.
 
 The **Saved Server** tab shows a notice when no servers have been added.
 

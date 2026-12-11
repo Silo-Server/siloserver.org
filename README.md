@@ -24,7 +24,9 @@ src/
 │   ├── home/      homepage sections, site header, and footer
 │   ├── mock/      Silo app screens (tvOS, iPhone) rebuilt for the homepage
 │   └── PolicyPage.astro  shell for /privacy and /account-deletion
-├── content/docs/  Starlight docs content — Markdown under docs/
+├── content/
+│   ├── docs/      Starlight docs content — Markdown under docs/
+│   └── news/      News posts served at /news/<slug> and /news/rss.xml
 ├── data/          content + config — edit copy here, not in templates
 │   ├── siteConfig.ts   site-wide constants (name, license, repo names)
 │   ├── home.ts         homepage copy and mockup content
@@ -46,6 +48,7 @@ src/
 | Download page apps              | `src/data/download.ts`                    |
 | Header and footer links         | `src/components/home/SiteHeader.astro`, `SiteFooter.astro` |
 | Documentation pages             | `src/content/docs/docs/**/*.md`           |
+| News posts                      | `src/content/news/*.{md,mdx}`             |
 | Documentation sidebar           | `src/data/sidebar.mjs`                    |
 | Old documentation URLs          | `src/data/docs-redirects.mjs`              |
 | Colors, spacing, typography     | `src/styles/marketing.css`                |

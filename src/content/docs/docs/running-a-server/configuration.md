@@ -296,6 +296,22 @@ BBR helps most on links that lose packets. On a busy shared connection it doesn'
 
 Silo can tune only connections that end at Silo. Behind a [reverse proxy](/docs/reverse-proxy), [network access](/docs/tailscale), rootless Docker or Podman, or Docker Desktop, the viewer's connection ends before Silo, so the tuning covers only the last hop to Silo. The viewer's own device can also limit their speed. To see what Silo applied, see [If remote playback is slow](/docs/server-health#if-remote-playback-is-slow).
 
+## Direct connection settings
+
+These set the UDP port for direct connections and how Silo and devices send over them. Silo uses them only after an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**. Set them in `.env`, then recreate the container with `docker compose up -d`. Silo reads them only when it starts.
+
+| Variable | Default | Values |
+| --- | --- | --- |
+| `SILO_NET_DIRECT_UDP_PORT` | `8094` | A port from `1` to `65535`. The Compose files publish the same port on the host; see [Direct connection port](/docs/docker#direct-connection-port). |
+| `SILO_NET_DIRECT_GSO` | `on` | `on` lets Silo hand the kernel several UDP packets at once, which uses less CPU. `off` sends them one at a time. |
+| `SILO_NET_DIRECT_BBR_LOSS` | `both` | Which of BBR congestion control's two adjustments for lost packets to use: `both`, one of them with `no_lower` or `loss_thresh`, or neither with `off`. BBR stays on with `off`. |
+| `SILO_NET_DIRECT_RECEIVE_WINDOW` | `128` | The largest receive window, in MiB, that Silo tells devices to use on a stream, from `4` to `128`. It doesn't change download or playback speed. |
+| `SILO_NET_DIRECT_ACK_DECIMATION` | `on` | `on` asks devices to send fewer acknowledgments for the data they receive. `off` asks for the standard rate. Silo keeps it off on its own side. |
+
+An invalid `SILO_NET_DIRECT_UDP_PORT` keeps direct connections off. With the Compose files, a value that isn't a port, such as `abc` or `70000`, stops `docker compose up` with `invalid containerPort` before Silo starts. Any other value for `SILO_NET_DIRECT_GSO`, `SILO_NET_DIRECT_BBR_LOSS`, or `SILO_NET_DIRECT_ACK_DECIMATION` turns that setting off. A receive window outside its range uses the nearest limit, and one that isn't a whole number keeps the default. In each case Silo logs a `tuning knob: value adjusted` warning that names the variable.
+
+With direct connections on, open **Host tuning and listeners** under **Direct connections** to see the value Silo uses for each of these and the `SILO_NET_TCP_*` settings.
+
 ## Logging
 
 See [Logs and monitoring](/docs/logging).

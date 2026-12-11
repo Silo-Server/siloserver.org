@@ -1,7 +1,7 @@
 ---
 slug: docs/single-sign-on
-keywords: ["SSO", "OIDC", "Authentik", "Authelia", "Keycloak", "LDAP", "Active Directory"]
-questions: ["Can people log in with their company account?", "How do I disable normal Silo passwords?", "I turned off passwords and got locked out, how do I get in?", "Why does SSO create a second account for existing users?"]
+keywords: ["SSO", "OIDC", "Authentik", "Authelia", "Keycloak", "LDAP", "Active Directory", "JWKS", "RS256", "EdDSA"]
+questions: ["Can people log in with their company account?", "How do I disable normal Silo passwords?", "I turned off passwords and got locked out, how do I get in?", "Why does SSO create a second account for existing users?", "Does Silo accept post-quantum signing keys?", "Why does the connection test say HS256 is not accepted?"]
 title: Set up single sign-on
 description: Let people sign in with your OpenID Connect provider or LDAP directory, and decide whether Silo passwords still work.
 ---
@@ -25,17 +25,17 @@ The sections below follow the page's steps in order. The page also has a **Butto
 
 Set the **Silo public URL** in **Admin > Server > General** first. The provider sends people back to that address after they sign in, and the **Redirect URI** doesn't appear until it's set.
 
-1. Under **Register Silo at your provider**, copy the **Redirect URI**. At your provider, create a confidential client for Silo and add that URI as its redirect (or callback) URL.
+1. Under **Register Silo at your provider**, copy the **Redirect URI**. At your provider, create a confidential client for Silo and add that URI as its redirect (or callback) URL. If the provider asks for a signing key, choose an RSA, ECDSA, Ed25519, or ML-DSA (post-quantum) key. ML-DSA requires plugin version 0.3.0 or later, and Silo can't use Ed448 keys.
 2. Under **Client**, enter the **Issuer URL**, **Client ID**, and **Client secret** from the provider. Enter the issuer exactly as the provider shows it, including any trailing slash; authentik's has one.
 3. Under **Sign-in request**, turn on **Request the groups scope** if your provider needs it to send groups. The field's description lists which ones do. To let Silo [re-check people](#re-check-access-at-the-provider), turn on **Request offline access** too.
 4. Under **Access rules**, enter **Allowed groups** to limit who can sign in, and **Admin groups** for people who should be Silo admins. Enter one group per line. Leave **Admin groups** empty to manage roles in Silo instead. Below them, choose whether to keep **Create accounts on first sign-in** on (see [Choose who gets an account](#choose-who-gets-an-account)), then save.
-5. Under **Test the connection**, select **Test connection**. It checks the saved settings and any unsaved changes without saving them. If any setting under **Client**, **Sign-in request**, or **Advanced** differs from what you saved, type the **Client secret** again first. Otherwise the test runs without it, and your provider may reject the client credentials.
+5. Under **Test the connection**, select **Test connection**. It checks the saved settings and any unsaved changes without saving them. If any setting under **Client**, **Sign-in request**, or **Advanced** differs from what you saved, type the **Client secret** again first. Otherwise the test runs without it, and your provider may reject the client credentials. If **Signing keys load** fails because the provider signs with the client secret (HS256), as an authentik provider with no signing key does, choose a signing key at the provider. If you can't, use a client secret of at least 32 characters and turn on **Allow HS256 ID tokens** under **Advanced**.
 6. Under **Login button**, enter the **Provider name** people know, such as `authentik` or `Company SSO`. The preview shows the button as **Sign in with** and that name. Save.
 7. Select **Turn on**. The provider's card shows **On**.
 
 Sign out, or open a private window, and sign in through the new button to check it. Some providers need extra settings for groups or for re-checks, such as a group mapper in Keycloak or a scope for Zitadel roles. The plugin's [provider notes](https://github.com/Silo-Server/silo-plugin-auth-oidc#provider-notes) list them.
 
-To end the provider's session when someone signs out of the web app, turn on **Sign out at the provider** under **Sign-in request**. Register the **Post-logout redirect URI** from step 1 at the provider as well. Authelia, Kanidm, and Tinyauth can't end their session this way.
+To end the provider's session when someone signs out of the web app, turn on **Sign out at the provider** under **Sign-in request**. Register the **Post-logout redirect URI** from step 1 at the provider as well. Authelia, Kanidm, and Tinyauth can't end their session this way. With an ML-DSA key, the sign-out link carries an ID token of about 4 to 7 KB, so a reverse proxy in front of the provider has to accept URLs that long, or signing out ends at an error from the proxy.
 
 In the iPhone, iPad, Mac, and Android apps, signing in with the provider opens the device's browser and returns to the app afterwards. On a TV, people [sign in with a phone](/docs/tv-sign-in).
 

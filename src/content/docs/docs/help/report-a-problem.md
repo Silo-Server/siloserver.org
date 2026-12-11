@@ -8,7 +8,9 @@ description: Share the steps, versions, and evidence needed to investigate a Sil
 
 Check [Find help](/docs/help) first. If someone else runs your server, ask
 them to look at access, scans, and server logs. Never send them your
-password.
+password. For a problem with one title on your server, such as wrong
+subtitles or artwork, [report an issue](/docs/issues) to its administrators
+instead.
 
 ## Where to report
 

@@ -1,7 +1,7 @@
 ---
 slug: docs/collections
 keywords: ["playlist", "smart playlist", "custom list", "group movies together", "auto-updating list", "share with family", "share with kids"]
-questions: ["How do I group a bunch of movies together?", "Can a collection add new movies on its own?", "Why does my trending list only show a few movies?", "How do I share my collection with my kids' profiles?", "What collections is this movie in?"]
+questions: ["How do I group a bunch of movies together?", "Can a collection add new movies on its own?", "Why does my trending list only show a few movies?", "How do I share my collection with my kids' profiles?", "What collections is this movie in?", "Can a smart collection gather everything with one keyword?"]
 title: Browse and organize collections
 description: Open collections, make your own, and share them with the other profiles on your account.
 ---
@@ -52,8 +52,20 @@ as you go. Under **Order**, choose how it's sorted and, if you want a cap,
 **Max titles**. When it shows **episodes**, **Title** becomes **Episode title**,
 and **Show title** matches each episode's show.
 
+**Keyword** takes text you type. With **is**, it matches a title when one of
+its keywords is exactly that text, ignoring case: `heist` finds a title with
+the keyword `Heist`, but not one with only `heist movie`. **is not** leaves
+those titles out. For episodes, it checks the show's keywords.
+
 A smart collection keeps itself up to date: titles added to your libraries
 later join it when they match. You can create it even if nothing matches yet.
+
+If you set **Order** to **RT Critic Rating** or **RT Audience Rating** and the
+person who runs your server later turns that score off, the collection's page
+and Home row list its titles newest added first until the score is back on. The
+score still picks which titles it holds, so with **Max titles** set you see the
+same titles in a different order. On the collection's page, any other sort you
+choose while browsing still applies.
 
 ### Follow a list
 

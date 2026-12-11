@@ -66,13 +66,13 @@ Silo copies local images into its artwork storage and serves them from there. A 
 
 After you replace an image, refresh the item.
 
-For a movie or series, the **Images** list in **Edit Metadata** also offers the local posters, backgrounds, and logos, marked **LOCAL**, even when **Local metadata (NFO + artwork)** is off for the library. The list follows the rules above, so files they skip don't appear. Apply one as you would a provider image, as described in [Choose artwork](/docs/metadata#choose-artwork). An image you upload also appears in the list, marked **LOCAL**, while the item uses it. Silo keeps uploads in its artwork storage and doesn't write them beside your media files.
+For a movie or series, the images on the **Artwork** tab of **Edit Metadata**, opened from its page, also include the local posters, backgrounds, and logos, marked **LOCAL**, even when **Local metadata (NFO + artwork)** is off for the library. The list follows the rules above, so files they skip don't appear. Apply one as you would a provider image, as described in [Choose artwork](/docs/metadata#choose-artwork). An image you upload also appears in the list, marked **LOCAL**, while the item uses it. Silo keeps uploads in its artwork storage and doesn't write them beside your media files.
 
 If **Could not load from LOCAL** appears above the images, Silo couldn't read some of the title's local images, for example because the file's permissions don't let Silo read it, or the title's folder links outside the library and holds no video of the title. Silo leaves them out of the list. The list checks each image the same way Silo does when it copies artwork after a scan, so the title doesn't get those images either.
 
 ### If a movie has no poster
 
-When a movie has no poster file beside it and no online provider has a poster for it, as with most home videos, Silo takes a frame from the video and crops it to a portrait poster. The frame appears within about 15 minutes of the scan that added the movie, or later when many movies need one. It happens on its own, and no setting turns it off.
+When a movie has no poster file beside it and no online provider has a poster for it, as with most home videos, Silo takes a frame from the video and crops it to a portrait poster. The frame appears within about 15 minutes of the scan that added the movie, or later when many movies need one. It happens on its own, except that an HDR movie follows the [HDR settings for chapter thumbnails](/docs/playback#hdr-chapter-thumbnails), which can skip it.
 
 Any other poster replaces the frame: a poster file you add beside the video, a provider's poster once the movie is matched, or an image you apply or upload in **Edit Metadata**. Once you apply or upload another image, you can't go back to the frame.
 
@@ -138,7 +138,7 @@ Some tools write XML with a link on the line after it. Silo reads the XML and ad
 | `<namedseason number="1">` in `<tvshow>` | season | season name, when the season's `season.nfo` gives none |
 | `<title>`, `<aired>` (or `<premiered>` or `<releasedate>`), `<uniqueid>`, and `<thumb>` in `<episodedetails>` | episode | episode title, air date, provider IDs, and episode image |
 
-Ratings other than IMDb and TMDB show only after you turn them on under **Ratings** in **Admin > Settings > Library & Metadata**.
+Ratings other than IMDb and TMDB show only after you turn them on under **Ratings** in **Admin > Settings > Library & Metadata**. While a Rotten Tomatoes score is off, Silo doesn't use it to order lists, so a [smart collection](/docs/collections#fill-it-from-rules) ordered by that score lists its titles newest added first.
 
 An episode's `<uniqueid>` applies only to the episode it describes, so Silo skips it in an NFO that covers several episodes or gives numbers that don't match the file name.
 
