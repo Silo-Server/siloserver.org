@@ -39,7 +39,7 @@ On the Intel Arc A310, the table shows Emby's OpenCL results because two of Emby
 
 ## Subtitle burn-in results
 
-When a client needs text subtitles burned into the picture, Silo FFmpeg can draw them on supported NVIDIA and Apple Silicon GPUs with `silo_subtitles_cuda` and `silo_subtitles_vt`. Each video frame stays on the GPU instead of being copied to the CPU and uploaded back. VideoToolbox uses this path for supported HDR streams and progressive 8-bit SDR; interlaced and 10-bit SDR stay on the CPU. The benchmarks below use ASS subtitle tracks in `.mks` files. On 1080p SDR with NVENC, GPU burn-in raises throughput from 479.0 fps to 985.6 fps and lowers host CPU use from 224.6% to 69.1%.
+When a client needs text subtitles burned into the picture, Silo FFmpeg can draw them on supported NVIDIA and Apple Silicon GPUs with `silo_subtitles_cuda` and `silo_subtitles_vt`. Each video frame stays on the GPU instead of being copied to the CPU and uploaded back. VideoToolbox uses this path for supported HDR streams and progressive 8-bit SDR, and falls back to CPU subtitle burn-in for interlaced and 10-bit SDR. The benchmarks below use ASS subtitle tracks in `.mks` files. On 1080p SDR with NVENC, Silo's earlier FFmpeg build burned subtitles on the CPU at 479.0 fps and 224.6% CPU; Silo FFmpeg with `silo_subtitles_cuda` reached 985.6 fps at 69.1% CPU.
 
 On Intel GPUs, Silo FFmpeg draws text subtitles on the CPU through `libass`, so Emby's OpenCL GPU overlay is faster on the Arc A310 test (263.7 fps against 145.3 fps).
 
