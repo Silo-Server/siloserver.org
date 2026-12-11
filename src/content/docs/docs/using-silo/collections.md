@@ -80,9 +80,9 @@ from:
 
 For an MDBList list, **MDBList order** uses **MDBList ranking** by default.
 Choose **Custom order** to follow the order the list's owner set by hand on
-MDBList. Titles show in the MDBList order you choose while **Order** is set to
-**List order**. A private list always comes in MDBList ranking, even with
-**Custom order** chosen.
+MDBList. A private list always comes in MDBList ranking, even with
+**Custom order** chosen. Titles show in the MDBList order you choose while
+**Order** is set to **List order**.
 
 **Sync** sets how often the collection updates. It syncs for the first time
 when you create it, and it shows only titles that are already in your
