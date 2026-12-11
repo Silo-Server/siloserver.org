@@ -47,7 +47,7 @@ docker compose up -d
 ## Choose and test acceleration
 
 1. Open **Admin > Playback > Settings**.
-2. Leave **Video transcoding** on and set **Hardware acceleration** to **Auto**. Save and follow any restart notice. With **Video transcoding** off, Silo never re-encodes video. It still repackages files and converts audio, and a device that can't play a file's video gets another version of the title whose video it plays as it is, if there is one and the viewer didn't pick a specific file in **Version**.
+2. Leave **Video transcoding** on and set **Hardware acceleration** to **Auto**. Save and follow any restart notice. With **Video transcoding** off, Silo never re-encodes video, but it still repackages files and converts audio. The Silo apps can [play another version](/docs/manage-access#choose-limits-that-fit-the-task) of a title whose video a device can't play.
 3. Check the line under **Hardware acceleration**. It names the detected hardware, such as **Detected VA-API on /dev/dri/renderD128**, or shows **No supported graphics hardware found**.
 4. Start a video on a client, then choose a lower quality that makes Silo convert the video.
 5. Open **Admin > Insights**, which opens on the **Activity** tab. The session shows the encoder in use, such as **HW VAAPI**, **HW QSV**, or **SW** for software.
