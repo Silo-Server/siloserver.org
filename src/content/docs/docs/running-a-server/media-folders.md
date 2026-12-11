@@ -1,6 +1,6 @@
 ---
 slug: docs/media-folders
-keywords: ["file naming", "folder structure", "naming convention", "not showing up", "missing episodes", "TV shows", "theme song", "theme.mp3", "duplicate editions"]
+keywords: ["file naming", "folder structure", "naming convention", "not showing up", "missing episodes", "TV shows", "double episode", "multi-episode file", "theme song", "theme.mp3", "duplicate editions"]
 questions: ["How should I name my TV show episodes?", "Why is my movie matched to the wrong film?", "How do I name subtitle files so they're picked up?", "How do I hide a folder from my library?", "Where do I put theme music files?", "Why do two copies of a cut show up separately?"]
 title: Prepare media folders and filenames
 description: Arrange movie and series files so Silo can find and identify them.
@@ -116,11 +116,15 @@ Silo reads these forms as well.
 | Editions | `{edition-Director's Cut}`, or words such as `Extended`, `Theatrical`, or `Director's Cut` in the name |
 | Multipart movies | `Movie Name (2024) cd1.mkv`, `disc2`, `part1`, `pt2` |
 
-A file named for several episodes, such as `S01E03-E05`, shows as one entry in its season, on the first episode. The entry has the first episode's title, the range (S01E03–E05), and a tag with the number of episodes, such as **3 episodes**. When the episodes have different descriptions, the entry's page has a tab for each. The other episodes in the range don't get entries of their own, but search still finds them, and opening one leads you to the entry that plays it. A file covers at most 11 episodes: its first and the 10 after it.
+A file named for several episodes, such as `S01E03-E05`, covers at most 11 episodes: its first and the 10 after it.
 
-Marking the entry watched or unwatched, or finishing the file, marks every episode in the range. If you stop partway, your place is saved on the first episode. [Jellyfin-compatible apps](/docs/jellyfin-apps) still list each episode separately.
+The season lists the file once, in its first episode's place. The entry has that episode's title, the range, such as S01E03–E05, and a tag such as **3 episodes**. When the episodes have different descriptions, the entry has a tab for each.
 
-After you upgrade from a version that played such a file only as its first episode, the other episodes don't play it until Silo scans the library again. The [daily library scan](/docs/autoscan) does that on its own. If you've turned it off, [scan the library](/docs/manage-libraries#scan-or-refresh).
+The other episodes don't get entries of their own, but search still finds them, and opening one leads you to the entry that plays it. If an episode in the range also has a file of its own, the entry stops before it, and the episodes from there on keep their own entries. [Jellyfin-compatible apps](/docs/jellyfin-apps) still list each episode separately.
+
+Marking the entry watched or unwatched marks every episode it holds. Finishing the file marks every episode in its name watched. If you stop partway, your place is saved on the first episode.
+
+After you upgrade from a version that played such a file only as its first episode, it shows as that episode alone until Silo scans the library again. The [daily library scan](/docs/autoscan) does that on its own. If you've turned it off, [scan the library](/docs/manage-libraries#scan-or-refresh).
 
 [Editions](#other-names-for-the-same-edition) and multipart files of one movie are grouped under the same title.
 
