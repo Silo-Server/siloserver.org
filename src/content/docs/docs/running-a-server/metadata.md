@@ -1,6 +1,6 @@
 ---
 slug: docs/metadata
-keywords: ["wrong poster", "wrong movie", "wrong show", "mismatched", "fix match", "identify", "incorrect title", "artwork", "cover art"]
+keywords: ["wrong poster", "wrong movie", "wrong show", "mismatched", "fix match", "identify", "incorrect title", "artwork", "cover art", "episode thumbnail", "poster keeps changing"]
 questions: ["How do I use my own poster image for a movie?", "Why do my edited titles keep changing back?", "How do I undo my changes to an episode?", "Why are descriptions showing in English instead of my language?", "How do I stop Silo trying to match my home videos?", "Why do my sports games show season and episode numbers?"]
 title: Fix metadata and choose artwork
 description: Correct a match, edit a description, and keep intentional changes.
@@ -40,15 +40,19 @@ Renaming or moving an ignored item's file brings it back to **Unmatched Items** 
 
 ## Change a description or title
 
-1. Choose **Edit Metadata** from the item's actions menu.
+1. On the movie's or series' page, choose **Edit Metadata** from its actions menu. It opens on the **Details** tab.
 2. Change the fields you need.
-3. Select **Save Changes**.
+3. Select **Save Changes** in the bar that appears at the bottom (**Save** on a narrow screen).
 
-Editing a lockable field locks it, so refreshes and library scans leave it alone. The field shows **locked**, and the top of the dialog counts the locks, such as **1 locked**. Select **locked** to unlock the field when you want providers to update it again.
+On a season or episode page, **Edit Metadata** opens its series' editor on the **Seasons & episodes** tab at that season. From an episode page, the episode's own editor opens on top.
 
-Seasons and episodes lock the same way. On a season, the title, overview, and air date lock; an episode also locks its runtime. Season and episode numbers don't lock.
+**Edit Metadata** in a poster's menu, such as in a library grid, opens a simpler editor without these tabs. Its images are under **Images**.
 
-To undo all your edits at once, select **Reset to Provider** and confirm with **Reset & Refresh**. This clears every lock on that movie, series, season, or episode and replaces your manual edits with provider data. Resetting a series doesn't touch its seasons and episodes, so their locked edits stay. Reset each season or episode on its own.
+Editing a lockable field locks it, so refreshes and library scans leave it alone. The field shows **locked**, and the top of the editor counts the title's locks, such as **Locked fields: 1**. To let providers update a field again, select **locked** beside it and save.
+
+Seasons and episodes lock the same way. On the **Seasons & episodes** tab, pick a season, then choose **Edit season**, or **Edit episode** on an episode's row. On a season, the title, overview, and air date lock; an episode also locks its runtime. Season and episode numbers don't lock.
+
+To undo all your edits at once, select **Reset to Provider** at the bottom of the **Details** tab, or of a season's or episode's own editor, and confirm with **Reset & Refresh**. This clears every lock on that movie, series, season, or episode, image locks included, and replaces your edits and chosen images with provider data. A season or episode keeps its images while **Lock all artwork** is on for its series. Resetting a series leaves its seasons' and episodes' own locks, so reset each of those on its own.
 
 ## Choose a fallback language
 
@@ -82,30 +86,43 @@ You don't have to translate a library ahead of time. To translate while people b
 
 ## Choose artwork
 
-In **Edit Metadata**, open **Images** for a movie, series, or season. Choose the image type, select an image, and choose **Apply Poster**, **Apply Backdrop**, or **Apply Logo**. The image changes immediately, and **Cancel** doesn't undo it. Look at the item's details page and the library grid afterward. Only administrators can change images.
+1. In **Edit Metadata** on a movie or series, open the **Artwork** tab.
+2. In the artwork list, select the image to change: **Poster**, **Backdrop**, or **Logo**, or for a series, a season's poster or backdrop under **Season posters** and **Season backdrops**. On a narrow screen, the artwork list runs across the top.
+3. Select a new image, then choose **Apply Poster**, **Apply Backdrop**, or **Apply Logo** in the bar at the bottom. The image changes right away. **Discard** drops your choice.
 
-Applying an image locks the item's images, so refreshes keep your choice. The lock counts toward the number at the top of the movie's or series' **Edit Metadata**, such as **1 locked**. For a season, the lock is on its series, so it counts there, not on the season.
+Choosing an image locks that image alone, so refreshes keep it while providers can still update the title's other images. The lock icon on each image in the artwork list shows whether it's locked. Select it to unlock the image and let the next refresh replace it, or to lock an image you didn't choose. A season's image lock counts on that season, shown on the **Seasons & episodes** tab, not in the series' **Locked fields**.
 
-A badge on each image names where it comes from, such as **TMDB**. A movie or series also offers the artwork stored beside its files, marked **LOCAL** and listed first, so a title with no provider match can still use its own [artwork](/docs/local-metadata#add-artwork). When the images come from more than one source, buttons such as **All**, **LOCAL**, and **TMDB** appear under the image types. Select one to show only that source's images.
+**Lock all artwork**, next to the artwork list, locks every image on the title at once, and on a series, every season's and episode's image too. While it's on, the icons on single images can't be changed. **Unlock all artwork** turns it off, and images you locked one by one stay locked.
 
-To use your own image, choose the image type and select **Upload** at the right end of the row of image types. Pick a JPEG, PNG, or WebP file of up to 10 MiB. The upload takes effect immediately, as an applied image does, and refreshes keep it. It then appears in the list marked **LOCAL** and **Current**. Silo doesn't keep an upload after you apply another image in its place, so to go back to it, upload the file again. Silo stores uploads in its artwork storage, not in your media folders. Uploading works whether or not **Save provider artwork to storage** is on.
+Only administrators can choose or upload images. An account with [**Metadata curation**](/docs/manage-access#create-an-access-group) can see the current artwork and lock or unlock it, including with **Lock all artwork**.
+
+A badge on each image names where it comes from, such as **TMDB**. A movie or series also offers the artwork stored beside its files, marked **LOCAL** and listed first, so a title with no provider match can still use its own [artwork](/docs/local-metadata#add-artwork). When the images come from more than one source, buttons such as **All**, **LOCAL**, and **TMDB** appear above the images. Select one to show only that source's images.
+
+To use your own image, select the poster, backdrop, or logo in the artwork list and choose **Upload** above the images. Pick a JPEG, PNG, or WebP file of up to 10 MiB. The upload takes effect immediately and locks that image, as choosing one does. It then appears among the images marked **LOCAL** and **Current**. Silo doesn't keep an upload after you apply another image in its place, so to go back to it, upload the file again. Silo stores uploads in its artwork storage, not in your media folders. Uploading works whether or not **Save provider artwork to storage** is on.
 
 If images don't appear, check [artwork storage](/docs/s3-storage).
+
+### Choose an episode still
+
+1. In **Edit Metadata** on the series, open **Seasons & episodes** and pick the season.
+2. Choose **Change still** on the episode's row.
+3. Under **Stills**, select a still and choose **Apply Still**, or choose **Upload** to use your own image. The still changes right away, and **Cancel** doesn't undo it.
+
+Each episode metadata provider offers only the one still it has for the episode, so to use any other image, upload it. Choosing or uploading a still locks it. After you've opened an episode's editor, a lock icon appears on its still in the episode list. Select it to unlock the still. While **Lock all artwork** is on for the series, the icon can't be changed.
 
 ### Season backdrops
 
 A season's backdrop comes from a metadata provider that has backdrops for seasons, or from one you apply. The season page shows it in place of the series backdrop, and so do the Continue Watching and Next Up cards for the season's episodes.
 
-While the series' images aren't locked, a **Quick Refresh** of the series or of that season, or a new match from **Match Item**, replaces each season backdrop with the provider's. When no provider has one, Silo removes it and the season shows the series backdrop. A refresh that only fills in missing details leaves a stored season backdrop alone.
+While a season's backdrop isn't locked, a **Quick Refresh** of the series or of that season, or a new match from **Match Item**, replaces it with the provider's. When no provider has one, Silo removes it and the season shows the series backdrop. A refresh that only fills in missing details leaves a stored season backdrop alone, and so does a refresh where a season provider fails.
 
 ### Remove a season backdrop
 
-Removing a season backdrop resets the whole series. There's no switch that unlocks only the images, so **Reset to Provider** unlocks every field on the series and runs a **Quick Refresh**. Your other manual edits to the series, such as a title or description you changed, are replaced with provider data too. Locked edits to its seasons and episodes stay.
+1. In **Edit Metadata** on the series, open the **Artwork** tab and find the season's backdrop: the row with the season's name and **Backdrop**.
+2. If you see **Unlock all artwork**, choose it first, and lock any other image you want to keep, since the refresh can replace every image that isn't locked on its own. Then, if the row's lock icon shows locked, select it to unlock the backdrop.
+3. Select **Refresh metadata**, the circular arrow at the top of the editor.
 
-1. Open **Edit Metadata** on the series, not on the season. The season's own **Reset to Provider** keeps the image lock, which is on the series.
-2. Select **Reset to Provider**, then confirm with **Reset & Refresh**.
-
-Afterward the season shows its provider's backdrop if there is one, or the series backdrop. The same steps clear a season backdrop left over from a wrong match.
+Afterward the season shows its provider's backdrop if there is one, or the series backdrop. If a season provider fails or doesn't list that season, the old backdrop stays. If that backdrop came from a wrong match, [correct the match](#correct-a-wrong-match). Edits you've locked on the series stay.
 
 ## Refresh metadata
 

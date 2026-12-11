@@ -37,6 +37,7 @@
   {"query": "skip intro button is wrong", "expect": ["docs/markers"]},
   {"query": "ask for a movie that is missing", "expect": ["docs/requests"]},
   {"query": "delete a failed request", "expect": ["docs/requests"]},
+  {"query": "request only the missing seasons of a show", "expect": ["docs/requests"]},
   {"query": "limit how many people watch at once", "expect": ["docs/manage-access"]},
   {"query": "watch a film together remotely", "expect": ["docs/watch-together"]},
   {"query": "get alerted when new episodes arrive", "expect": ["docs/notification-inbox", "docs/notification-delivery"]},
@@ -172,5 +173,8 @@
   {"query": "menus in spanish", "expect": ["docs/preferences"]},
   {"query": "help translate silo", "expect": ["docs/preferences"]},
   {"query": "how do I set up theme music", "expect": ["docs/media-folders"]},
-  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]}
+  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]},
+  {"query": "tell the admin a movie is broken", "expect": ["docs/issues"]},
+  {"query": "audio out of sync on one movie", "expect": ["docs/issues", "docs/playback-problems"]},
+  {"query": "reported problems queue", "expect": ["docs/manage-issues"]}
 ]
