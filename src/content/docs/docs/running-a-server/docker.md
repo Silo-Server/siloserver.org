@@ -1,6 +1,6 @@
 ---
 slug: docs/docker
-keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag"]
+keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag", "UDP port", "port 8094"]
 questions: ["How do I keep Silo on one version instead of latest?", "How do I change the port if it's already taken?", "Why don't the apps find my server automatically?", "Why won't the container start after a Postgres upgrade?", "Why does part of an actor's name miss their movies in search?"]
 title: Docker deployment reference
 description: Understand Silo's image, ports, mounts, and optional search service, and other ways to run it.
@@ -138,7 +138,7 @@ Silo then starts directly as that account, without the image's setup steps that 
 
 ## Ports
 
-Change a host port in `.env` when it conflicts with another service. The container ports stay fixed.
+Change a host port in `.env` when it conflicts with another service. The container ports stay fixed, except for `SILO_NET_DIRECT_UDP_PORT`, which sets both.
 
 | Variable | Default | Serves |
 | --- | --- | --- |
@@ -147,12 +147,21 @@ Change a host port in `.env` when it conflicts with another service. The contain
 | `ABS_PORT` | 13378 | Audiobookshelf-compatible apps (Beta) |
 | `POSTGRES_PORT` | 5432 | PostgreSQL, published only for [nodes](#nodes-and-stop-timeouts), or on the host's loopback address with separate containers |
 | `REDIS_PORT` | 6379 | Redis, published the same way |
+| `SILO_NET_DIRECT_UDP_PORT` | 8094 | [Direct connections](#direct-connection-port), over UDP |
 
 The three Silo ports listen on every host interface. `PORT` answers HTTPS as well as plain HTTP. Its certificate is self-signed, so browsers don't trust it, but the Silo apps check that it belongs to your server before they [connect directly at home](#discovery-on-the-local-network). The Jellyfin and Audiobookshelf ports use plain HTTP only, and their listeners are on from the first start. If you don't use those apps, turn off **Allow Jellyfin apps to connect** and **Allow Audiobookshelf apps to connect** in **Admin > Integrations > Compatibility**. See [third-party access](/docs/third-party-access). Before allowing access from outside your network, put Silo behind [HTTPS](/docs/reverse-proxy).
 
 `PORT`, `JF_PORT`, and `ABS_PORT` also set the ports Silo itself listens on: `8080`, `8096`, and `13378` when they're unset. The Compose files set them to those values on the `silo` service, and inside the container those values take precedence over `.env`. If you pass `.env` to the container another way, such as with `docker run --env-file .env`, the variables are the container side of each published port, for example `-p 13380:13380` for `ABS_PORT=13380`.
 
 If you've changed `ABS_PORT`, check that the `silo` service in your `docker-compose.yml` sets `ABS_PORT: "13378"` under `environment`, below `JF_PORT: "8096"`. Older copies of the file don't. Without that line, Silo listens on your `ABS_PORT` inside the container, where the published port doesn't reach it, so Audiobookshelf apps can't connect. Add the line to the `silo` service.
+
+### Direct connection port
+
+Both Compose files publish UDP port `8094` for direct connections. Nothing listens on it until an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**.
+
+If another service on the host already uses UDP port `8094`, set `SILO_NET_DIRECT_UDP_PORT` to a free port in `.env`. Otherwise Docker can't publish the port, and the container doesn't start.
+
+Silo tells devices the port it listens on, so the host and container ports must match, and this one variable sets both. With `docker run`, publish the same number on both sides, for example `-p 8094:8094/udp`. For another port, pass the variable too: `-e SILO_NET_DIRECT_UDP_PORT=8095 -p 8095:8095/udp`. The rest of the direct connection settings are in [Direct connection settings](/docs/configuration#direct-connection-settings).
 
 ## Discovery on the local network
 
