@@ -60,13 +60,13 @@ A title's folder can be a symbolic link to a folder outside the library, as down
 
 Names without a basename, such as `poster.jpg` or `folder.jpg`, apply only when the folder holds a single title. A `folder.jpg` shared by a folder of several movies applies to none of them. `<media basename>-poster.jpg` always applies to its own movie. A show doesn't use the `<media basename>` names, so an image named after an episode, such as `Show S01E01-poster.jpg`, never becomes the show's poster. When a show's episodes sit directly in the show folder, that folder's `poster.jpg` is the show's poster, not a season's. Name the season poster `season01-poster.jpg` there instead.
 
-If the library's folder can't be reached during a refresh, such as a network share that isn't mounted, Silo keeps the local images it already has. Some network shares, such as rclone mounts, can also make an image look changed while Silo copies it. Silo then tries that image again later.
+If the library's folder can't be reached during a refresh, such as a network share that isn't mounted, Silo keeps the local images it already has. On some network shares, such as rclone mounts, an image can look changed while Silo copies it. Silo tries it again on its own.
 
 If an older version of Silo skipped images in a linked title folder or on such a share, Silo tries them again on its own after you update, so you don't need to refresh each title. With more than one API server, that starts once every server runs the new version.
 
 Silo copies local images into its artwork storage and serves them from there. A new image shows up shortly after a scan or refresh finds it. Until then, the item keeps its current image, or shows an online provider's image if it has none yet. Silo uses local images only while [**Save provider artwork to storage**](/docs/s3-storage) is on. With it off, Silo uses the providers' images instead and still reads the text in your NFO files. Artwork you chose in **Edit Metadata** stays, including a local image.
 
-After you replace an image, refresh the item with **Quick Refresh**. Silo reads the file again, even if it was still copying the old image.
+After you replace an image, refresh the item: choose **Refresh Metadata** from its actions menu, then **Quick Refresh**. Silo copies the new file, even if it was still copying the old one.
 
 For a movie or series, the images on the **Artwork** tab of **Edit Metadata**, opened from its page, also include the local posters, backgrounds, and logos, marked **LOCAL**, even when **Local metadata (NFO + artwork)** is off for the library. The list follows the rules above, so files they skip don't appear. Apply one as you would a provider image, as described in [Choose artwork](/docs/metadata#choose-artwork). An image you upload also appears in the list, marked **LOCAL**, while the item uses it. Silo keeps uploads in its artwork storage and doesn't write them beside your media files.
 
@@ -74,13 +74,15 @@ If **Could not load from LOCAL** appears above the images, Silo couldn't read so
 
 ### If a title is in more than one library
 
-A movie or show can be in more than one library, such as a movie in both a Movies and a 4K Movies library. It still has one poster, one background, and so on. For each image, Silo checks the files in every library that holds the title and uses the name that comes first in the table above, whichever library it's in. An image named in an NFO comes after every file. If two libraries have the same name, such as `poster.jpg`, Silo uses the one whose full path sorts first, so `/media/4k/...` comes before `/media/movies/...`. The order Silo scans the libraries in doesn't change the result.
+A movie or show can be in more than one library, such as a movie in both a Movies and a 4K Movies library. For each image, Silo checks the files in every library that holds the title and uses the name that comes first in the table above, whichever library it's in. An image named in an NFO comes after every file. The order Silo scans the libraries in doesn't change the result.
 
-If Silo can't read one library's folder, such as a network share that isn't mounted, the title keeps any image that came from that library, even when another library has a name that comes first.
+If two libraries each have a file with the same name, such as `poster.jpg`, Silo uses the one whose full path sorts first, so `/media/4k/...` comes before `/media/movies/...`. Extra backgrounds all come from the library that supplies the main one.
 
-When no library has an image any more, Silo uses an online provider's image if there is one. Without one, the title keeps its poster, background, season poster, or episode image, but loses a banner, logo, landscape thumbnail, clear art, or disc art that came from a file.
+If Silo can't read one library's folder, it goes by the images it found there last time. If it hasn't read that library's images yet, the title keeps any image that came from that library.
 
-When a title gets added to a second library or leaves one, its images can stay as they were until Silo next scans its libraries. The [daily library scan](/docs/autoscan) does that at 02:00 by default.
+When no library has an image any more, a refresh can replace it with an online provider's image. Without one, the title keeps its poster, background, season poster, or episode image, but loses a banner, logo, landscape thumbnail, clear art, or disc art that came from a file or an NFO.
+
+When a title gets added to a second library or leaves one, its images can stay as they were until Silo next scans its libraries. So can a title that was already in more than one library when you updated Silo. The [daily library scan](/docs/autoscan) scans every library at 02:00 by default, or you can [scan the library](/docs/manage-libraries#scan-or-refresh) yourself.
 
 ### If a movie has no poster
 
