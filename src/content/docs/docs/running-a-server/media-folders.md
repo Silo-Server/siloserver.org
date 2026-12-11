@@ -128,6 +128,8 @@ After you upgrade from a version that played such a file only as its first episo
 
 [Editions](#other-names-for-the-same-edition) and multipart files of one movie are grouped under the same title.
 
+In the web app, a movie or episode split into parts, such as `cd1` and `cd2` or `part1` and `part2`, has one saved place for the whole title. If you stop partway through the second part, resuming opens the second part where you left off. The title is marked watched only when you finish its last part. [Jellyfin-compatible apps](/docs/jellyfin-apps) save your place inside the part you play.
+
 A season folder named only with a number, such as `01`, works inside a show folder in a Series library. In a Mixed library it counts only when the file names have a code such as `S01E03`.
 
 A folder directly in a library folder named `Series`, `Serie`, `Série`, `Seria`, or `Séria` with a number and then other words, such as `Series 7 Documentary`, is a show, not a season. It's still a season when only a year or release details follow the number (`Series 2 (2019)`, `Series 2 1080p`). It's also a season when its file names start with a different show's title, as in a library folder for one show that holds `Series 5 Matt Smith/Doctor Who S05E03.mkv`. Inside a show folder, `Series 5 Matt Smith` is season 5.
