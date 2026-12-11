@@ -37,8 +37,9 @@ requested, one you
 [asked to be told about](/docs/requests#get-notified-about-someone-elses-request),
 or one you added to your watchlist before the server had it. These alerts
 need **Enable notifications** but not **Next Up**. If you both requested and
-watchlisted a title, you're notified once. Replies and status changes on
-[issues you reported](/docs/issues#get-notified) notify you too.
+watchlisted a title, you're notified once. Replies to
+[issues you reported](/docs/issues#get-notified), and their resolution or
+dismissal, notify you too.
 
 ## Read the web inbox
 
