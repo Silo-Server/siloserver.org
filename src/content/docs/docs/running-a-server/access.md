@@ -66,6 +66,12 @@ The bitrate limit caps the stream's bitrate, not the speed of the network connec
 
 To give one account its own limit, open its **Access & limits** tab, choose **Edit** on **Playback & streaming**, and set **Max quality** to **Custom** with the limit you want. Then choose **Save**. The account's limit replaces the group's, even when it allows more. A profile can also set **Maximum playback quality** under **Access** in the [profile editor](/docs/profiles#in-the-web-app). It takes effect only when it's lower than the account's limit.
 
+When every version of a movie is above the limit, the Silo apps leave the movie out of that person's library pages, search, Home and **For You** rows, server collections, and smart personal collections. Jellyfin-compatible apps leave it out of library browsing, search, and Latest.
+
+Silo checks every library the person can use, so a movie in your 4K library stays listed when another of their libraries holds a 1080p copy, and that copy plays. If you've turned off **Show versions from all libraries** in **Admin > Settings > Library & Metadata**, they need to open the movie from the library that holds that copy.
+
+The movie stays in their favorites, watchlist, watch history, and personal manual and synced-list collections, including ones shared with them. Opening it from there, or from a link, shows no version to play. It appears again once a version within the limit is added to a library they can use, though Home rows that hid it show it only after they next refresh.
+
 When every version of an episode is above the limit, the Silo apps leave the episode out of that person's season lists, Next Up, Continue Watching, and Recently Added. It appears once a version within the limit is added to a library they can use, and Next Up waits for it rather than skipping to a later episode. Jellyfin-compatible apps leave it out of season lists and Next Up. If you keep 4K and 1080p copies in separate libraries that everyone can use, limit accounts that shouldn't stream 4K to **Standard** on their group or **1080p** on the account. A new episode then shows up for them when its 1080p copy arrives.
 
 **Max streams** limits simultaneous playback. **Max transcodes** limits sessions that need conversion. With video transcoding off, a device that can't play the original file can't play it at all.
