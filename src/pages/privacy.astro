@@ -115,12 +115,14 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   </ul>
   <p>
     It does not store your password or PIN, and it does not download media
-    for offline use. It also keeps a redacted diagnostic log of the current
-    launch and the one before it in Roku's cache storage, or in temporary
-    storage that Roku clears when the app closes if cache storage is not
-    available. Each launch replaces the older log, and Roku may clear the log
-    when it needs the space. Silo for Roku has no control that removes this
-    log.
+    for offline use. While an adult profile is active, it also keeps a
+    redacted diagnostic log of the current launch and the one before it in
+    Roku's cache storage, or in temporary storage that Roku clears when the
+    app closes if cache storage is not available. Each launch replaces the
+    older log, and Roku may clear the log when it needs the space. Silo for
+    Roku has no control that removes this log. It also notes whether an adult
+    profile was active when the app last closed, so a report never includes
+    a child profile's session.
   </p>
 
   <h2>4. Third-party artwork, avatars, and trailers</h2>
@@ -273,8 +275,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   <h3>Diagnostics in Silo for Roku</h3>
   <ul>
     <li>
-      Silo for Roku always keeps a diagnostic log, redacted as each line is
-      written, on the device as described in Section 3. It assembles a report
+      Silo for Roku keeps a diagnostic log, redacted as each line is
+      written, on the device as described in Section 3, but only while an
+      adult profile is active. It logs nothing for a child profile or while
+      it plays something for another device's profile. It assembles a report
       only when you send one.
     </li>
     <li>
@@ -296,11 +300,9 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
       Besides the items listed above, a Roku report includes the Roku's
       language and country settings; the app's memory limits and use; the
       display's type, mode, and size; the caption mode; whether Roku's audio
-      guide is on; and Roku's record of how the previous launch ended. When
-      the report is about an unexpected closure you haven't already reported
-      or dismissed, it also includes a redacted excerpt of the app's last log
-      output that Roku kept. Its logs cover the current launch and the one
-      before.
+      guide is on; and, if an adult profile was active when the previous
+      launch ended, Roku's record of how it ended. Its logs cover the current
+      launch and, under the same condition, the one before.
     </li>
     <li>
       The app remembers the five reports it sent most recently.
