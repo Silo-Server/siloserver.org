@@ -151,7 +151,7 @@
   {"query": "colections", "expect": ["docs/collections", "docs/manage-collections"]},
   {"query": "how do i get it on the big tv", "expect": ["docs/tv-sign-in", "docs/choose-an-app"]},
   {"query": "there are no words at the bottom of the movie", "expect": ["docs/subtitles", "docs/missing-subtitles"], "knownMiss": "Paraphrase with no words in common with the expected page (\"words at the bottom\" for subtitles)"},
-  {"query": "stop the kids seeing grown up movies", "expect": ["docs/profiles", "docs/manage-access"], "knownMiss": "Paraphrase with no words in common with the expected page (\"grown up\" for ratings)"},
+  {"query": "stop the kids seeing grown up movies", "expect": ["docs/profiles", "docs/manage-access"]},
   {"query": "use my phone like a clicker for the tv", "expect": ["docs/tv-remote"]},
   {"query": "the show I was halfway through vanished from the front page", "expect": ["docs/watch-history"], "knownMiss": "Paraphrase with no words in common with the expected page (Continue Watching)"},
   {"query": "got an email link to join, what do I do", "expect": ["docs/connect-and-watch"]},
@@ -179,5 +179,6 @@
   {"query": "reported problems queue", "expect": ["docs/manage-issues"]},
   {"query": "how many tokens is silo using", "expect": ["docs/ai-services"]},
   {"query": "how do I get silo on roku", "expect": ["docs/choose-an-app"]},
-  {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]}
+  {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]},
+  {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]}
 ]
