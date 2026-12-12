@@ -91,8 +91,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   <ul>
     <li>the servers you add;</li>
     <li>
-      for each signed-in account, its username, sign-in tokens, the server's
-      most recent list of its profiles, and the profile you last chose;
+      for each saved account, its username and the server's user ID for it,
+      the server's most recent list of its profiles, the profile you last
+      chose, and, while it stays signed in, its sign-in tokens and the profile
+      access tokens from that sign-in;
     </li>
     <li>
       a random installation ID that it sends to your servers to identify this
@@ -108,21 +110,25 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
       its last update; and
     </li>
     <li>
-      once you send a diagnostic report, the collector's installation
-      credential, the references of the last five reports you sent, and
-      whether you already reported or dismissed the last unexpected closure.
+      once you first try to send a diagnostic report, the collector's
+      installation credential and the IDs and references of up to five recent
+      reports, including any whose sending was interrupted; and whether you
+      already reported or dismissed the last unexpected closure.
     </li>
   </ul>
   <p>
     It does not store your password or PIN, and it does not download media
-    for offline use. While an adult profile is active, it also keeps a
-    redacted diagnostic log of the current launch and the one before it in
-    Roku's cache storage, or in temporary storage that Roku clears when the
-    app closes if cache storage is not available. Each launch replaces the
-    older log, and Roku may clear the log when it needs the space. Silo for
-    Roku has no control that removes this log. It also notes whether an adult
-    profile was active when the app last closed, so a report never includes
-    a child profile's session.
+    for offline use.
+  </p>
+  <p>
+    While an adult profile is active, Silo for Roku writes a redacted
+    diagnostic log in Roku's cache storage, or in temporary storage that Roku
+    clears when the app closes if cache storage is not available. It keeps
+    the logs of the current launch and the one before it. Each launch
+    replaces the older log, and Roku may clear the log when it needs the
+    space. Silo for Roku has no control that removes this log. It also
+    records whether an adult profile was active when the app last closed, so
+    a report never includes logs or closure details from a child profile.
   </p>
 
   <h2>4. Third-party artwork, avatars, and trailers</h2>
@@ -265,51 +271,55 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
 
   <h3>Diagnostics sent to your own server</h3>
   <p>
-    You may instead choose the diagnostics endpoint on your active self-hosted
-    Silo server. Those reports go to that server, not to the Silo-managed
-    collector. Access, security, retention, and deletion are controlled by the
-    server operator. Child profiles can send reports to this destination
-    only.
+    In the apps that offer it, you may instead choose the diagnostics
+    endpoint on your active self-hosted Silo server. Those reports go to that
+    server, not to the Silo-managed collector. Access, security, retention,
+    and deletion are controlled by the server operator. A child profile can
+    send reports only to this destination, and only after an adult on the
+    account has chosen it.
   </p>
 
   <h3>Diagnostics in Silo for Roku</h3>
   <ul>
     <li>
-      Silo for Roku keeps a diagnostic log, redacted as each line is
-      written, on the device as described in Section 3, but only while an
-      adult profile is active. It logs nothing for a child profile or while
-      it plays something for another device's profile. It assembles a report
-      only when you send one.
+      Silo for Roku writes to its diagnostic log, redacted as each line is
+      written, only while an adult profile is active (see Section 3). It adds
+      nothing while a child profile is active, or while it plays a title sent
+      from a phone or tablet under that device's profile. It assembles a
+      report only when you send one.
     </li>
     <li>
-      You send a report from <strong>Settings > Diagnostics > Send
-      Diagnostics Now</strong>, or by selecting <strong>Send Report</strong>
-      when the app asks after Roku closed it unexpectedly. Both describe what
-      a report contains first. <strong>Don't Send</strong> or
-      <strong>Back</strong> sends nothing, and the app does not ask about that
-      closure again.
+      To send a report, choose <strong>Settings > Diagnostics > Send
+      Diagnostics Now</strong>, review what the report contains, then choose
+      <strong>Send</strong>. After Roku closes the app unexpectedly, the app
+      asks whether to send a report about it and describes what the report
+      contains; choose <strong>Send Report</strong> to send it. Choosing
+      <strong>Don’t Send</strong> or pressing Back sends nothing, and the app
+      does not ask about that closure again.
     </li>
     <li>
       Reports always go to the Silo-managed collector. Silo for Roku cannot
       send diagnostics to your own server, so child profiles cannot send
       reports at all: they see no <strong>Send Diagnostics Now</strong> and
-      no prompt after an unexpected closure, and a closure on a child profile
-      is not offered for reporting on another profile.
+      no prompt after an unexpected closure, and the app does not offer to
+      report a closure that happened while a child profile was active, even
+      after an adult profile opens.
     </li>
     <li>
       Besides the items listed above, a Roku report includes the Roku's
       language and country settings; the app's memory limits and use; the
-      display's type, mode, and size; the caption mode; whether Roku's audio
-      guide is on; and, if an adult profile was active when the previous
-      launch ended, Roku's record of how it ended. Its logs cover the current
-      launch and, under the same condition, the one before.
+      display's type, mode, and size; the caption mode; and whether Roku's
+      audio guide is on. It includes the app's log from the current launch.
+      Only if an adult profile was active when the previous launch ended does
+      it also include that launch's log and Roku's record of how it ended.
     </li>
     <li>
-      The app remembers the five reports it sent most recently.
-      <strong>Settings > Diagnostics > Delete Sent Reports</strong> asks the
+      The app remembers up to five recent reports, including any whose
+      sending was interrupted. Choose <strong>Settings > Diagnostics > Delete
+      Sent Reports</strong>, then <strong>Delete</strong>, to ask the
       collector to delete them. A report's reference stops working once the
-      collector deletes it; the app keeps any reference it could not delete
-      and tries again the next time.
+      collector deletes it. If a deletion fails, the app keeps that report so
+      you can try again.
     </li>
   </ul>
 
@@ -443,10 +453,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   <h2>10. Children</h2>
   <p>
     The apps are general-audience tools for accessing a media server and are
-    not directed at children. Hosted diagnostic capture and upload are
-    disabled for child profiles in every app. A child profile can send
-    diagnostic reports only to its own Silo server, in the apps that offer
-    that destination (see Section 5). Silo does not use data from any user
+    not directed at children. In every app, child profiles cannot capture
+    diagnostics for, or send them to, the Silo-managed collector. Where an
+    app offers the own-server destination (see Section 5), a child profile
+    can send reports there once an adult on the account has chosen it. Silo does not use data from any user
     for advertising or tracking.
   </p>
 
