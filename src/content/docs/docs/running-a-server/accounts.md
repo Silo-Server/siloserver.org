@@ -98,11 +98,11 @@ When the server uses [single sign-on](/docs/single-sign-on), open the person's n
 
 **Break-glass account**, on admin accounts, keeps password sign-in when it's turned off for the server, so the admin can still get in if the provider is down. The server owner is break-glass by default, and only the owner can change this switch. Make sure at least one break-glass admin knows their Silo password. To sign in with it, see [If you're locked out](/docs/single-sign-on#if-youre-locked-out).
 
-If **Allow password sign-in** is off for the server, Silo requires another break-glass admin who can sign in with a Silo password before you can turn off the last one.
+If **Allow password sign-in** is off for the server, make sure another break-glass admin can sign in with a Silo password first. Silo requires at least one.
 
-For an account connected to OpenID Connect or LDAP, check that the provider is on and the connection belongs to the right person. Have them replace any temporary Silo password first. While they still need to replace it, **Password sign-in** stays on.
+Turning off **Break-glass account** also turns off **Password sign-in** for an account connected to an enabled OpenID Connect or LDAP provider that hasn't refused the person access. OpenID Connect requires a **Silo public URL**. Changing a break-glass admin's role to **User** applies the same rule.
 
-Turn off **Break-glass account** and check that **Password sign-in** now says **Off**. Changing a break-glass admin's role to **User** applies the same rule.
+Have the person replace any temporary Silo password first. If you turn off **Break-glass account** before they do, **Password sign-in** stays on. Check that it says **Off** after the change. If it still says **On**, check the provider connection and whether the person still needs to replace a password.
 
 **Sign-in provider identities** lists the provider accounts this account signs in with. Choose **Unlink** to remove one. **Connect identity** connects one by hand, but it needs the provider's exact ID for the person, which the dialog explains. It's usually easier to have the person [connect it themselves](/docs/accounts#connect-a-sign-in-provider) while they still have a Silo password.
 
