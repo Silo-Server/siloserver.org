@@ -94,7 +94,9 @@ Passwords that are already set keep working, even if they don't meet the new rul
 
 When the server uses [single sign-on](/docs/single-sign-on), open the person's name in **Admin > Users** and choose the **Sign-in** tab to see how the account signs in.
 
-**Password sign-in** says whether the account can sign in with a Silo password. Connecting a sign-in provider turns it off, unless the account is break-glass. To turn it back on, for example when the account's provider is gone, choose **Set a password**. While it's off, the page header shows **Set password** where other accounts show **Reset password**.
+**Password sign-in** says whether the account can sign in with a Silo password. Connecting a sign-in provider turns it off, unless the account is break-glass. To turn it back on, choose **Set a password** on the **Sign-in** tab or **Set password** at the top of the page.
+
+Only the server owner can turn password sign-in back on for an admin account. If you're an admin and it's off for your own account, ask the owner to set a Silo password for you.
 
 **Break-glass account**, on admin accounts, keeps password sign-in when it's turned off for the server, so the admin can still get in if the provider is down. The server owner is break-glass by default, and only the owner can change this switch. Make sure at least one break-glass admin knows their Silo password. To sign in with it, see [If you're locked out](/docs/single-sign-on#if-youre-locked-out).
 
