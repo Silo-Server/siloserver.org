@@ -68,7 +68,7 @@ Emailing the link needs [email set up](/docs/notification-delivery#set-up-email)
 
 To hand over a temporary password instead, choose **Reset password**, then **Set a temporary password**. Enter the password, keep **They must choose a new one at next sign-in** selected, and choose **Set password**. The person then signs in through the web app to replace it before using their other apps.
 
-Completing a reset link or setting a temporary password signs the account out on its devices. API keys remain active; [revoke those separately](/docs/api-keys#replace-a-key) if the account was compromised. For accounts connected to a [sign-in provider](/docs/single-sign-on), reset the password with that provider.
+Completing a reset link or setting a temporary password signs the account out on its devices. API keys remain active; [revoke those separately](/docs/api-keys#replace-a-key) if the account was compromised. Reset a [sign-in provider](/docs/single-sign-on) password with the provider. To give that account a Silo password, see [Sign-in and break-glass accounts](#sign-in-and-break-glass-accounts).
 
 ### Let people reset their own passwords
 
@@ -94,9 +94,13 @@ Passwords that are already set keep working, even if they don't meet the new rul
 
 When the server uses [single sign-on](/docs/single-sign-on), open the person's name in **Admin > Users** and choose the **Sign-in** tab to see how the account signs in.
 
-**Password sign-in** says whether the account can sign in with a Silo password. Connecting a sign-in provider turns it off, unless the account is break-glass. To turn it back on, choose **Set a password** on the **Sign-in** tab or **Set password** at the top of the page.
+**Password sign-in** says whether the account can sign in with a Silo password. Connecting an OpenID Connect or LDAP provider turns it off unless the account is a break-glass account.
 
 Only the server owner can turn password sign-in back on for an admin account. If you're an admin and it's off for your own account, ask the owner to set a Silo password for you.
+
+To turn it back on for an enabled account you manage, choose **Set a password** on the **Sign-in** tab or **Set password** where you'd usually see **Reset password** at the top of the page. Enter a password and choose **Set password**. Leave **Require change at next sign-in** on if the person should choose their own password.
+
+If **Allow password sign-in** is off for the server, only break-glass accounts can use a Silo password.
 
 **Break-glass account**, on admin accounts, keeps password sign-in when it's turned off for the server, so the admin can still get in if the provider is down. The server owner is break-glass by default, and only the owner can change this switch. Make sure at least one break-glass admin knows their Silo password. To sign in with it, see [If you're locked out](/docs/single-sign-on#if-youre-locked-out).
 
