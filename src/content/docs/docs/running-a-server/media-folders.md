@@ -1,6 +1,6 @@
 ---
 slug: docs/media-folders
-keywords: ["file naming", "folder structure", "naming convention", "not showing up", "missing episodes", "TV shows", "double episode", "multi-episode file", "theme song", "theme.mp3", "duplicate editions"]
+keywords: ["file naming", "folder structure", "naming convention", "not showing up", "missing episodes", "TV shows", "double episode", "multi-episode file", "theme song", "theme.mp3", "duplicate editions", "two-disc movie"]
 questions: ["How should I name my TV show episodes?", "Why is my movie matched to the wrong film?", "How do I name subtitle files so they're picked up?", "How do I hide a folder from my library?", "Where do I put theme music files?", "Why do two copies of a cut show up separately?"]
 title: Prepare media folders and filenames
 description: Arrange movie and series files so Silo can find and identify them.
@@ -114,7 +114,7 @@ Silo reads these forms as well.
 | Season folder names | `Season 01`, `Season.01`, `Season_01`, `S01`, `1st Season`, `Specials`, and `Staffel`, `Stagione`, `Saison`, `Sæson`, `Säsong`, `Temporada`, `Seizoen`, `Kausi`, `Sezon`, `Sezona`, `Sezóna`, `Sezonul`, `Serie`, `Série`, `Seria`, `Séria`, `시즌`, `シーズン`, `сезон`, or `Series` with a number |
 | Provider IDs in other styles | `(tmdb-12345)`, `{tmdb=12345}`, `[tmdbid=12345]`, `[tmdbid-12345]`, `[imdbid-tt1234567]`, `[tvdbid=12345]`, `[tt1234567]`, or a folder name ending in an IMDb ID, as in `Movie Name tt1234567` |
 | Editions | `{edition-Director's Cut}`, or words such as `Extended`, `Theatrical`, or `Director's Cut` in the name |
-| Multipart movies | `Movie Name (2024) cd1.mkv`, `disc2`, `part1`, `pt2` |
+| Multipart movies and episodes | `Movie Name (2024) cd1.mkv`, `disc2`, `part1`, `pt2` |
 
 A file named for several episodes, such as `S01E03-E05`, covers at most 11 episodes: its first and the 10 after it.
 
@@ -126,7 +126,9 @@ Marking the entry watched or unwatched marks every episode it holds. Finishing t
 
 After you upgrade from a version that played such a file only as its first episode, it shows as that episode alone until Silo scans the library again. The [daily library scan](/docs/autoscan) does that on its own. If you've turned it off, [scan the library](/docs/manage-libraries#scan-or-refresh).
 
-[Editions](#other-names-for-the-same-edition) and multipart files of one movie are grouped under the same title.
+[Editions](#other-names-for-the-same-edition) and multipart files of one movie or episode are grouped under the same title.
+
+In the web app, a movie or episode split into parts (`cd1` and `cd2`, or `part1` and `part2`) keeps one place for the whole title. If you stop partway through `cd2`, resuming opens `cd2` where you left off. Only the last part can mark the title [watched](/docs/watch-history#automatic-watched-status). If a part is missing, Silo doesn't save your place in the title. [Jellyfin-compatible apps](/docs/jellyfin-apps) save your place inside the part you play.
 
 A season folder named only with a number, such as `01`, works inside a show folder in a Series library. In a Mixed library it counts only when the file names have a code such as `S01E03`.
 
