@@ -257,13 +257,17 @@ The account allowance covers all of the account's household profiles, sessions, 
 
 The limits also cover [Jellyfin-compatible apps](/docs/jellyfin-apps). A sign-in from one of these apps counts against the same sign-in limit as Silo's own apps and web, per client address, so switching apps doesn't reset the count. Browsing and playback in them count against the same per-address, account and server-wide limits, and images and artwork aren't limited.
 
+Some Jellyfin-compatible apps sign in again every few minutes, and a household's devices often share one address. So once an address has used up the sign-in limit, Silo still accepts a Jellyfin-compatible sign-in from a device that signed in to the same account with its password from that address in the last 30 days. Wrong passwords from that device still count toward [Failed sign-ins per name](#failed-sign-ins-per-name).
+
 Per-address limits count a public IPv6 address by its /64 network, so every device on one IPv6 home connection shares a limit, as devices behind one IPv4 address do. Unique local and link-local IPv6 addresses, which come only from your local network, each count on their own.
 
 If you run more than one API server, configure Redis, then set **Where counters are kept** to **Shared via Redis** so every server counts against the same limits. With **This server only**, each server keeps its own count. The change applies after a restart.
 
 ### Failed sign-ins per name
 
-Silo also counts failed password sign-ins for each username or email address, wherever they come from. After 10 failed attempts within 15 minutes, Silo locks the name for 15 minutes. Until the lock ends, every sign-in with that name gets HTTP `429` and a `Retry-After` delay, even with the right password. The web app shows `Too many failed sign-ins for this name. Try again later.` A successful sign-in clears the count.
+Silo also counts failed password sign-ins for each username or email address, wherever they come from. After 10 different wrong passwords within 15 minutes, Silo locks the name for 15 minutes. Until the lock ends, every sign-in with that name gets HTTP `429` and a `Retry-After` delay, even with the right password. The web app shows `Too many failed sign-ins for this name. Try again later.` A successful sign-in clears the count.
+
+A repeated wrong password still gets a wrong-password answer but counts only once, for up to 100 repeats within the 15 minutes. Later repeats count as new attempts, so an app that retries an old password very often can still lock the name.
 
 The count covers every password sign-in: the web app, the Silo apps, [Jellyfin-compatible](/docs/jellyfin-apps) and [Audiobookshelf-compatible](/docs/audiobookshelf) apps, and connecting an account to an [LDAP directory](/docs/single-sign-on#connect-an-ldap-directory), which counts the directory username. A name without an account is counted and locked the same way, so the lock doesn't show which names exist.
 
