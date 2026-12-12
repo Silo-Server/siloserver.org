@@ -1,7 +1,7 @@
 ---
 slug: docs/requests
 keywords: ["request a movie", "ask for a movie", "missing movie", "Seerr", "Overseerr", "Jellyseerr", "delete a request", "request failed"]
-questions: ["How can I ask for a show that isn't on the server?", "What does pending mean on my request?", "Why don't I see a Requests option?", "Can I get an alert when a show someone else asked for arrives?", "How do I get rid of a request that failed?"]
+questions: ["How can I ask for a show that isn't on the server?", "What does pending mean on my request?", "Why don't I see a Requests option?", "Can I get an alert when a show someone else asked for arrives?", "How do I get rid of a request that failed?", "Why can I request a movie the server already has?"]
 title: Request a movie or series
 description: Request a missing title and follow its progress.
 ---
@@ -27,6 +27,10 @@ you straight to it. In the Apple, Android, and Roku apps, a series that still
 has a request for missing seasons opens that request instead. If a title is
 already requested, its page shows the request's progress. If you can't request
 it, the page says why, for example **Request limit reached**.
+
+If the server has a movie or series only at a higher quality than you're
+allowed to play, such as 4K when you're limited to 1080p, its page offers the
+request button, as for a title the library doesn't have.
 
 ## Choose seasons of a series
 
@@ -56,6 +60,12 @@ When you add a title the library doesn't have to your
 requests it for you, or follows the request someone else already made for it.
 Request limits and approval work the same as for the request button. When the
 title arrives, you're notified as for any request you made.
+
+In the web app, adding a title from **Requests** or search also requests it
+when the library has it only at a higher quality than you're allowed to play.
+Adding the library's copy to your watchlist doesn't. If someone already
+requested the title, choose **Notify me when available** on its page to hear
+when it arrives.
 
 To keep watchlist titles without requesting them, open **Settings > Requests**
 in the web app and turn off **Request titles I add to my watchlist**. You're
