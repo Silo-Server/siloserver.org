@@ -1,7 +1,7 @@
 ---
 slug: docs/manage-access
 keywords: ["permissions", "user groups", "restrict libraries", "hide library", "parental restrictions", "block 4K"]
-questions: ["How do I let guests see only some libraries?", "How do I limit how many people stream at once?", "Why did changing someone's group do nothing?", "How do I cap download speed for my users?", "How do I stop guests from playing 4K?"]
+questions: ["How do I let guests see only some libraries?", "How do I limit how many people stream at once?", "Why did changing someone's group do nothing?", "How do I cap download speed for my users?", "How do I stop guests from playing 4K?", "What can guests watch with transcoding turned off?"]
 title: Set access and limits
 description: Give people the right libraries and permissions without editing every account separately.
 ---
@@ -68,9 +68,15 @@ To give one account its own limit, open its **Access & limits** tab, choose **Ed
 
 When every version of an episode is above the limit, the Silo apps leave the episode out of that person's season lists, Next Up, Continue Watching, and Recently Added. It appears once a version within the limit is added to a library they can use, and Next Up waits for it rather than skipping to a later episode. Jellyfin-compatible apps leave it out of season lists and Next Up. If you keep 4K and 1080p copies in separate libraries that everyone can use, limit accounts that shouldn't stream 4K to **Standard** on their group or **1080p** on the account. A new episode then shows up for them when its 1080p copy arrives.
 
-**Max streams** limits simultaneous playback. **Max transcodes** limits sessions that need conversion. With video transcoding off, a device that can't play the original file can't play it at all.
+**Max streams** limits simultaneous playback. **Max transcodes** limits how many streams can re-encode video at once.
 
 If you run more than one API server, each one counts **Max streams** and **Max transcodes** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
+
+To turn off video transcoding for the whole server, use **Video transcoding** on [**Admin > Playback > Settings**](/docs/playback#choose-and-test-acceleration). For a group, turn off **Allow video transcoding** under **Concurrent streams**. For one account, choose **Edit** on its **Playback & streaming** card and set **Video transcoding** to **Custom**, then **Off**.
+
+With video transcoding off, the Silo apps play another version of the title when a device can't play a file's video. That version must play without video transcoding, be within the person's quality limit, and be in a library they can use. If no version fits, the title doesn't play. If the viewer picks a file in [**Version**](/docs/watch-movies-and-series#choose-a-version-before-playback), Silo plays only that file, so it has to play without video transcoding.
+
+When an account has audio transcoding off as well as video, the same goes for audio: a device that can't play a file's audio plays another version whose video and audio it can play as it is. For a group, turn off **Allow audio transcoding** under **Concurrent streams**. For one account, set **Audio-only transcoding** to **Custom**, then **Not allowed**, on the same card.
 
 **Max profiles** sets how many household profiles each member account can have. A new group starts at 5, and you can set any whole number from 1 up. Accounts without a group, and administrator accounts, can have 5 unless you give them their own limit. To give one account its own limit, open its **Access & limits** tab, choose **Edit** on **Sign-in & role**, and set **Profiles allowed** to **Custom**. **Default** uses the group's limit again. Lowering a limit doesn't remove profiles: an account over the new limit keeps them but can't add another until it has fewer than the limit.
 
