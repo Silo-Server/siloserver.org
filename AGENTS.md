@@ -1,31 +1,20 @@
-# Agent guidance
+# Silo website and user manual
 
-Read [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before making
-changes; they define this repository's ownership, development workflow, and
-validation requirements.
-
-## Writing
-
-Before submitting human-facing prose, make a final readability pass. Lead with
-the outcome, use concrete plain language and active voice, and cut filler, stock
-framing, repetition, and promotional claims. Preserve the original meaning,
-evidence, citations, uncertainty, and terminology. Never rewrite exact quotes,
-commands, logs, identifiers, API names, or contractual language. Match the
-audience and use formatting only when it improves readability.
+Read [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before
+editing. Check instructions against the shipping feature. Contributors
+report manual changes through a docs issue. Maintainers update the site.
+Run the docs tests and build before pushing.
 
 ## Pull requests
 
-- Never create a pull request unless the developer explicitly asks you to do so.
-- Use a Conventional Commit title in plain language. Keep one concern per pull
-  request; if the description needs “also,” split it.
-- Start the body with the problem, then explain the solution. Include the
-  repository-specific evidence required by [CONTRIBUTING.md](CONTRIBUTING.md).
-- End with the required AI disclosure, including the exact model and
-  harness/tooling that did the work.
-- UI changes need before-and-after images; motion or timing changes need a short
-  video. Upload that evidence to GitHub. Never commit pull-request-only assets
-  such as `.github/pr-assets/`.
-- When babysitting a pull request, poll checks and comments newer than the last
-  push. Verify every bot finding against the source, fix real findings, and
-  dismiss false positives with a written reason. Stay quiet when nothing is new
-  and stop when the latest commit is green.
+Open a PR only when requested. Split changes that can ship separately.
+Use a Conventional Commit title and explain the problem, fix and verification
+in plain language. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for evidence
+and end with the AI disclosure, including exact model, harness and tools.
+Keep private data and PR media out of git. For visible changes, capture before
+and after, including video for motion or timing. Use an authorized evidence
+channel.
+
+When asked to monitor a PR, use the host's watch mechanism. Verify new
+feedback against the current head. Fix confirmed issues, explain dismissals
+and check outstanding reviews as well as CI before handing back.
