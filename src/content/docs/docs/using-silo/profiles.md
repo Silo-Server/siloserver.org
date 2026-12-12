@@ -1,7 +1,7 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members"]
-questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "block a specific movie"]
+questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "How do I hide one show from my kid's profile?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
 ---
@@ -156,6 +156,33 @@ a title that exceeds your limit.
 Titles with no content rating are a separate case: the server's settings
 decide whether they appear under a content-rating limit. See
 [account access and profile restrictions](/docs/manage-access#check-household-restrictions).
+
+### Hide titles with tags
+
+To keep particular titles away from a profile whatever their rating,
+[tag them](/docs/metadata#add-custom-tags), such as `Scary`, then hide the
+tag. Tagging needs a server administrator or an account with
+**Metadata Curation**.
+
+1. In the web app, from the primary profile, open **Settings > Profiles** and
+   select **Edit** on the profile.
+2. Under **Access**, turn on **Hide titles with tags**. If no title has a
+   custom tag yet, a note replaces the switch; tag some titles first.
+3. Select **Search tags** and pick at least one tag. The list shows the tags
+   on titles you can see and how many titles have each; type to narrow it.
+4. Select **Save profile**.
+
+Silo hides titles with any of those tags from the profile, and the profile
+can't play them. A tag on a series also hides its seasons and episodes. Tags
+match regardless of case, so picking `Scary` also hides titles tagged
+`scary`. Titles found through [requests](/docs/requests) or on the
+[watchlist](/docs/saved-titles#watchlist-titles-you-dont-have-yet) come from
+TMDB and have no tags, so a tagged title can still appear there, but the
+profile can't open or play it.
+
+A tag still hides a title you've allowed above the profile's rating limit. In
+a title's **Allow for…** dialog, a profile that a tag hides shows
+**Hidden by a tag**, and its box can't be ticked.
 
 ### Show advisory ages
 
