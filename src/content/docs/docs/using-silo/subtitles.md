@@ -1,7 +1,7 @@
 ---
 slug: docs/subtitles
 keywords: ["captions", "CC", "subtitle size", "subtitle delay", "subtitles out of sync", "subtitles ahead of the actors"]
-questions: ["How do I turn subtitles on while watching?", "How do I make the subtitle text larger?", "Why do subtitles show up before people speak?", "What does it mean when a subtitle doesn't match the video?"]
+questions: ["How do I turn subtitles on while watching?", "How do I make the subtitle text larger?", "Why do subtitles show up before people speak?", "What does it mean when a subtitle doesn't match the video?", "Why don't subtitles come on for foreign films?"]
 title: Choose and adjust subtitles
 description: Pick a subtitle track, change how subtitles look, or fix subtitles that are out of sync.
 ---
@@ -53,6 +53,13 @@ apps have a **Subtitles** page under **Settings**. There you can choose:
   on-screen text
 - the size, font, color, background, and position of the text (web, Apple, and
   Android)
+
+**Auto**, the default for when subtitles appear, turns them on when the audio
+that plays isn't in your subtitle language. If no subtitle language is set
+(**None** in the web app), **Auto** leaves full subtitles off. Silo plays each
+title in its [original language](/docs/preferences#choose-the-spoken-language)
+unless you choose a spoken language, so set a subtitle language if you want
+subtitles on foreign-language films.
 
 Your subtitle style is saved to your profile and follows you across the web,
 Apple, and Android apps.
