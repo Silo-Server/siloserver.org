@@ -54,12 +54,13 @@ apps have a **Subtitles** page under **Settings**. There you can choose:
 - the size, font, color, background, and position of the text (web, Apple, and
   Android)
 
-**Auto**, the default for when subtitles appear, turns them on when the audio
-that plays isn't in your subtitle language. If no subtitle language is set
-(**None** in the web app), **Auto** leaves full subtitles off. Silo plays each
-title in its [original language](/docs/preferences#choose-the-spoken-language)
-unless you choose a spoken language, so set a subtitle language if you want
-subtitles on foreign-language films.
+To get subtitles on foreign-language films, set a subtitle language.
+**Auto**, the default for when subtitles appear, then turns on a subtitle in
+that language whenever the audio that plays is in another language and the
+title has one. With no subtitle language (**None** in the web app), **Auto**
+leaves full subtitles off. Because Silo plays each title in its
+[original language](/docs/preferences#choose-the-spoken-language) unless you
+choose a spoken language, a foreign film then plays without them.
 
 Your subtitle style is saved to your profile and follows you across the web,
 Apple, and Android apps.
