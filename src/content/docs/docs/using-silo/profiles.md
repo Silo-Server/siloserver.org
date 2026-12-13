@@ -1,7 +1,7 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members"]
-questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "rating exception"]
+questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "Can my kid watch one collection above their age limit?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
 ---
@@ -171,6 +171,37 @@ on either one alone.
 
 Both settings only change what's displayed; the profile's age limit applies
 either way.
+
+### Allow a server collection above a profile's limit
+
+To let a profile watch the movies and series in a collection your server
+administrator made, even ones above its rating or advisory-age limit, allow
+that collection for the profile. In the web app, from the primary profile:
+
+1. Open **Collections**, or a library's **Collections** tab. Point to the
+   collection's poster and select the ⋯ button that appears in its corner. On
+   the collection's own page, open **More actions** instead.
+2. Choose **Allow for…**. It appears only when another profile on the account
+   has a rating or advisory-age limit.
+3. Tick each profile that should see the collection, or untick one to stop
+   allowing it. Each change saves right away.
+
+Each ticked profile then sees the collection's titles in search and on its
+library pages, not only in the collection. Titles added to the collection
+later are allowed too, and titles removed from it stop being allowed. In a
+smart collection, newly matching titles are allowed after the next library
+scan, or otherwise within about an hour.
+
+An allowance lifts only the rating and advisory-age limits. Titles in a
+library the profile can't use stay hidden. The allowance pauses while the
+server administrator hides the collection from its **Collections** tab, or
+while your account can't use any of the collection's libraries.
+
+To see or remove allowances, select **Edit** on the profile in
+**Settings > Profiles**. **Allowed collections**, under **Allowed titles**,
+lists each server collection with its title count, and says
+`Paused: this server collection is hidden` while its allowance is paused.
+Select the X beside a collection to stop allowing it.
 
 ### Keep a child in their profile on a shared device
 
