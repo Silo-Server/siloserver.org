@@ -54,6 +54,17 @@ Seasons and episodes lock the same way. On the **Seasons & episodes** tab, pick 
 
 To undo all your edits at once, select **Reset to Provider** at the bottom of the **Details** tab, or of a season's or episode's own editor, and confirm with **Reset & Refresh**. This clears every lock on that movie, series, season, or episode, image locks included, and replaces your edits and chosen images with provider data. A season or episode keeps its images while **Lock all artwork** is on for its series. Resetting a series leaves its seasons' and episodes' own locks, so reset each of those on its own.
 
+## Add custom tags
+
+Custom tags are your own labels on a movie or series, such as `Scary` or `Holiday`. A profile can [hide every title with a tag you choose](/docs/profiles#hide-titles-with-tags). Server administrators and accounts with **Metadata Curation** can add them in the web app.
+
+1. Choose **Edit Metadata** from the movie's or series' actions menu.
+2. Open **Tags & Genres**.
+3. In **Custom tags**, type a tag and press Enter. As you type, Silo suggests tags already on other titles, so you can reuse their spelling.
+4. Select **Save Changes**.
+
+No metadata provider sets custom tags, so **Quick Refresh** and **Reset to Provider** leave them as they are. Seasons and episodes have no **Custom tags** field: a profile that hides a series' tag also hides its seasons and episodes.
+
 ## Choose a fallback language
 
 When a metadata provider has no title or description in a library's **Metadata Language**, Silo uses English by default before the title's original language. For example, when an anime has no Spanish text, a Spanish library shows the series and its episodes with English titles and descriptions.
