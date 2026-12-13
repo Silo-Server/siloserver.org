@@ -278,44 +278,18 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   </p>
 
   <h3>Diagnostics in Silo for Roku</h3>
-  <ul>
-    <li>
-      Silo for Roku writes to its diagnostic log, redacted as each line is
-      written, only while an adult profile is active (see Section 3). It adds
-      nothing while a child profile is active, or while it plays a title sent
-      from a phone or tablet under that device's profile. It assembles a
-      report only when you send one.
-    </li>
-    <li>
-      Silo for Roku sends a report only when you choose to, from
-      <strong>Settings > Diagnostics > Send Diagnostics Now</strong> or from
-      the prompt it shows after Roku closes the app unexpectedly. Declining
-      the prompt sends nothing, and the app does not ask about that closure
-      again.
-    </li>
-    <li>
-      Reports always go to the Silo-managed collector. Silo for Roku cannot
-      send diagnostics to your own server, so child profiles cannot send
-      reports, and a closure that happened while a child profile was active
-      is never reported.
-    </li>
-    <li>
-      Besides the items listed above, a Roku report includes the Roku's
-      language and country settings; the app's memory limits and use; the
-      display's type, mode, and size; the caption mode; and whether Roku's
-      audio guide is on. It includes the app's log from the current launch.
-      Only if an adult profile was active when the previous launch ended does
-      it also include that launch's log and Roku's record of how it ended.
-    </li>
-    <li>
-      The app remembers up to five recent reports, including any whose
-      sending was interrupted. Choose <strong>Settings > Diagnostics > Delete
-      Sent Reports</strong>, then <strong>Delete</strong>, to ask the
-      collector to delete them. A report's reference stops working once the
-      collector deletes it. If a deletion fails, the app keeps that report so
-      you can try again.
-    </li>
-  </ul>
+  <p>
+    Silo for Roku sends a report only when you choose to, from
+    <strong>Settings > Diagnostics > Send Diagnostics Now</strong> or from the
+    prompt it shows after Roku closes the app unexpectedly. Reports always go
+    to the Silo-managed collector. Silo for Roku has no option to send them to
+    your own server, so child profiles cannot send reports. Besides the items
+    listed above, a Roku report includes the Roku's language and country
+    settings, the app's memory use, display details, the caption mode, whether
+    Roku's audio guide is on, and the app's redacted log (see Section 3).
+    <strong>Settings > Diagnostics > Delete Sent Reports</strong> asks the
+    collector to delete the reports this Roku sent most recently.
+  </p>
 
   <h2>6. Push notifications</h2>
   <p>
