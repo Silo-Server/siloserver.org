@@ -1,6 +1,6 @@
 ---
 slug: docs/preferences
-keywords: ["lip sync", "audio out of sync", "per-device settings", "data usage", "save data", "blurry picture", "bandwidth", "transcoding", "internet speed", "rename TV", "interface language", "menu language", "wrong translation"]
+keywords: ["lip sync", "audio out of sync", "per-device settings", "data usage", "save data", "blurry picture", "bandwidth", "transcoding", "internet speed", "rename TV", "interface language", "menu language", "wrong translation", "dubbed", "audio language"]
 questions: ["How do I fix audio delay on just one TV?", "Why is video quality low on mobile data?", "How do I stop Silo from lowering the quality?", "Two of my TVs have the same name, how do I tell them apart?", "How do I switch the menus to Spanish?", "Can I fix a bad translation in the app?"]
 title: Preferences and device overrides
 description: Know which choices follow your profile and which apply to one device.
@@ -36,6 +36,33 @@ narrow window, Settings opens as a list of pages. Choose a page:
 **Metadata language** sets the language for titles and descriptions where
 Silo has them. It doesn't change a movie's spoken audio; use
 **Spoken language** for that.
+
+## Choose the spoken language
+
+**Spoken language** in **Settings > Language & Subtitles** sets which audio
+track plays when a title has more than one. The default,
+**Original language**, plays each title in the language the movie or series
+was made in. If the file has no track in that language, or Silo doesn't know
+the title's original language, Silo plays the track the file marks as its
+default, or else the first track.
+
+Choose a language to hear it whenever a file has a track in it. A file
+without one plays its default track, not the original language.
+
+When you pick an audio track while watching, Silo remembers it for that movie,
+or for the whole show, and starts with it next time, whatever
+**Spoken language** says.
+
+### Use a different spoken language for one library
+
+1. Open **Settings > Libraries** and select **Edit playback overrides** on
+   the library.
+2. Change **Spoken language**. **Profile default** follows your profile's
+   setting. Choose **Original language** or a language to use it in this
+   library only, for example **Original language** for anime while your
+   profile plays English.
+
+Changes save automatically.
 
 ## Change the app language
 
