@@ -1,7 +1,7 @@
 ---
 slug: docs/manage-collections
 keywords: ["box set", "boxset", "dynamic collection", "auto-updating list", "holiday movies", "group movies together", "genre collections"]
-questions: ["How do I make a holiday movie shelf for everyone?", "Can I follow an MDBList list in my library?", "Why does my synced list show fewer movies than the original?", "Why can't one profile see a collection?", "Why is a collection's poster a grid of other posters?"]
+questions: ["How do I make a holiday movie shelf for everyone?", "Can I follow an MDBList list in my library?", "Why does my synced list show fewer movies than the original?", "Why can't one profile see a collection?", "Why is a collection's poster a grid of other posters?", "How do I keep an MDBList list's custom order?"]
 title: Create server collections
 description: Build a server collection by hand, from rules, or from a list, arrange shelves, and add starter packs.
 ---
@@ -33,6 +33,15 @@ A synced list reads a published list again on a schedule. Under **The list it fo
 - **MDBList**: pick from **Popular picks** or paste any public MDBList link. With an MDBList API key under **Lists** on **Admin > Integrations > Providers**, you can also search MDBList.
 - **TMDB chart**: trending, popular, top rated, now playing, upcoming, airing today, or on the air, for movies, TV shows, or both. These work without setup, because Silo includes a TMDB key.
 - **TMDB list**: paste a public TMDB list's link, such as `https://www.themoviedb.org/list/310-my-movie-list`. TMDB has no list search, so find the list on themoviedb.org first.
+
+For an MDBList list, choose under **MDBList order** which order its titles come in:
+
+- **MDBList ranking**, the default: the order MDBList ranks the list in. Keep it for lists nobody reordered.
+- **Custom order**: the order the list's owner set by hand with Custom Order on the list's MDBList page. Pasting a link with `?sort=usort` selects it.
+
+A private list, which Silo reads with your MDBList API key, always comes in MDBList ranking, even with **Custom order** chosen. Starter packs add their MDBList lists in MDBList ranking, which you can change in each list's editor.
+
+The collection shows titles in the chosen order while its **Order** is **List order**. With **Max titles** set, that order also decides which titles the collection keeps.
 
 Choose under **Sync** how often Silo reads the list again, from **Every hour** to monthly, or **No automatic sync** to sync only when you ask. **Custom schedule…** takes a cron schedule in server time.
 
