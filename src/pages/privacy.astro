@@ -55,12 +55,10 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     <a href="/account-deletion">Delete a Silo account</a>.
   </p>
   <p>
-    In Silo for Roku, when you select an empty <strong>Username</strong>
-    field on the sign-in screen, Roku may ask
-    whether to share your Roku account email address with the app. If you
-    agree, Roku gives the app that address, and the app fills it in as your
-    username. The app sends it only to the Silo server you are signing in to,
-    and only when you sign in. If you decline, the keyboard opens instead.
+    In Silo for Roku, at sign-in, Roku may ask whether to share your Roku
+    account email address with the app. If you agree, the app fills it in as
+    your username and sends it only to the Silo server you are signing in
+    to, when you sign in.
   </p>
   <p>
     Selecting <strong>Try the demo</strong> in Silo for Roku connects the app
@@ -298,10 +296,8 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     <li>
       Reports always go to the Silo-managed collector. Silo for Roku cannot
       send diagnostics to your own server, so child profiles cannot send
-      reports at all: they see no <strong>Send Diagnostics Now</strong> and
-      no prompt after an unexpected closure, and the app does not offer to
-      report a closure that happened while a child profile was active, even
-      after an adult profile opens.
+      reports, and a closure that happened while a child profile was active
+      is never reported.
     </li>
     <li>
       Besides the items listed above, a Roku report includes the Roku's
@@ -443,9 +439,8 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
   </p>
   <p>
     Roku requires apps to report launch timing. Silo for Roku tells Roku OS
-    when it finishes launching and while it waits for you on setup, sign-in,
-    profile, and PIN screens. These signals carry no account or viewing
-    details.
+    when it has finished launching and when it is waiting for your input.
+    These signals carry no account or viewing details.
   </p>
 
   <h2>10. Children</h2>
