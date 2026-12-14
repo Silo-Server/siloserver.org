@@ -66,6 +66,8 @@ export async function decorateDirectory(directory, info) {
   let count = 0;
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
+    // These standalone pages handle private fragments. Keep injected scripts off both.
+    if (entry.name === 'pair.html' || entry.name === 'join.html') continue;
     if (entry.isDirectory()) count += await decorateDirectory(path, info);
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');
