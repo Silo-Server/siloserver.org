@@ -7,11 +7,14 @@ body {
   background: radial-gradient(ellipse at top, #132244, transparent 55%), #05070d;
   color: #f4f5f8;
 }
-main { max-width: 25rem; padding: 2rem 1.4rem; }
+main { box-sizing: border-box; width: min(100%, 29rem); min-width: 0; padding: 2.25rem 1.4rem; }
 h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.12; letter-spacing: -.04em; }
 p { color: #c7cddd; }
 a { color: #91adff; text-underline-offset: .24em; }
-summary { color: #91adff; cursor: pointer; }
+#server { overflow-wrap: anywhere; font-weight: 650; }
+details { border-top: 1px solid #30384b; }
+summary { color: #d5dfff; cursor: pointer; font-weight: 550; padding: .8rem 0; }
+details p { margin-top: 0; }
 a:focus-visible, summary:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 a:not([hidden]) {
   display: block;
@@ -24,5 +27,5 @@ a:not([hidden]) {
   font-weight: 600;
 }
 a:hover { text-decoration: underline; }
-#open { background: #0034fb; color: white; }
-footer { border-top: 1px solid #263341; margin-top: 1.6rem; font-size: .94rem; }
+#open { background: #fff; color: #0c111a; border-radius: 2rem; }
+footer { border-top: 1px solid #263341; margin-top: .7rem; font-size: .94rem; }

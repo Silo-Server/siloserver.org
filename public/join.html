@@ -12,17 +12,18 @@
 <body>
   <main>
     <img src="/brand/silo-mark.svg" width="54" height="54" alt="Silo">
-    <h1>Join a Silo server</h1>
+    <h1>Join a server</h1>
+    <bdi id="server" hidden dir="ltr"></bdi>
     <p id="message" role="status">Open the full invitation link from the person who invited you.</p>
     <details id="fallback" hidden>
-      <summary>Invitation still opening in your browser?</summary>
+      <summary>Still opening in your browser?</summary>
       <p id="warning">This option sends the server address and invitation code to the app that handles <strong>silo://</strong> links. Another app could receive the code. Continue only if you know Silo handles these links on this device.</p>
-      <a id="open" aria-describedby="warning">Open with an app link</a>
+      <a id="open" aria-describedby="warning">Open in Silo</a>
     </details>
     <noscript>Turn on JavaScript to open this invitation here, or open the original link after installing Silo.</noscript>
     <script type="module" src="/join.js"></script>
     <footer>
-      <p>Need Silo? Install the app, then tap the original invitation again. You can return to this tab for help.</p>
+      <p>New to Silo? Install the app, then tap your invitation again.</p>
       <a href="https://apps.apple.com/us/app/silo-media-player/id6784878771" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
       <a href="https://play.google.com/store/apps/details?id=org.siloserver.silo" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
       <a href="https://play.google.com/apps/testing/org.siloserver.silo" target="_blank" rel="noopener noreferrer">Join the Android beta</a>

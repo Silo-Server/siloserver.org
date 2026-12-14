@@ -3,17 +3,19 @@ import { readFile, mkdtemp, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { invitation } from '../public/join.js';
+import { invitation, invitationServer } from '../public/join.js';
 import { decorateDirectory } from './preview-banner.mjs';
 
 test('only a complete invitation can open the fixed Silo scheme', () => {
   const code = Buffer.alloc(32).toString('base64url');
   const fragment = address => '#v1.' + Buffer.from(address).toString('base64url') + '.' + code;
   const valid = fragment('https://media.example.org/silo');
+  assert.equal(invitationServer(valid), 'https://media.example.org/silo');
   assert.equal(invitation(valid), 'silo://join' + valid);
   for (const hash of ['', '#v2.x.y.z', valid + '.', valid.slice(0, -1), valid.slice(0, -1) + 'B',
     fragment('javascript:alert(1)'), fragment('https://example.org/'), fragment('https://user@example.org')]) {
     assert.equal(invitation(hash), null);
+    assert.equal(invitationServer(hash), null);
   }
 });
 
