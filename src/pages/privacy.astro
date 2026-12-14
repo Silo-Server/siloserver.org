@@ -3,13 +3,13 @@
 import PolicyPage from "../components/PolicyPage.astro";
 import { SITE } from "../data/siteConfig";
 
-const EFFECTIVE = "December 12, 2026";
+const EFFECTIVE = "December 14, 2026";
 const CONTACT_EMAIL = "feedback@siloserver.org";
 ---
 
 <PolicyPage
   title="Privacy policy"
-  description="Privacy policy for the Silo client apps, self-hosted servers, optional hosted diagnostics, and the content-free push relay."
+  description="Privacy policy for the Silo client apps, self-hosted servers, optional hosted diagnostics, the push relay, and Silo Sync."
   eyebrow="Legal"
   heading="Privacy Policy — Silo Apps"
   meta={`Effective ${EFFECTIVE}`}
@@ -31,7 +31,7 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     L.L.C. ("Silo Media", "we", or "us"). The Roku Channel Store lists Silo
     for Roku as "Silo Media Player". Where Silo for Roku works differently
     from the other apps, this policy says so. It also describes the optional
-    Silo-managed diagnostics collector and push relay, which Silo Media L.L.C.
+    Silo-managed diagnostics collector, push relay and Sync services, which Silo Media L.L.C.
     operates.
     Section 4 also describes equivalent external-resource requests made by the
     first-party web client bundled with a self-hosted Silo server. This policy
@@ -321,6 +321,50 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     >.
   </p>
 
+  <h2 id="sync">6a. Optional Silo Sync and pairing</h2>
+  <p>
+    In builds that support Sync, you can save an encrypted copy of your server
+    list. It can include server addresses, accounts, profiles, devices, connected
+    apps and keys for signing in. Your devices encrypt this information before
+    sending it to the store. Your media and watch history stay on your servers.
+    An independent Sync installation has its own operator and privacy practices.
+  </p>
+  <p>
+    The hosted store keeps a random record ID, encrypted data, public keys,
+    wrapped keys, hashes of tokens, versions, dates and delivery information.
+    It deletes the record and its TV inboxes when you delete the saved copy or
+    after two years without opening or reading it, measured from the end of the
+    last active UTC day. TV invitations expire within 30 days. Removal notices
+    can wait until the TV acknowledges them or its inbox closes.
+  </p>
+  <p>
+    Pairing can use a relay even when Sync is off. The relay holds encrypted
+    messages in memory for up to two minutes while waiting for a connection
+    and up to five minutes after it connects. Cloudflare processes network
+    addresses, request paths and timing. That can link devices to the same
+    record or inbox, or suggest which devices paired. Join and pairing links
+    keep codes after the # in the URL. The browser omits this part from its
+    web request. Anyone with the complete link may be able to use it.
+  </p>
+  <p>
+    When app verification is required to create a record, Apple can see the
+    App Attest request. The store verifies Apple's proof locally. Google
+    issues a Play Integrity token on Android and receives it again when the
+    store asks Google to decode it. The checks use a challenge tied to the
+    request. They do not send your server list or raw record ID to either provider.
+  </p>
+  <p>
+    When you use a passkey, you trust the code served by the Sync page on that
+    visit with the decrypted list and signing keys in the tab. Scanning shares
+    display information with the tab and leaves approval on your phone.
+    Closing the tab ends the page session. A connected app can receive the
+    addresses and account access you approve. Removal can take time if a
+    server is offline. It cannot erase previous downloads or copies. If you
+    lose control of your keys, revoke access on each server and consider
+    starting a fresh record. An operator with an older copy could share it
+    with someone who still holds the old keys.
+  </p>
+
   <h2>7. Analytics, advertising, and sale of data</h2>
   <p>
     The apps contain no advertising or cross-app tracking SDKs. Silo does not
@@ -384,7 +428,7 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
 
   <h2>9. External providers and app stores</h2>
   <p>
-    Cloudflare hosts the optional diagnostics collector and push relay as a
+    Cloudflare hosts the optional diagnostics collector, push relay and Sync services as a
     service provider to Silo. The apps are distributed through Google Play,
     the Apple App Store, and the Roku Channel Store, which may independently
     collect install, crash, and diagnostics information under their own

@@ -49,6 +49,26 @@ and trailers straight from those services rather than through your server.
 The [privacy policy](https://siloserver.org/privacy) lists them under third-party artwork, avatars,
 and trailers.
 
+## Silo Sync and pairing
+
+In builds that offer Silo Sync, your devices can send an encrypted server
+list to a store you choose. The store sees a random record ID, dates and
+delivery information. The network provider can associate requests with IP
+addresses. Pairing may use a relay even if you keep Sync off.
+
+Opening the Sync page with a passkey lets the page read your list in that
+tab. Only open a page you trust. Scanning instead lets you review changes
+on your phone. Keep invitation links and pairing codes private.
+
+Deleting the saved copy ends syncing through that record. Your accounts and
+history stay on each server. To stop access promptly, check sessions and app
+keys on each server. A disconnected server can miss a removal until a device
+reconnects, and revoking access cannot remove files an app already downloaded.
+
+See the [privacy policy for hosted Sync](https://siloserver.org/privacy#sync) for retention periods,
+app verification and the information Cloudflare can see. If you choose
+another provider, ask its operator what it keeps.
+
 ## Where diagnostic reports go
 
 In the Apple and Android apps, **Settings > Diagnostics** chooses where reports

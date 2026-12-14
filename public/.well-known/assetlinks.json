@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.siloserver.silo",
+      "sha256_cert_fingerprints": [
+        "70:31:CA:9E:BD:7B:52:0C:D7:89:94:33:91:C4:3A:31:12:61:91:73:CB:0D:9E:84:C3:F2:84:47:1F:A8:27:29"
+      ]
+    }
+  }
+]

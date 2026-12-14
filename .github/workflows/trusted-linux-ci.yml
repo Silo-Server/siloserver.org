@@ -65,6 +65,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: preview-site
+          include-hidden-files: true
           path: dist
           retention-days: 3
 
