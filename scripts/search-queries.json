@@ -104,6 +104,7 @@
   {"query": "ldap", "expect": ["docs/single-sign-on"]},
   {"query": "stop autoplay in a watch party", "expect": ["docs/watch-together"]},
   {"query": "watch party", "expect": ["docs/watch-together"]},
+  {"query": "SyncPlay", "expect": ["docs/watch-together"]},
   {"query": "simkl", "expect": ["docs/watch-sync"]},
   {"query": "cloudflare r2", "expect": ["docs/s3-storage"]},
   {"query": "vaapi", "expect": ["docs/playback"]},

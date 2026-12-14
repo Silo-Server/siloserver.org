@@ -1,6 +1,6 @@
 ---
 slug: docs/watch-together
-keywords: ["Watch Together", "group watch", "movie night", "watch with friends", "long distance", "synced playback", "co-watching"]
+keywords: ["Watch Together", "SyncPlay", "group watch", "movie night", "watch with friends", "long distance", "synced playback", "co-watching"]
 questions: ["How do I watch a movie with friends at the same time?", "How do I join a room with a code?", "Why can't I find Watch Party on my iPhone?", "Does Watch Party work on Android?", "How do I stop the next episode from starting in a party?", "How can my guests skip ahead?"]
 beta: true
 title: Watch Party (Beta)
@@ -23,7 +23,9 @@ play, pause, and seeking by default.
 | Android phone, tablet, and TV | Turn it on in Settings first |
 
 People can join from any of these apps, so one party can include web, Apple,
-Android, and Roku viewers.
+Android, and Roku viewers. If you use a [Jellyfin-compatible app](/docs/jellyfin-apps),
+open one of the Silo apps above to join. Silo doesn't support Jellyfin's
+SyncPlay.
 
 ## Turn it on in the apps
 
@@ -59,8 +61,8 @@ vote**.
 To start with a title already picked, open its page first. In the web app,
 open the **More actions** menu and select **Start a Watch Party**. For a
 series, you can change the episode. Under **Playback controls**, choose
-**Host only** or **Everyone can play, pause, seek and skip intros**. Leave
-the options alone to keep your previous choice. Select **Create party &
+**Host only** or **Everyone can play, pause, seek and skip intros**. Keep
+**Profile default** to use your last choice. Select **Create party &
 copy invite**. In the apps, choose **Watch Party** from the title's **More**
 menu.
 
