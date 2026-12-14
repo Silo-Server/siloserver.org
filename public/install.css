@@ -11,7 +11,8 @@ main { max-width: 25rem; padding: 2rem 1.4rem; }
 h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.12; letter-spacing: -.04em; }
 p { color: #c7cddd; }
 a { color: #91adff; text-underline-offset: .24em; }
-a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+summary { color: #91adff; cursor: pointer; }
+a:focus-visible, summary:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 a:not([hidden]) {
   display: block;
   margin: .75rem 0;

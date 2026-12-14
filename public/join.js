@@ -23,14 +23,16 @@ export function invitation(hash) {
 
 if (typeof document !== 'undefined') {
   const button = document.getElementById('open');
+  const fallbackPanel = document.getElementById('fallback');
   const message = document.getElementById('message');
   const fallback = message.textContent;
   function update() {
     const link = invitation(location.hash);
-    button.hidden = !link;
+    fallbackPanel.open = false;
+    fallbackPanel.hidden = !link;
     if (link) button.href = link;
     else button.removeAttribute('href');
-    message.textContent = link ? 'Only open invitations from people you trust. You’ll review the server in Silo.' : fallback;
+    message.textContent = link ? 'Only accept invitations from people you trust. Open the original invitation from your message to join in Silo.' : fallback;
   }
   update();
   addEventListener('hashchange', update);

@@ -25,7 +25,10 @@ test('built pages preserve the private fragment boundary in production and previ
     const html = await readFile(join('dist', file), 'utf8');
     assert.match(html, /name="referrer" content="no-referrer"/);
     if (file === 'pair.html') assert.doesNotMatch(html, /<script\b|\son\w+=/i);
-    else assert.match(html, /src="\/join\.js"/);
+    else {
+      assert.match(html, /src="\/join\.js"/);
+      assert.match(html, /<details id="fallback" hidden>[\s\S]*id="warning"[\s\S]*<a id="open" aria-describedby="warning">[\s\S]*<\/details>/);
+    }
   }
   assert.equal(await decorateDirectory(directory, { number: '1', url: 'https://example.org' }), 0);
 });
