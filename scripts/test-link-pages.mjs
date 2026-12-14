@@ -36,7 +36,7 @@ test('built website keeps link associations separate from Sync credentials', asy
     applinks: { details: [{ appIDs: ['298TA5KFL8.org.siloserver.silo'], components: [{ '/': '/join' }, { '/': '/pair' }] }] }
   });
   const android = await read('assetlinks.json');
-  assert.ok(Array.isArray(android));
+  assert.ok(Array.isArray(android) && android.length > 0);
   for (const app of android) {
     assert.deepEqual(app.relation, ['delegate_permission/common.handle_all_urls']);
     assert.equal(app.target.namespace, 'android_app');
