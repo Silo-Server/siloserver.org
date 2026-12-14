@@ -58,9 +58,11 @@ vote**.
 
 To start with a title already picked, open its page first. In the web app,
 open the **More actions** menu and select **Start a Watch Party**. For a
-series, you can change the episode. Turn on **Allow guests to pause** if you
-want guests to play and pause. Select **Create party & copy invite**. In
-the apps, choose **Watch Party** from the title's **More** menu.
+series, you can change the episode. Under **Playback controls**, choose
+**Host only** or **Everyone can play, pause, seek and skip intros**. Leave
+the options alone to keep your previous choice. Select **Create party &
+copy invite**. In the apps, choose **Watch Party** from the title's **More**
+menu.
 
 ## Invite people
 
