@@ -28,7 +28,7 @@ more.
 | Catalog import and export | Web admin | [Catalog import and export](/docs/catalog-seeds) |
 | Network Access (Tailscale) | Web admin | [Reach your server with Tailscale](/docs/tailscale) |
 | Tailscale sign-in | Web, mobile, Apple TV, and Android TV | [Sign in with Tailscale](/docs/tailscale-sign-in) |
-| Native macOS app | Built from source | [Native macOS app](/docs/native-macos) |
+| Native macOS app | TestFlight or built from source | [Native macOS app](/docs/native-macos) |
 
 Try a Beta feature on a few titles first, and back up before you import or
 sync data. If something goes wrong, [report it](/docs/report-a-problem)
