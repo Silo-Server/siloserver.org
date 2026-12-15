@@ -104,7 +104,7 @@ del.silo-del { display: none; }
   pointer-events: none;
 }
 .silo-changes > * { pointer-events: auto; }
-body[data-mobile-menu-expanded] .silo-changes { display: none; }
+body:has(#starlight__sidebar:popover-open) .silo-changes { display: none; }
 @media print { .silo-changes, .silo-removed { display: none !important; } }
 
 .silo-box, .silo-pill, .silo-sbs {

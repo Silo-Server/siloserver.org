@@ -30,9 +30,8 @@ and open the pull requests.
 
 ## Development setup
 
-Use Bun for parity with CI; Node.js 20 or newer also works for local Astro
-development. Read [README.md](README.md) for the content map and deployment
-model.
+Use Bun and Node.js 22.23.4 or newer. See [README.md](README.md) for the CI
+versions, content map and deployment model.
 
 ```sh
 bun install --frozen-lockfile

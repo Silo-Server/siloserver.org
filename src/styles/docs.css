@@ -353,7 +353,7 @@ h1[data-page-title],
   }
   /* The menu and search buttons are matching outlined squares, like the
      theme picker, rather than Starlight's bright floating circle. */
-  starlight-menu-button button,
+  .sl-menu-button,
   .header button[data-open-modal] {
     border: 1px solid var(--sl-color-hairline-light);
     border-radius: 0.5rem;
@@ -361,11 +361,11 @@ h1[data-page-title],
     box-shadow: none;
     color: var(--sl-color-gray-2);
   }
-  starlight-menu-button button {
+  .sl-menu-button {
     display: grid;
     place-items: center;
   }
-  starlight-menu-button svg {
+  .sl-menu-button svg {
     font-size: 1.25rem;
   }
   .header button[data-open-modal] {
@@ -373,8 +373,8 @@ h1[data-page-title],
     min-width: 2.75rem;
     height: 2.75rem;
   }
-  starlight-menu-button button:hover,
-  starlight-menu-button[aria-expanded="true"] button {
+  .sl-menu-button:hover,
+  .sl-menu-button:has(~ #starlight__sidebar:popover-open) {
     border-color: var(--sl-color-gray-4);
     color: var(--sl-color-white);
   }
