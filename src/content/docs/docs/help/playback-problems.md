@@ -22,8 +22,8 @@ clear which change fixed the problem, or which details to report.
    player. See
    [If playback keeps buffering](/docs/watch-movies-and-series#if-playback-keeps-buffering).
 
-On Android and Android TV, `Skipped a damaged section of the video.` means
-Silo found damage in the file and continued playing a few seconds later.
+On Android and Android TV, you may see `Skipped a damaged section of the video.`
+Silo resumed playback a few seconds past the damage.
 If you missed part of a scene or playback stops, try another version or
 tell the person who runs your server which title and timestamp to check.
 
