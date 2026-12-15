@@ -13,7 +13,7 @@ bun run build    # → dist/
 bun run preview  # serves the built dist/
 ```
 
-Node 20+ also works; Bun is preferred for parity with the site's build tooling.
+Astro requires Node.js 22.23.4 or newer. CI uses Node.js 24 and Bun 1.4.5.
 
 ## Project layout
 

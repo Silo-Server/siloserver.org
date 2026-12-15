@@ -27,7 +27,7 @@ body > a:focus { z-index: 10001 !important; }
 .filterbar { top: calc(52px + var(--preview-height)) !important; }
 .page > .header { inset-block-start: var(--preview-height) !important; }
 .sidebar-pane { inset-block-start: calc(var(--sl-nav-height) + var(--preview-height)) !important; }
-starlight-menu-button button { top: calc(var(--preview-height) + (var(--sl-nav-height) - var(--sl-menu-button-size)) / 2) !important; }
+.sl-menu-button { top: calc(var(--preview-height) + (var(--sl-nav-height) - var(--sl-menu-button-size)) / 2) !important; }
 mobile-starlight-toc nav { top: calc(var(--sl-nav-height) + var(--preview-height)) !important; }
 @media (min-width: 72rem) { .right-sidebar { top: var(--preview-height) !important; height: calc(100vh - var(--preview-height)) !important; } }
 @media (max-width: 480px) { :root { --preview-height: 5rem; } }
