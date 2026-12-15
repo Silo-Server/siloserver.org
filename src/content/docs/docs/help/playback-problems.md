@@ -28,9 +28,9 @@ app shows **Damaged file** next to an episode like this. Replace the file, then
 [scan the library](/docs/manage-libraries#scan-or-refresh). If someone else runs
 the server, tell them which title it is.
 
-In versions of Silo for Android and Android TV with automatic video recovery,
-Silo can resume playback a few seconds past a damaged part of the file.
-You'll see `Skipped a damaged section of the video.` when playback resumes.
+An upcoming update to Silo for Android and Android TV will let the player
+skip past damaged video. If playback resumes a few seconds later, you'll see
+`Skipped a damaged section of the video.`
 If you missed a scene or playback stops, try another version. If you run the
 server, check the file before replacing it. Otherwise, report the title and
 timestamp to the person who runs it.
