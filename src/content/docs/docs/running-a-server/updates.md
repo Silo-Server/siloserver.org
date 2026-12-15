@@ -20,7 +20,6 @@ Update during a quiet period and tell users that playback will stop briefly.
    Keep that output. `latest` won't identify the old image once you've pulled a new one.
 3. Let active playback and downloads finish.
 4. If `docker compose ps` lists `postgres` and `redis` beside `silo`, read [If your server runs PostgreSQL and Redis in their own containers](#if-your-server-runs-postgresql-and-redis-in-their-own-containers) first.
-5. If you use Meilisearch and its version is changing, [back up the search index and prepare for the upgrade](/docs/docker#upgrade-meilisearch) before starting the new image.
 
 ## Update with Docker Compose
 
@@ -72,7 +71,7 @@ If you run Silo on Kubernetes, give API pods a startup probe on `/api/v1/ready` 
 
 Keep the backup until these checks pass.
 
-If Meilisearch won't start, check its logs for a database version mismatch. [Finish the index upgrade](/docs/docker#upgrade-meilisearch) before recreating the container without `MEILI_UPGRADE_DB`. A move to a new PostgreSQL major version needs a dump and restore. See [Bundled PostgreSQL](/docs/docker#bundled-postgresql).
+If an update moves the bundled Meilisearch to a new version and it doesn't start, set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. A move to a new PostgreSQL major version needs a dump and restore; see [Bundled PostgreSQL](/docs/docker#bundled-postgresql).
 
 If an update changes what Silo stores in the Meilisearch index, Silo rebuilds the index once in the background after it starts. PostgreSQL answers searches until the new index is ready. To see which engine is answering, use [Search status](/docs/docker#check-search).
 
