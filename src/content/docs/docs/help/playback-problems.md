@@ -22,6 +22,11 @@ clear which change fixed the problem, or which details to report.
    player. See
    [If playback keeps buffering](/docs/watch-movies-and-series#if-playback-keeps-buffering).
 
+On Android and Android TV, `Skipped a damaged section of the video.` means
+Silo found damage in the file and continued playing a few seconds later.
+If you missed part of a scene or playback stops, try another version or
+tell the person who runs your server which title and timestamp to check.
+
 If the web player says `This file can't be played`, the file itself is empty,
 corrupt, or cut short, and trying again won't help. On a series page, the web
 app shows **Damaged file** next to an episode like this. Replace the file, then
