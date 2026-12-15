@@ -1,14 +1,8 @@
 name: Trusted Linux CI
 
-# Runner-group policy allows this file only at refs/heads/main.
-# The host controller checks live membership and creates a runner for this run.
 on:
   workflow_call:
     inputs:
-      self_hosted:
-        type: boolean
-        required: false
-        default: false
       task:
         type: string
         required: true
@@ -23,7 +17,7 @@ env:
 jobs:
   pr-build:
     if: inputs.task == 'pr-build'
-    runs-on: ${{ inputs.self_hosted && (github.repository == 'Silo-Server/siloserver.org' && ((github.event_name == 'pull_request' && contains(fromJSON(vars.SILO_CI_MEMBERS || '[]'), github.event.pull_request.user.login)) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))) && fromJSON(format('["self-hosted","linux","x64","silo-linux","silo-run-{0}-{1}","silo-job-build"]', github.run_id, github.run_attempt)) || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,7 +71,7 @@ jobs:
 
   site-build:
     if: inputs.task == 'site-build' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ${{ inputs.self_hosted && (github.repository == 'Silo-Server/siloserver.org' && ((github.event_name == 'pull_request' && contains(fromJSON(vars.SILO_CI_MEMBERS || '[]'), github.event.pull_request.user.login)) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))) && fromJSON(format('["self-hosted","linux","x64","silo-linux","silo-run-{0}-{1}","silo-job-site-build"]', github.run_id, github.run_attempt)) || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
