@@ -72,7 +72,7 @@ If you run Silo on Kubernetes, give API pods a startup probe on `/api/v1/ready` 
 
 Keep the backup until these checks pass.
 
-If you set `MEILI_UPGRADE_DB=true`, [wait for the upgrade to finish](/docs/docker#upgrade-meilisearch) before recreating the container without that setting. A move to a new PostgreSQL major version needs a dump and restore. See [Bundled PostgreSQL](/docs/docker#bundled-postgresql).
+If Meilisearch won't start, check its logs for a database version mismatch. [Finish the index upgrade](/docs/docker#upgrade-meilisearch) before recreating the container without `MEILI_UPGRADE_DB`. A move to a new PostgreSQL major version needs a dump and restore. See [Bundled PostgreSQL](/docs/docker#bundled-postgresql).
 
 If an update changes what Silo stores in the Meilisearch index, Silo rebuilds the index once in the background after it starts. PostgreSQL answers searches until the new index is ready. To see which engine is answering, use [Search status](/docs/docker#check-search).
 
