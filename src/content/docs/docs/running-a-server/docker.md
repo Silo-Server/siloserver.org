@@ -261,7 +261,7 @@ The bundled Meilisearch indexes with up to 512 MiB of memory. With less than 4 G
 
 To change these, add `MEILI_MAX_INDEXING_MEMORY` to `.env` in bytes or as a size such as `1Gb`, or `MEILI_MAX_INDEXING_THREADS` as a number, then recreate the container. Set more than four threads to let Meilisearch use all of the container's CPUs. Meilisearch's [configuration reference](https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference) describes both values.
 
-Meilisearch can't open data written by a different version. If it doesn't start after an update moves it to a new version, set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty `config/meilisearch/data` and let Silo rebuild the index.
+If a Silo update changes the bundled Meilisearch version, [prepare the search index](#upgrade-meilisearch) before starting the new image.
 
 ### What Meilisearch search matches
 
@@ -281,9 +281,22 @@ With [separate containers](#run-the-services-in-separate-containers):
 4. Select **Check Connection**, save, and restart Silo.
 5. Silo builds the search index in the background and tries again on its own if a build fails. Test a known title once it finishes.
 
-Starting the container alone does not switch Silo's search engine. Port 7700 is published on the host's loopback address; keep it off the public internet. The file pins the Meilisearch version. To upgrade, change `MEILISEARCH_IMAGE` and set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty the `meilisearch` directory and let Silo rebuild the index.
+Starting the container alone does not switch Silo's search engine. Port 7700 is published on the host's loopback address; keep it off the public internet. The file pins the Meilisearch version. [Back up the index](#upgrade-meilisearch) before changing `MEILISEARCH_IMAGE`.
 
 The Compose file gives Meilisearch 512 MiB of indexing memory and two indexing threads. To change them, set `MEILI_MAX_INDEXING_MEMORY` or `MEILI_MAX_INDEXING_THREADS` in `.env` and run `docker compose --profile search up -d`. If your copy of the file has no such lines under `meilisearch`, copy them from the [current file](https://github.com/Silo-Server/silo-server/blob/main/docker-compose.advanced.yml) first.
+
+### Upgrade Meilisearch
+
+If the new version needs to upgrade an existing index, keep a copy you can use with the old image. Silo's database backup leaves out the search index.
+
+1. Record the current image digest or a fixed version tag. Stop the service and copy its directory under `SILO_DATA_ROOT` to a safe place, preserving ownership.
+   - For bundled search, run `docker compose stop silo` and copy `config/meilisearch`.
+   - For a separate container, run `docker compose --profile search stop meilisearch` and copy `meilisearch`.
+2. Set `MEILI_UPGRADE_DB=true` in `.env` for the first start. With bundled search, [update the Silo image](/docs/updates#update-with-docker-compose). With separate containers, set `MEILISEARCH_IMAGE` to the new image and run `docker compose --profile search up -d meilisearch`.
+3. Check [Meilisearch's task list](https://www.meilisearch.com/docs/reference/api/async-task-management/list-tasks) with `GET /tasks`. Wait for this upgrade's `upgradeDatabase` task to show `succeeded`. The health check can pass while the upgrade is still running. With bundled search, also wait for Silo's database migrations to finish.
+4. Remove `MEILI_UPGRADE_DB` from `.env` and recreate the service with `docker compose up -d --no-deps silo` or `docker compose --profile search up -d meilisearch`. [Check search](#check-search) and try a title you know.
+
+To roll back, stop the service, move the upgraded directory aside and restore the copy before starting the old image. If you also upgraded Silo, follow [If the update fails](/docs/updates#if-the-update-fails).
 
 ### Check search
 
