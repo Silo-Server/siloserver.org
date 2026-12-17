@@ -68,6 +68,8 @@ To give one account its own limit, open its **Access & limits** tab, choose **Ed
 
 When every version of an episode is above the limit, the Silo apps leave the episode out of that person's season lists, Next Up, Continue Watching, and Recently Added. It appears once a version within the limit is added to a library they can use, and Next Up waits for it rather than skipping to a later episode. Jellyfin-compatible apps leave it out of season lists and Next Up. If you keep 4K and 1080p copies in separate libraries that everyone can use, limit accounts that shouldn't stream 4K to **Standard** on their group or **1080p** on the account. A new episode then shows up for them when its 1080p copy arrives.
 
+People limited to **Standard** or **1080p** can request a title your libraries have only in 4K. See [If someone requests a title you have in 4K](/docs/manage-requests#if-someone-requests-a-title-you-have-in-4k).
+
 **Max streams** limits simultaneous playback. **Max transcodes** limits sessions that need conversion. With video transcoding off, a device that can't play the original file can't play it at all.
 
 If you run more than one API server, each one counts **Max streams** and **Max transcodes** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
