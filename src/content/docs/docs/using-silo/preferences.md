@@ -56,17 +56,26 @@ has none of them.
 Before you sign in, the web app's sign-in page has its own language menu in
 the top corner.
 
-The web, Apple, and Android apps offer the same 21 languages besides English:
-Arabic, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch,
-Finnish, French, German, Italian, Japanese, Korean, Norwegian Bokmål, Polish,
-Portuguese (Brazil), Russian, Spanish, Swedish, Turkish, and Ukrainian. Roku
-offers 16 of them (all except Arabic, Chinese, Japanese, and Korean). The list
-shows each one in its own language, such as **Deutsch** or **日本語**.
+The web, Apple, and Android apps offer the same 38 languages besides English:
+Arabic, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian,
+Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hebrew, Hindi,
+Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay,
+Norwegian Bokmål, Polish, Portuguese (Brazil), Portuguese (Portugal),
+Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish,
+Ukrainian, and Vietnamese. The list shows each one in its own language, such
+as **Deutsch** or **日本語**.
 
-**Match device** reads Norwegian as Norwegian Bokmål, and Chinese for
-Taiwan, Hong Kong, or Macau as Traditional Chinese. Apple devices also read
-Nynorsk as Norwegian Bokmål; the other apps skip it and try your next
-language.
+Roku offers 16 of them: Croatian, Czech, Danish, Dutch, Finnish, French,
+German, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Russian,
+Spanish, Swedish, Turkish, and Ukrainian. If your profile or TV is set to
+Portuguese (Portugal), Roku shows Portuguese (Brazil). If your profile is set
+to another language Roku doesn't have, it uses your TV's language, or English
+if it doesn't have that either.
+
+**Match device** reads Norwegian as Norwegian Bokmål, Portuguese for Portugal
+as Portuguese (Portugal), and Chinese for Taiwan, Hong Kong, or Macau as
+Traditional Chinese. Apple devices also read Nynorsk as Norwegian Bokmål; the
+other apps skip it and try your next language.
 
 To use a different language on one device, choose it for Silo in the
 device's own settings. It applies to the profile you're using, on that
