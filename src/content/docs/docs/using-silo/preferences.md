@@ -192,6 +192,13 @@ you go. Badges belong to your profile, so the mobile and TV apps show them
 too. Until you change anything, you see your server's defaults; **Reset
 badges** takes you back to them.
 
+On Home and in your library, a poster's top-right corner shows a check on a
+title you've watched. A series or season shows how many episodes are left
+once you've watched one of them. To also see the count on series and seasons
+you haven't started, turn on **Episode counts on unstarted shows** under
+**Badges**. It's off by default. The count isn't a badge, so it shows even
+with **Show badges on posters** off. Only the web app has this switch so far.
+
 ### Combine resolution, HDR, and audio in one badge
 
 **Resolution**, **HDR / Dolby Vision**, and **Audio Codec** under **Media
