@@ -7,26 +7,21 @@ website-specific workflow.
 
 ## Before you start
 
-Contributors don't open pull requests in this repository, including for typo
-and docs fixes. Suggest every change in an
-[issue](https://github.com/Silo-Server/siloserver.org/issues), and maintainers
-make it. For a docs change, select **Suggest a change** at the bottom of the
-docs page. It opens the **Suggest a docs change** issue form with the page
-filled in.
+Only website maintainers open pull requests here. Maintainers can fix the
+site or the manual without opening an issue. Describe the correction and
+how you verified it in the pull request. Link any existing report.
 
-Don't open a docs issue for a new or changed feature until its implementation
-pull request is open in `silo-server`, `silo-apple`, `silo-android`, or
-whichever repository owns the change. Link that pull request from the docs
-issue. Until then, note the docs impact on the implementation issue. This
-rule doesn't apply to issues about docs that are wrong for behavior that has
-already shipped.
+To suggest a change, select **Suggest a change** at the bottom of the docs
+page or use the [issue tracker](https://github.com/Silo-Server/siloserver.org/issues).
+For work already covered by an implementation pull request, record the docs
+impact there. Link the draft docs pull request to the implementation and
+wait for it to merge before publishing the update.
 
 Product behavior is defined by the implementation repositories. Verify factual
 claims against `silo-server`, `silo-apple`, or `silo-android` rather than treating
 existing marketing copy as the source of truth.
 
-The rest of this guide is for maintainers, who make changes from those issues
-and open the pull requests.
+The rest of this guide is for website maintainers.
 
 ## Development setup
 
