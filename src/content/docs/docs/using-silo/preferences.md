@@ -1,6 +1,6 @@
 ---
 slug: docs/preferences
-keywords: ["lip sync", "audio out of sync", "per-device settings", "data usage", "save data", "blurry picture", "bandwidth", "transcoding", "internet speed", "rename TV", "interface language", "menu language", "wrong translation"]
+keywords: ["lip sync", "audio out of sync", "per-device settings", "data usage", "save data", "blurry picture", "bandwidth", "transcoding", "internet speed", "rename TV", "interface language", "menu language", "wrong translation", "dubbed audio", "audio language"]
 questions: ["How do I fix audio delay on just one TV?", "Why is video quality low on mobile data?", "How do I stop Silo from lowering the quality?", "Two of my TVs have the same name, how do I tell them apart?", "How do I switch the menus to Spanish?", "Can I fix a bad translation in the app?"]
 title: Preferences and device overrides
 description: Know which choices follow your profile and which apply to one device.
@@ -24,6 +24,8 @@ narrow window, Settings opens as a list of pages. Choose a page:
 - **Language & Subtitles:** spoken and metadata languages, when subtitles
   appear, and how they look.
 - **Home Screen:** which rows appear on Home and in what order.
+- **Libraries:** which libraries you see, their order, and their own
+  spoken and subtitle languages.
 - **Title Pages:** title art, [theme music](/docs/media-folders#theme-music), spoilers, and advisory ages on
   movie and show pages.
 - **Navigation & Cards:** poster size, shortcuts and badges on posters, and
@@ -36,6 +38,35 @@ narrow window, Settings opens as a list of pages. Choose a page:
 **Metadata language** sets the language for titles and descriptions where
 Silo has them. It doesn't change a movie's spoken audio; use
 **Spoken language** for that.
+
+## Choose the spoken language
+
+In **Settings > Language & Subtitles**, set **Spoken language** to choose
+which audio track plays when a title has more than one. The default,
+**Original language**, plays each title in the language the movie or series
+was made in. Choose a language to hear that one whenever the file has a track
+in it.
+
+If the file has no track in the language you want, or Silo doesn't know the
+title's original language, Silo plays the track the file marks as its
+default, or else the first track. A language you chose never falls back to
+the original language.
+
+When you pick an audio track while watching, Silo remembers it for that movie,
+or for the whole show, and prefers it over your **Spoken language** on later
+plays. To go back to your **Spoken language**, open **Audio** on the movie's
+or episode's page and choose **Auto**.
+
+### Use a different spoken language for one library
+
+1. Open **Settings > Libraries** and select **Edit playback overrides** on
+   the library's row.
+2. Under **Spoken language**, choose **Original language** or a language.
+   That library then uses it in place of your profile's setting, for example
+   **Original language** for anime while your profile plays English. The
+   change saves as soon as you choose it.
+
+**Profile default** goes back to your profile's setting.
 
 ## Change the app language
 

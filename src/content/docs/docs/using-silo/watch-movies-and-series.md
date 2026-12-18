@@ -86,6 +86,9 @@ more than one.
 open the options panel (**Info and options** on Apple TV). It has tabs for
 **Video**, **Audio**, **Subtitles**, and **Chapters** when the file has them.
 
+To choose which language titles start in, set your
+[spoken language](/docs/preferences#choose-the-spoken-language).
+
 **Quality** lists **Auto** and lower qualities for the title. Choose **Auto**
 to let Silo pick, which plays the original file when your device and
 connection can. Your choice applies to what you're watching and doesn't
