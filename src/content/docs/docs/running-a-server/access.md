@@ -123,7 +123,8 @@ is set.
 A profile's rating and advisory-age limits don't apply to the titles in a
 server collection the primary profile has
 [allowed for it](/docs/profiles#allow-a-server-collection-above-a-profiles-limit).
-The profile's library limits still apply.
+The profile's library limits and
+[hidden tags](/docs/profiles#hide-titles-with-tags) still apply.
 
 Check the active profile when testing access. Use a regular household account
 and its restricted profile: administrator accounts have broader authority.

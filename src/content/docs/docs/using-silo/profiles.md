@@ -178,8 +178,10 @@ Titles in [requests](/docs/requests) and on the watchlist's
 tab come from TMDB and have no tags, so a tagged title can still appear there,
 but the profile can't open or play it from your library.
 
-A tag still hides a title you've allowed above the profile's rating limit. In
-a title's **Allow for…** dialog, a profile that a tag hides shows
+A tag still hides a title you've allowed above the profile's rating or
+advisory-age limit, including titles in an
+[allowed collection](#allow-a-server-collection-above-a-profiles-limit). In a
+title's **Allow for…** dialog, a profile that a tag hides shows
 **Hidden by a tag**, and its box can't be ticked.
 
 ### Show advisory ages
