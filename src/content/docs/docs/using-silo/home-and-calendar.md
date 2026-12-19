@@ -165,16 +165,18 @@ bottom of a library's **Recommended** tab. In **Settings > Appearance**,
   **Delete Row**.
 - The bar at the bottom has **Add Row**, a **⋯** button that opens
   **Options**, and **Done**.
-- **Add Row** lists Silo's kinds of row and your own and your server's
-  collections. Pick one, then choose **Add**. You can also
+- **Add Row** lists Silo's kinds of row. For one of your own or your
+  server's collections, choose **A Collection** and pick it. Then choose
+  **Add**. You can also
   [pin a collection](/docs/collections#show-a-collection-on-your-home) from
   its page.
-- In **Options**, **Reset to Server Default** puts the page back to your
-  server's rows and order and removes the rows you added. On Home,
-  **Options** also has **Next Up Mode** and **New Releases First**, the
-  apps' names for the [Next Up settings](#find-your-next-title) above, and
-  **Hide Watched Items**, which leaves titles you've watched out of most Home
-  rows.
+- In **Options**, choose **Reset to Server Default**, then **Reset Layout**,
+  to put the page back to your server's rows and order. This removes the rows
+  you added.
+- On Home, **Options** also has **Next Up Mode**, where **Separate Row** gives
+  upcoming episodes their own **Next Up** row, and **New Releases First**, the
+  apps' name for [**Show new episodes first**](#find-your-next-title).
+  **Hide Watched Items** leaves titles you've watched out of most Home rows.
 
 ### Apple TV
 
