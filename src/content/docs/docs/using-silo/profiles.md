@@ -91,31 +91,31 @@ afterwards. Use the web app for that.
 
 ### Choose a profile picture
 
-A profile shows its first initial until you pick a picture. The pictures come
-from your server in five groups: **Animals**, **Farmers**, **Harvest**,
-**Buildings**, and **Machines**. Your server can add more in an update.
+A profile shows its initials until you pick a picture. Your server
+supplies farm pictures in five groups: **Animals**, **Farmers**, **Harvest**,
+**Buildings**, and **Machines**. Choose a group, then a picture. To go back to
+initials, select the chosen picture again.
 
-- In the web app, on **New profile** or **Edit profile**, select a group
-  under **Preset avatars**, then a picture. Select the same picture again to
-  go back to the initial.
-- On iPhone and iPad, on **New Profile**, tap the picture at the top. Choose a
-  group from **Style**, then tap a picture. **Use Initials** goes back to the
-  initial.
-- On Apple TV, on **New Profile**, select a group under **Avatar**, then a
-  picture. Select it again to go back to the initial.
-- On Android phones, tablets, and TVs, select a group under **Avatar**, then a
-  picture. Select it again to go back to the initial.
+- In the web app, the pictures are under **Preset avatars** on
+  **New profile** and **Edit profile**.
+- On iPhone and iPad, on **New Profile**, tap the picture at the top and
+  choose a group from **Style**. To go back to initials, tap
+  **Use Initials**.
+- On Apple TV and in the [Mac app](/docs/native-macos), they're under
+  **Avatar** on **New Profile**.
+- On Android phones, tablets, and TVs, they're under **Avatar** when you add
+  or edit a profile.
 - On Roku, on **New Profile**, press OK on a group under **Avatar**, move down
-  to a picture, and press OK. Press OK again to go back to the initial.
+  to a picture, and press OK.
 
-To use your own image instead, choose it under **Custom upload** on the same
-web form. If the form says `Custom uploads are unavailable`, the server stores
+In the web app, you can upload your own image under **Custom upload**
+instead. If the form says `Custom uploads are unavailable`, the server stores
 artwork in S3 and has no
 [private bucket](/docs/s3-storage#public-and-private-storage) for uploads.
 
-A profile that had a picture from an earlier version of Silo now shows one of
-the farm animals, the same one on every device. Uploaded images stay as they
-are.
+Once your server is updated, a profile that had a picture from an earlier
+version of Silo shows one of the farm animals, the same one on every device.
+Uploaded images stay as they are.
 
 ### Forgotten PIN
 

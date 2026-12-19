@@ -181,5 +181,6 @@
   {"query": "how do I get silo on roku", "expect": ["docs/choose-an-app"]},
   {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]},
   {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]},
-  {"query": "change my profile icon", "expect": ["docs/profiles"]}
+  {"query": "change my profile icon", "expect": ["docs/profiles"]},
+  {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]}
 ]
