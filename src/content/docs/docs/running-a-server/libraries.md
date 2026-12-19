@@ -92,6 +92,8 @@ Set the type and title of a folder Silo can't classify on its own under **Ambigu
 
 **Remove Override** in the same dialog returns the folder to automatic detection.
 
+A movie you split off with **Detach as unmatched (identify later)** uses the NFO and images in its folder only while it's the only movie there. If another movie's files share the folder, for example after you split one of its versions off, it keeps its title and stays separate, but Silo stops updating it from the folder. See [After you detach a movie as unmatched](/docs/local-metadata#after-you-detach-a-movie-as-unmatched).
+
 ## Scan or refresh
 
 **Scan** finds new and changed files in the library folders. **Rescan Metadata** asks metadata providers again about items already in the library. Scan for a new file or an edited [NFO file](/docs/local-metadata); refresh for an updated description or poster from an online provider.
