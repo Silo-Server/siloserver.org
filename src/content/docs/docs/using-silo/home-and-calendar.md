@@ -154,9 +154,8 @@ your layout are only in the web app.
 ### iPhone, iPad, and Mac
 
 Choose **Customize Home** at the bottom of Home, or **Customize Rows** at the
-bottom of a library's **Recommended** tab. Your profile menu has the same
-choice, for example **Customize Movies**. **Settings > Interface > Home
-Screen** opens the editor too, with Home and each library at the top.
+bottom of a library's **Recommended** tab. In **Settings > Appearance**,
+**Home screen** opens the editor too, with Home and each library at the top.
 
 - Drag a row by its handle to move it. Select its eye to hide it.
 - Hidden rows collect under **Hidden Rows** at the bottom. Select it to open
@@ -179,7 +178,7 @@ Screen** opens the editor too, with Home and each library at the top.
 
 ### Apple TV
 
-Open **Settings > General** and choose **Customize Rows** next to **Home** or
+Open **Settings > Appearance** and, under **Home**, choose **Home screen** or
 one of your libraries.
 
 - Select a row to pick it up, press Up or Down to move it, then press Select
