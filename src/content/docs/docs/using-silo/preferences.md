@@ -53,10 +53,11 @@ title's original language, Silo plays the track the file marks as its
 default, or else the first track. A language you chose never falls back to
 the original language.
 
-When you pick an audio track while watching, Silo remembers it for that movie,
-or for the whole show, and prefers it over your **Spoken language** on later
-plays. To go back to your **Spoken language**, open **Audio** on the movie's
-or episode's page and choose **Auto**.
+When you pick an audio track, while watching or under **Audio** on a movie's
+or episode's page, Silo remembers it for that movie, or for the whole show, on
+every device that uses your profile. Later plays use it in place of your
+**Spoken language**. To go back to your **Spoken language**, open **Audio** on
+the movie's or episode's page and choose **Auto**.
 
 ### Use a different spoken language for one library
 
