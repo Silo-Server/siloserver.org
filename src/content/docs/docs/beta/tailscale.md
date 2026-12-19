@@ -70,8 +70,10 @@ public internet, use a [reverse proxy](/docs/reverse-proxy).
 
 The server also appears on the Tailscale **Machines** page.
 
-If you run proxy nodes, each one joins your tailnet as its own machine. A
-reusable auth key lets them join without approving each one.
+The plugin runs only on the main server, so devices that connect through it
+stream from the main server, not from proxy nodes. If the plugin added a proxy
+node to your tailnet on an earlier version, remove that machine on the
+Tailscale **Machines** page.
 
 ## Connect your devices
 
