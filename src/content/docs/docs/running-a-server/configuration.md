@@ -257,7 +257,7 @@ The account allowance covers all of the account's household profiles, sessions, 
 
 The limits also cover [Jellyfin-compatible apps](/docs/jellyfin-apps). A sign-in from one of these apps counts against the same sign-in limit as Silo's own apps and web, per client address, so switching apps doesn't reset the count. Browsing and playback in them count against the same per-address, account and server-wide limits, and images and artwork aren't limited.
 
-Some Jellyfin-compatible apps sign in again every few minutes, and a household's devices often share one address. So once an address has used up the sign-in limit, Silo still accepts a Jellyfin-compatible sign-in from a device that signed in to the same account with its password from that address in the last 30 days. Wrong passwords from that device still count toward [Failed sign-ins per name](#failed-sign-ins-per-name).
+Some Jellyfin-compatible apps sign in again every few minutes, and a household's devices often share one address. So the sign-in limit doesn't hold back a Jellyfin-compatible sign-in from a device that signed in to the same account with its password from the same address in the last 30 days. The other limits still apply, and wrong passwords from that device still count toward [Failed sign-ins per name](#failed-sign-ins-per-name).
 
 Per-address limits count a public IPv6 address by its /64 network, so every device on one IPv6 home connection shares a limit, as devices behind one IPv4 address do. Unique local and link-local IPv6 addresses, which come only from your local network, each count on their own.
 
