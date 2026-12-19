@@ -139,7 +139,7 @@ Existing alpha servers will update in two steps: first to a final bridge release
 What to expect:
 
 - Plan one maintenance window for the whole setup. Don't run alpha and 1.0 servers or nodes at the same time.
-- Proxy and transcode nodes no longer connect to PostgreSQL or Redis. Stop them first. Once the main server runs 1.0, [issue each node a key](/docs/transcode-nodes#issue-a-key-to-an-existing-node) and start it with `SILO_CORE_URL` and `SILO_NODE_KEY`. Until a node has its key, it's **Unhealthy** and gets no work.
+- Proxy and transcode nodes no longer connect to PostgreSQL or Redis. Stop them first. Once every API server runs 1.0, update the transcode nodes, then the proxy nodes, and [issue a key](/docs/transcode-nodes#issue-a-key-to-an-existing-node) to each node that doesn't have one. Until a node has its key, it's **Unhealthy** and gets no work.
 - Have the matching 1.0 app builds ready for your devices.
 - Playback, download, callback, and integration URLs created by the alpha server stop working. Create new ones from the 1.0 server and update external services such as autoscan and webhook senders. Don't edit old URLs by hand.
 - Health checks keep their addresses, `/api/v1/health` and `/api/v1/ready`.

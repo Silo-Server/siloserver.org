@@ -57,16 +57,6 @@ The node calls the main server at `SILO_CORE_URL` while it serves viewers, and t
 
 Local artwork on the main server isn't shared with other hosts automatically. For several hosts, consider [S3 artwork storage](/docs/s3-storage).
 
-### Issue a key to an existing node
-
-A node set up before nodes used keys has `DATABASE_URL` and `REDIS_URL` in its `.env` and no `SILO_NODE_KEY`. It stops working once the main server is updated, so update every node in the same window. Once the main server runs the new build, do this for each node:
-
-1. In **Admin > Playback > Nodes**, select **Issue key** under the node's address and copy the two lines under **Node settings** into its `.env`, as in step 8 of [Add the node](#add-the-node).
-2. Remove `DATABASE_URL` and `REDIS_URL`, and set `SECRET_KEY` to any value other than the main server's key.
-3. On the node's host, run `docker compose pull` and `docker compose up -d`.
-
-A proxy node's entry keeps its **URL**, **Public URL**, and **Group**, and viewers who were streaming through it start playback again once. Once every node runs with its key, turn [node access](/docs/docker#nodes-and-stop-timeouts) off again unless another API server uses it.
-
 ## Add the node
 
 Add the node in Silo, then start it.
@@ -206,10 +196,20 @@ After changing a node's driver or devices, use its re-probe button. Silo refuses
 
 To change a transcode node's encoder, select the pencil in the node's header, set **Hardware Acceleration** or **GPU Devices**, and select **Save**. New transcodes on the node use the change within about 30 seconds, and running sessions keep their old settings.
 
-To replace a transcode node's key, drain the node first, then select **Rotate key** under its address. The old key stops working at once, so streams still on the node fail, and the node takes no work until you put the new key in its `.env` as `SILO_NODE_KEY` and restart it. A proxy node's key is replaced the same way, without the drain: streams through it stop, viewers start playback again, and the proxy takes no work until it runs with the new key.
+To replace a transcode node's key, drain the node first, then select **Rotate key** under its address. The old key stops working at once, so streams still on the node fail, and the node takes no work until you put the new key in its `.env` as `SILO_NODE_KEY` and run `docker compose up -d` on its host. A proxy node's key is replaced the same way, without the drain: streams through it stop, viewers start playback again, and the proxy takes no work until it runs with the new key.
 
 To make a node re-read its configuration straight away, use force reload in the [admin API](/docs/api): `POST /api/v2/admin/nodes/{id}/force-reload` for one node, or `POST /api/v2/admin/nodes/force-reload` for every enabled node. There is no button for it. On a transcode node it also ends every live playback session.
 
 Update all nodes together with the main server when the release notes say so. The [1.0 update](/docs/updates#moving-from-alpha-to-10) is one of those: don't mix alpha and 1.0 nodes. Stop the proxy and transcode nodes first, and start them again only once the main server runs 1.0 and you've issued each node its key. For other updates, if you update one machine at a time, update the transcode nodes first, then the proxy nodes, then the main server. Some releases change how the main server and proxy nodes talk to other nodes, and a node that hasn't been updated yet can't answer the new requests.
 
 A transcode node on an older version than the main server can't send subtitles from inside a video file along with the converted video. Silo then converts that playback on the main server or an updated node instead. Only if **Routing** leaves no such machine does an older node convert it, and the apps then download the subtitle separately, which can take minutes on network storage.
+
+### Issue a key to an existing node
+
+A node set up before nodes used keys has `DATABASE_URL` and `REDIS_URL` in its `.env` and no `SILO_NODE_KEY`. It stops working once the main server is updated, so update everything in one window: every API server first, then every transcode node, then the proxy nodes. For each node that has no key yet:
+
+1. In **Admin > Playback > Nodes**, select **Issue key** under the node's address, then **Issue key** in the dialog. Copy the two lines under **Node settings** into the node's `.env`, as in step 8 of [Add the node](#add-the-node).
+2. Remove `DATABASE_URL` and `REDIS_URL`, and set `SECRET_KEY` to any value other than the main server's key.
+3. On the node's host, run `docker compose pull` and `docker compose up -d`.
+
+A proxy node's entry keeps its **URL**, **Public URL**, and **Group**, and viewers who were streaming through it start playback again once. Once every node runs with its key, turn [node access](/docs/docker#nodes-and-stop-timeouts) off unless another API server uses it: remove `ENABLE_NODE_ACCESS=true` from the main server's `.env`, comment out its two port lines again, and run `docker compose up -d`.
