@@ -337,7 +337,7 @@ The LXC's load average is correct only when lxcfs runs with load average support
 
 [Proxy and transcode nodes](/docs/transcode-nodes) run the same image. A node's host uses the repository's `docker-compose.yml` with `MODE`, `SILO_CORE_URL`, and `SILO_NODE_KEY` in its `.env`. The container then starts none of its bundled services. The node section of the repository's `.env.example` lists the values.
 
-Nodes don't connect to the main server's PostgreSQL or Redis. To let a second API server, or another Silo server that shares the database, reach the bundled PostgreSQL and Redis from another host, set these in the main server's `.env`, then uncomment the two node-access port lines in its `docker-compose.yml` and run `docker compose up -d`:
+Nodes don't connect to the main server's PostgreSQL or Redis. To let a Silo server on another host, such as a second API server, reach the bundled PostgreSQL and Redis, set these in the main server's `.env`, then uncomment the two node-access port lines in its `docker-compose.yml` and run `docker compose up -d`:
 
 ```dotenv
 ENABLE_NODE_ACCESS=true
