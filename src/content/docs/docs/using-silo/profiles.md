@@ -220,7 +220,8 @@ smart collection, newly matching titles are allowed after the next library
 scan, or otherwise within about an hour.
 
 An allowance lifts only the rating and advisory-age limits. Titles in a
-library the profile can't use stay hidden. The allowance pauses while the
+library the profile can't use stay hidden, and so do titles with a tag the
+profile [hides](#hide-titles-with-tags). The allowance pauses while the
 server administrator hides the collection from its **Collections** tab, or
 while your account can't use any of the collection's libraries.
 
