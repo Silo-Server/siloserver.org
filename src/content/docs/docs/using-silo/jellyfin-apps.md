@@ -152,6 +152,12 @@ Some things work differently from a Jellyfin server:
 - Subtitles that are pictures, such as PGS and VobSub tracks from Blu-ray
   and DVD rips, are drawn into the video when you turn them on, so Silo
   converts the video instead of playing the file as it is.
+- Searching for people doesn't give one alphabetical list, which keeps it
+  fast in large libraries. The app loads results a page at a time, and each
+  page is in alphabetical order on its own. If the app shows how many people
+  matched, that number can be lower than the real count until you reach the
+  last page. One or two letters match only at the start of the name or of a
+  word after a space: `an` finds Anna and Tom Anderson, but not Ryan.
 - Posters and backdrops load without signing in, as on a Jellyfin server.
   Anyone who has a title's ID can view its artwork, including titles your
   profile can't see. Titles, details, video, and subtitles still need a
