@@ -96,9 +96,9 @@ When the server uses [single sign-on](/docs/single-sign-on), open the person's n
 
 **Password sign-in** says whether the account can sign in with a Silo password. Connecting an OpenID Connect or LDAP provider turns it off unless the account is a break-glass account.
 
-Only the server owner can turn password sign-in back on for an admin account. If you're an admin and it's off for your own account, ask the owner to set a Silo password for you.
+To turn it back on for an enabled account, choose **Set a password** on the **Sign-in** tab or **Set password** where you'd usually see **Reset password** at the top of the page. Enter the **New password** and leave **Require change at next sign-in** on if the person should choose their own password. Choose **Set password**, then share the password with them.
 
-To turn it back on for an enabled account you manage, choose **Set a password** on the **Sign-in** tab or **Set password** where you'd usually see **Reset password** at the top of the page. Enter a password and choose **Set password**. Leave **Require change at next sign-in** on if the person should choose their own password.
+Only the server owner can turn password sign-in back on for an admin account. If you're an admin and it's off for your own account, ask the owner to set a Silo password for you.
 
 If **Allow password sign-in** is off for the server, only break-glass accounts can use a Silo password.
 
