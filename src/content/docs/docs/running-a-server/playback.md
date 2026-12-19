@@ -1,6 +1,6 @@
 ---
 slug: docs/playback
-keywords: ["hardware transcoding", "hardware acceleration", "GPU", "NVIDIA", "NVENC", "Intel Quick Sync", "QuickSync", "QSV", "VAAPI", "AMD", "4K", "HDR tone mapping", "FEL", "DV7"]
+keywords: ["hardware transcoding", "hardware acceleration", "GPU", "NVIDIA", "NVENC", "Intel Quick Sync", "QuickSync", "QSV", "VAAPI", "AMD", "4K", "HDR tone mapping", "FEL", "DV7", "encoder preset", "encoding speed"]
 questions: ["How do I make Silo use my graphics card?", "Why does Activity show SW instead of hardware?", "Why is my CPU maxed out when converting 4K?", "Why don't my chapters show preview pictures?", "Why is there no picture when I hover over a skip marker?", "Do I need transcoding on to play Dolby Vision profile 7 rips?"]
 title: Set up transcoding and chapter previews
 description: Give Silo access to a GPU and check whether it is used during playback.
@@ -74,6 +74,18 @@ Silo refuses a re-probe while the node is using its encoder: for playback, a pre
 
 After you fix a GPU, you don't need to re-probe: the node notices on its own within about 15 minutes. Re-probe to check it straight away. Then play something that needs conversion to test the whole path.
 
+## Choose a transcode preset
+
+**Transcode preset**, under **Transcoding** on **Admin > Playback > Settings** just below **Hardware acceleration**, sets whether Silo favors speed or picture quality when it converts video for streaming:
+
+- **Speed** favors faster conversion, so more streams fit on the same CPU or GPU, with a less detailed picture.
+- **Balanced**, the default, sits between the two.
+- **Quality** favors a more detailed picture, but each stream takes more CPU or GPU work.
+
+Try **Speed** if conversions can't keep up when several people watch at once, and **Quality** if your hardware has room to spare. The preset applies on the main server and on [transcode nodes](/docs/transcode-nodes). Converted [downloads](/docs/downloads#choose-a-quality) and HDR video that Silo [converts for an SDR screen](#convert-hdr-for-sdr-screens) use their own fixed settings, whatever the preset.
+
+After you save, Silo uses the new preset for each conversion it starts, without a restart. To try it on a video that's already playing, start the video again.
+
 ## Allow 4K and HEVC output
 
 Both settings are under **Transcoding** on **Admin > Playback > Settings**. On a new server, **Allow 4K transcoding** is on and **Allow HEVC encoding** is off. Each applies to streaming and to converted [downloads](/docs/downloads#choose-a-quality).
@@ -139,8 +151,17 @@ Turning the switch off stops Silo making new images for that library. Unlike see
 
 With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Silo can extract the images on the GPU. To make them on a [transcode node](/docs/transcode-nodes) instead, set **Generate chapter thumbnails on** under **Preview images** on **Admin > Playback > Settings**. Until an enabled, healthy transcode node is connected, that setting sits under **Advanced** and its node options are unavailable.
 
+### HDR chapter thumbnails
+
+Silo converts frames from HDR video to SDR for these images. Two settings under **Advanced** in **Preview images** on **Admin > Playback > Settings** control this. They also cover the card image Silo takes for an extra with no image file beside it, and the [poster it takes from a frame](/docs/local-metadata#if-a-movie-has-no-poster) of a movie with no poster.
+
+- **HDR handling** makes images from HDR files when set to **Generate when possible**, the default. To skip those files, choose **Skip HDR and Dolby Vision** and save. After you switch back, the skipped images appear within about six hours, or later when many are waiting.
+- **Software HDR tone mapping**, on by default, lets Silo convert on the CPU when the GPU can't. It's separate from the setting with the same name under **Transcoding**. With it off, Silo skips HDR files its GPU can't convert.
+
+With [**Hardware acceleration**](#choose-and-test-acceleration) set up, Intel and NVIDIA GPUs can convert HDR images using the FFmpeg in Silo's Docker image, and so can a [Mac transcode node](/docs/mac#convert-video-with-the-macs-hardware). AMD GPUs can't, and neither can FFmpeg from a Linux distribution.
+
 ### If previews don't appear
 
-Check that the file has chapters or skip markers and that **Generate chapter thumbnails** is on for its library. HDR files are skipped when **HDR handling** is set to **Skip HDR and Dolby Vision**. Without a GPU that can tone-map, HDR previews also need **Software HDR tone mapping**. Both settings are under **Advanced** in **Preview images** on **Admin > Playback > Settings**. **Software HDR tone mapping** is separate from the transcoding setting above and is on by default. If artwork can't be saved, check free space and permissions for local artwork storage, or the bucket credentials and endpoint for S3.
+Check that the file has chapters or skip markers and that **Generate chapter thumbnails** is on for its library. HDR files are skipped when **HDR handling** is set to **Skip HDR and Dolby Vision**, or when **Software HDR tone mapping** is off and the GPU can't [convert HDR](#hdr-chapter-thumbnails). If artwork can't be saved, check free space and permissions for local artwork storage, or the bucket credentials and endpoint for S3.
 
 Chapter menus and skip buttons work while previews are missing. Silo retries failed previews on its own, so a file that failed once can fill in later. To see why a file was skipped, filter **Admin > Logs > Server Log** by the `chapterthumbs` component.

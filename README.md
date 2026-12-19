@@ -13,7 +13,7 @@ bun run build    # → dist/
 bun run preview  # serves the built dist/
 ```
 
-Node 20+ also works; Bun is preferred for parity with the site's build tooling.
+Astro requires Node.js 22.23.4 or newer. CI uses Node.js 24 and Bun 1.4.5.
 
 ## Project layout
 
@@ -406,6 +406,6 @@ what's permitted — including referential use like "compatible with Silo."
 Only collaborators can open pull requests here. To suggest a docs change, open
 an issue with **Suggest a change** at the bottom of the docs page, as
 [Improve these docs](https://siloserver.org/docs/improve-the-docs) describes.
-Collaborators read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull
-request. Site-wide design, navigation, deployment, and product-claim changes
-should start as an issue.
+Website maintainers can submit fixes without a new issue. Coordinate design,
+navigation, deployment and product claims with the team. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for review and validation.

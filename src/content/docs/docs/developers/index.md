@@ -24,6 +24,7 @@ To connect an existing player instead, see
 | Approved community plugin catalog | [Silo-Community/silo-plugins](https://github.com/Silo-Community/silo-plugins) |
 | iPhone, iPad, and Apple TV apps | [silo-apple](https://github.com/Silo-Server/silo-apple) |
 | Android phone, tablet, and TV apps | [silo-android](https://github.com/Silo-Server/silo-android) |
+| Roku app | [silo-roku](https://github.com/Silo-Server/silo-roku) |
 | This website and manual | [siloserver.org](https://github.com/Silo-Server/siloserver.org) |
 
 Each repository's README and contribution guide has its build and test

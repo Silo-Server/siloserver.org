@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["298TA5KFL8.org.siloserver.silo"],
+        "components": [{ "/": "/join" }, { "/": "/pair" }]
+      }
+    ]
+  }
+}

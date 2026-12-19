@@ -17,7 +17,7 @@ async function invoke(options = {}) {
     repo: {full_name: 'contributor/fork', owner: {login: 'contributor'}} }, ...options.pr };
   const lookups = [];
   const written = [];
-  // Use the real client used by github-script v7. Stub transport, not method
+  // Use the real client used by github-script v9. Stub transport, not method
   // names: nonexistent Octokit methods must fail here just as they do in CI.
   const github = getOctokit('test-token');
   github.hook.wrap('request', async (_request, requestOptions) => {

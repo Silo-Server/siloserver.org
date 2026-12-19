@@ -24,6 +24,7 @@
   {"query": "NVIDIA gpu not being used", "expect": ["docs/playback"]},
   {"query": "intel hardware acceleration", "expect": ["docs/playback"]},
   {"query": "new files not showing up", "expect": ["docs/manage-libraries", "docs/autoscan"]},
+  {"query": "drive disconnected will my movies be deleted", "expect": ["docs/manage-libraries"]},
   {"query": "wrong movie poster", "expect": ["docs/metadata"]},
   {"query": "how should I name episodes", "expect": ["docs/media-folders"]},
   {"query": "Radarr tell Silo about new movies", "expect": ["docs/autoscan"]},
@@ -36,6 +37,7 @@
   {"query": "skip intro button is wrong", "expect": ["docs/markers"]},
   {"query": "ask for a movie that is missing", "expect": ["docs/requests"]},
   {"query": "delete a failed request", "expect": ["docs/requests"]},
+  {"query": "request only the missing seasons of a show", "expect": ["docs/requests"]},
   {"query": "limit how many people watch at once", "expect": ["docs/manage-access"]},
   {"query": "watch a film together remotely", "expect": ["docs/watch-together"]},
   {"query": "get alerted when new episodes arrive", "expect": ["docs/notification-inbox", "docs/notification-delivery"]},
@@ -150,7 +152,7 @@
   {"query": "colections", "expect": ["docs/collections", "docs/manage-collections"]},
   {"query": "how do i get it on the big tv", "expect": ["docs/tv-sign-in", "docs/choose-an-app"]},
   {"query": "there are no words at the bottom of the movie", "expect": ["docs/subtitles", "docs/missing-subtitles"], "knownMiss": "Paraphrase with no words in common with the expected page (\"words at the bottom\" for subtitles)"},
-  {"query": "stop the kids seeing grown up movies", "expect": ["docs/profiles", "docs/manage-access"], "knownMiss": "Paraphrase with no words in common with the expected page (\"grown up\" for ratings)"},
+  {"query": "stop the kids seeing grown up movies", "expect": ["docs/profiles", "docs/manage-access"]},
   {"query": "use my phone like a clicker for the tv", "expect": ["docs/tv-remote"]},
   {"query": "the show I was halfway through vanished from the front page", "expect": ["docs/watch-history"], "knownMiss": "Paraphrase with no words in common with the expected page (Continue Watching)"},
   {"query": "got an email link to join, what do I do", "expect": ["docs/connect-and-watch"]},
@@ -172,5 +174,12 @@
   {"query": "menus in spanish", "expect": ["docs/preferences"]},
   {"query": "help translate silo", "expect": ["docs/preferences"]},
   {"query": "how do I set up theme music", "expect": ["docs/media-folders"]},
-  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]}
+  {"query": "sports games show as season and episode numbers", "expect": ["docs/metadata"]},
+  {"query": "tell the admin a movie is broken", "expect": ["docs/issues"]},
+  {"query": "audio out of sync on one movie", "expect": ["docs/issues", "docs/playback-problems"]},
+  {"query": "reported problems queue", "expect": ["docs/manage-issues"]},
+  {"query": "how many tokens is silo using", "expect": ["docs/ai-services"]},
+  {"query": "how do I get silo on roku", "expect": ["docs/choose-an-app"]},
+  {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]},
+  {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]}
 ]

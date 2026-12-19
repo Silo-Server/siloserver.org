@@ -4,7 +4,7 @@ keywords: ["trickplay", "preview thumbnails", "scrubbing", "scrub bar", "seek ba
 questions: ["How do I see thumbnails when scrubbing through a video?", "Why don't I see a picture when I drag the progress bar?", "How do I turn on preview images for skipping ahead?", "Why are seek previews taking so long to finish?"]
 beta: true
 title: Timeline previews (Beta)
-description: Preview a position while seeking, in the web app and on Apple and Android devices.
+description: Preview a position while seeking, in the web app and on Apple, Android, and Roku devices.
 ---
 
 :::caution[Beta]
@@ -70,15 +70,17 @@ position.
 On an Android phone or tablet, drag the playback timeline. A still frame
 appears above the time while you drag.
 
-On Android TV, show the controls, move to the timeline, and hold left or
-right. The frame appears above the timeline while it moves. When the controls
-are hidden, holding left or right shows the frame above the seek speed.
+On Android TV and Roku, show the controls, move to the timeline, and hold left
+or right. The frame appears above the timeline while it moves. When the
+controls are hidden, holding left or right shows the frame above the seek
+speed.
 
 Without server previews, the web app shows the chapter image for that
 position, when it has one. The Apple apps cut frames from the video that is
 already playing, so a preview far from what the player has loaded may show
 only the time. The Android apps show only the time, as they do for downloaded
-videos played offline.
+videos played offline. Roku shows the time with `Previews aren't available for
+this title`.
 
 ## Chapter images
 

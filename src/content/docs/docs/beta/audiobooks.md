@@ -18,6 +18,7 @@ This feature is in Beta and may change or be removed in a future release.
 | Apple TV | Book details, playback, and chapters |
 | Android phone and tablet | Audio libraries, dedicated player, and download controls |
 | Android TV | Audiobook library tab and dedicated player; no offline library |
+| Roku | No audiobook support |
 | Mac | Web player |
 
 Open an audiobook library and select a book. The detail page shows the

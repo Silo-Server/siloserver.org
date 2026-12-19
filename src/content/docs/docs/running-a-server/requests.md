@@ -13,11 +13,13 @@ Requests let people ask for movies or series that your server doesn't have. Appr
 1. Open **Admin > Requests > Settings**.
 2. Turn on **Allow requests**.
 3. Under **Approval**, choose **An admin approves** to review each request, or **Approve automatically**.
-4. Set **Request limit** and **Limit window**. Declined and failed requests don't count toward the limit.
+4. Set **Request limit** and **Limit window**. Declined and failed requests don't count toward the limit. Admin accounts have no limit, but the approval rule still applies to them.
 5. Choose **Save**.
 6. Ask one user to submit a request, and look for it in **Admin > Requests > Queue**.
 
 These are server-wide defaults. An [access group](/docs/manage-access) can set its own approval rule and limit, and its members can't request at all if **Allow media requests** is off for the group. To change the approval rule or limit for one account, open **Admin > Users**, select the account, open **Access & limits**, and choose **Edit** in the **Requests** section. To stop just that account from requesting, set **Can request media** to **Custom** and choose **No**. When someone can't request a title, check the account's **Can request media**, its access group, and the request limit.
+
+To show requested titles on Home once they're available, [add a row](/docs/home-sections#add-a-row): **Your requests** or **Recently requested**.
 
 ## Review a request
 

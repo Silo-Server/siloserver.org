@@ -51,6 +51,7 @@ Open the card's menu and choose **Remove from Continue Watching** or
 - In the [native Mac app](/docs/native-macos), Control-click or right-click
   the card.
 - On Apple TV and Android TV, focus the card, then press and hold Select.
+- On Roku, focus the card and press the **\*** (Options) button.
 
 On a title you've started, the menu says **Remove from Continue Watching**.
 On the next episode of a show, it says **Remove from Next Up**, in the
@@ -63,8 +64,8 @@ back the next time you play it. Your resume point and watched status stay as
 they are, and the change applies to your profile on every device.
 
 In the web app, a message confirms the removal. Select **Undo** in it to put
-the title back. The Apple and Android apps don't have an undo, so play the
-title again to bring it back.
+the title back. The Apple, Android, and Roku apps don't have an undo, so play
+the title again to bring it back.
 
 ## Automatic watched status
 

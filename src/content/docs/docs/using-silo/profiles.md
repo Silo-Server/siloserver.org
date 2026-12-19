@@ -1,7 +1,7 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "block a specific movie"]
-questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "How do I hide one show from my kid's profile?"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "rating exception", "block a specific movie"]
+questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "Can my kid watch one collection above their age limit?", "How do I hide one show from my kid's profile?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
 ---
@@ -58,18 +58,18 @@ settings. You can't delete the primary profile or the profile you're using.
    [Set parental controls](#set-parental-controls).
 5. Select **Save profile**.
 
-### On iPhone, iPad, and Apple TV
+### On iPhone, iPad, Apple TV, and Roku
 
-1. On **Who's watching?**, select **Add**. If the primary profile has a PIN,
-   enter it.
+1. On **Who's watching?**, select **Add** (then **Add a profile** on Roku). If
+   the primary profile has a PIN, enter it.
 2. On **New Profile**, enter a name and, if you want one, a PIN under
    **PIN (optional)**.
 3. For a child, turn on **Child Profile**. Choose a **Maximum content rating**
    and, if you like, turn on **Restrict libraries** and pick the libraries.
 4. Select **Create Profile**.
 
-The Apple apps can't edit or delete a profile or change its PIN afterwards.
-Use the web app for that.
+The Apple and Roku apps can't edit or delete a profile or change its PIN
+afterwards. Use the web app for that.
 
 ### On Android phones, tablets, and TVs
 
@@ -102,10 +102,10 @@ watch history and preferences.
 
 ## Set parental controls
 
-The web app has every parental control. The Apple apps can set a content
-rating and library limit when creating a child profile. The Android apps can
-set them on any profile, when creating or editing it, except a library limit
-on the primary profile.
+The web app has every parental control. The Apple and Roku apps can set a
+content rating and library limit when creating a child profile. The Android
+apps can set them on any profile, when creating or editing it, except a library
+limit on the primary profile.
 
 In the web app, from the primary profile, open **Settings > Profiles** and
 select **Edit** on the profile you want to restrict. The web app calls it a
@@ -197,6 +197,37 @@ on either one alone.
 Both settings only change what's displayed; the profile's age limit applies
 either way.
 
+### Allow a server collection above a profile's limit
+
+To let a profile watch the movies and series in a collection your server
+administrator made, even ones above its rating or advisory-age limit, allow
+that collection for the profile. In the web app, from the primary profile:
+
+1. Open **Collections**, or a library's **Collections** tab. Point to the
+   collection's poster and select the ⋯ button that appears in its corner. On
+   the collection's own page, open **More actions** instead.
+2. Choose **Allow for…**. It appears only when another profile on the account
+   has a rating or advisory-age limit.
+3. Tick each profile that should see the collection, or untick one to stop
+   allowing it. Each change saves right away.
+
+Each ticked profile then sees the collection's titles in search and on its
+library pages, not only in the collection. Titles added to the collection
+later are allowed too, and titles removed from it stop being allowed. In a
+smart collection, newly matching titles are allowed after the next library
+scan, or otherwise within about an hour.
+
+An allowance lifts only the rating and advisory-age limits. Titles in a
+library the profile can't use stay hidden. The allowance pauses while the
+server administrator hides the collection from its **Collections** tab, or
+while your account can't use any of the collection's libraries.
+
+To see or remove allowances, select **Edit** on the profile in
+**Settings > Profiles**. **Allowed collections**, under **Allowed titles**,
+lists each server collection with its title count, and says
+`Paused: this server collection is hidden` while its allowance is paused.
+Select the X beside a collection to stop allowing it.
+
 ### Keep a child in their profile on a shared device
 
 A PIN stops someone from switching into a profile, but a device that opens a
@@ -204,8 +235,8 @@ profile automatically reopens it without asking for the PIN. Phones, tablets,
 and the web app do that by default. A TV does it once someone chooses to
 remember a profile there.
 
-- In the Apple and Android apps, set **Profile Selection** to **Every Time**
-  (see below) so the device shows **Who's watching?** each time.
+- In the Apple, Android, and Roku apps, set **Profile Selection** to **Every
+  Time** (see below) so the device shows **Who's watching?** each time.
 - In the web app, set **Profile at launch** to **Ask who's watching** (see
   below) so each new tab or window shows **Who's watching?**.
 - On other devices, switch to the child's profile or sign out before you hand
@@ -213,10 +244,10 @@ remember a profile there.
 
 ## Choose what happens when Silo opens
 
-### On Apple and Android devices
+### On Apple, Android, and Roku devices
 
-In the Apple apps and on Android TV, open
-**Settings > General > Profile Selection**. On Apple TV it's under
+In the Apple apps, on Android TV, and on Roku, open
+**Settings > General > Profile Selection**. On Apple TV and Roku it's under
 **PROFILE AT LAUNCH**, and on Android TV under **Profile at Launch**. On an
 Android phone or tablet, open **Settings** and select **Profile Selection**
 under **Preferences**.
@@ -230,12 +261,12 @@ under **Preferences**.
 When **Who's watching?** appears this way, a profile with a PIN needs it
 again. The setting applies only to that device.
 
-A new Apple TV or Android TV starts at **Every Time**. After you choose the
-first profile on it, the TV asks once whether to open that profile
+A new Apple TV, Android TV, or Roku starts at **Every Time**. After you choose
+the first profile on it, the TV asks once whether to open that profile
 automatically. **Remember** sets **Profile Selection** to **Automatic**, and
 **Ask Every Time** keeps it at **Every Time**. Pressing Menu on Apple TV or
-Back on Android TV does the same as **Ask Every Time**. You can change it in
-Settings later. A TV that already opened a profile automatically with an
+Back on Android TV and Roku does the same as **Ask Every Time**. You can change
+it in Settings later. A TV that already opened a profile automatically with an
 earlier version of Silo keeps doing so.
 
 ### In the web app

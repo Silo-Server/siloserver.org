@@ -127,6 +127,10 @@ inside the video file and `.sub` files can only use the delay. See
 
 ## What to include in a report
 
+If only one title is affected, [report an issue](/docs/issues) from the web
+player, so the server's administrators get the playback details with it. To
+report a problem to the Silo developers, include:
+
 - The title and the version you chose.
 - The app, app version, and device model, and the server version.
 - The audio and subtitle tracks you chose, and the quality setting.

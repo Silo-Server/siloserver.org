@@ -220,15 +220,15 @@ These `.env` values adjust automatic tuning:
 | Variable | Default | What it sets |
 | --- | --- | --- |
 | `POSTGRES_TUNE_PROFILE` | `oltp` | Tuning profile. `oltp` is the only one. |
-| `POSTGRES_TUNE_MEMORY` | `auto` | Memory to tune for, such as `8GB`. A quarter of it goes to PostgreSQL's `shared_buffers`, at most 2GB with `auto`. Set a size to give it more: Silo uses it as it is, so `32GB` gives 8GB. |
-| `POSTGRES_TUNE_MEMORY_BUDGET_PERCENT` | `75`, or `50` for the bundled PostgreSQL | Share of detected memory given to PostgreSQL |
-| `POSTGRES_TUNE_CPUS` | `auto` | CPU count used for worker settings. With `auto`, Silo counts at most 16 of the CPUs it detects. Silo uses a number you set as it is, even above 16. |
+| `POSTGRES_TUNE_MEMORY` | `auto` | Memory to tune for, such as `8GB`. A quarter of it goes to PostgreSQL's `shared_buffers`. With `auto`, Silo caps `shared_buffers` at 512MB and `work_mem` at 16MB. A size you set lifts those caps, so `32GB` gives `shared_buffers` 8GB. |
+| `POSTGRES_TUNE_MEMORY_BUDGET_PERCENT` | `50`, or `25` for the bundled PostgreSQL | Share of detected memory given to PostgreSQL |
+| `POSTGRES_TUNE_CPUS` | `auto` | CPU count used for worker settings. With `auto`, Silo counts the CPUs its container may use, at most 8. Silo uses a number you set as it is, even above 8. |
 | `POSTGRES_TUNE_STORAGE` | `ssd` | `hdd`, `ssd`, `san`, or `nvme` |
 | `POSTGRES_TUNE_DB_SIZE` | `auto` | Database size compared with memory: `less_ram`, `mid_ram`, or `greater_ram` |
 | `POSTGRES_TUNE_CONNECTIONS` | `100` | PostgreSQL's `max_connections` |
 | `POSTGRES_SHM_SIZE` | `8gb` | `/dev/shm` size of the `postgres` container with separate containers |
 
-With `POSTGRES_TUNE_MEMORY=auto`, Silo uses the container's memory limit if it has one, and the host's memory otherwise. The default budget leaves 25% of it for Silo, Redis, plugins, transcodes, and the operating system. The bundled PostgreSQL shares its container with Silo, so it gets 50% instead. If Silo runs in a container with no memory limit and can only see a figure above 128 GB, it skips tuning and logs `postgres auto-tuning disabled`. Set `POSTGRES_TUNE_MEMORY`, or mount `/proc/meminfo:/host/proc/meminfo:ro` on the `silo` service as the repository's Compose files do.
+With `POSTGRES_TUNE_MEMORY=auto`, Silo uses the container's memory limit if it has one, and the host's memory otherwise. By default, Silo tunes PostgreSQL for half of it, leaving the rest for Silo, Redis, plugins, transcodes, and the operating system. The bundled PostgreSQL shares its container with Silo, so Silo tunes it for a quarter. If Silo runs in a container with no memory limit and can only see a figure above 128 GB, it skips tuning and logs `postgres auto-tuning disabled`. Set `POSTGRES_TUNE_MEMORY`, or mount `/proc/meminfo:/host/proc/meminfo:ro` on the `silo` service as the repository's Compose files do.
 
 The main server and each proxy node open their own pool of up to **Maximum Postgres connections**, set under **Database** in **Admin > Server > General** (`20` by default). Transcode nodes don't connect to PostgreSQL. Silo raises `POSTGRES_TUNE_CONNECTIONS` to cover its own pool, but it doesn't count proxy nodes. With proxy nodes, set it to at least that number times the number of main servers and proxy nodes, plus a few for admin sessions.
 
@@ -295,6 +295,22 @@ The tuning covers the web app and API port, the Jellyfin and Audiobookshelf port
 BBR helps most on links that lose packets. On a busy shared connection it doesn't always share well with other downloads. Behind a router with large buffers it can get less than its share. Behind one that limits speed by dropping packets, it can leave little for other downloads. If that's a problem on your connection, set `SILO_NET_TCP_CONGESTION=off`.
 
 Silo can tune only connections that end at Silo. Behind a [reverse proxy](/docs/reverse-proxy), [network access](/docs/tailscale), rootless Docker or Podman, or Docker Desktop, the viewer's connection ends before Silo, so the tuning covers only the last hop to Silo. The viewer's own device can also limit their speed. To see what Silo applied, see [If remote playback is slow](/docs/server-health#if-remote-playback-is-slow).
+
+## Direct connection settings
+
+These set the UDP port for direct connections and how Silo and devices send over them. Silo uses them only after an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**. Set them in `.env`, then recreate the container with `docker compose up -d`. Silo reads them only when it starts.
+
+| Variable | Default | Values |
+| --- | --- | --- |
+| `SILO_NET_DIRECT_UDP_PORT` | `8094` | A port from `1` to `65535`. The Compose files publish the same port on the host; see [Direct connection port](/docs/docker#direct-connection-port). |
+| `SILO_NET_DIRECT_GSO` | `on` | `on` lets Silo hand the kernel several UDP packets at once, which uses less CPU. `off` sends them one at a time. |
+| `SILO_NET_DIRECT_BBR_LOSS` | `both` | Which of BBR congestion control's two adjustments for lost packets to use: `both`, one of them with `no_lower` or `loss_thresh`, or neither with `off`. BBR stays on with `off`. |
+| `SILO_NET_DIRECT_RECEIVE_WINDOW` | `128` | The largest receive window, in MiB, that Silo tells devices to use on a stream, from `4` to `128`. It doesn't change download or playback speed. |
+| `SILO_NET_DIRECT_ACK_DECIMATION` | `on` | `on` asks devices to send fewer acknowledgments for the data they receive. `off` asks for the standard rate. Silo keeps it off on its own side. |
+
+An invalid `SILO_NET_DIRECT_UDP_PORT` keeps direct connections off. With the Compose files, a value that isn't a port, such as `abc` or `70000`, stops `docker compose up` with `invalid containerPort` before Silo starts. Any other value for `SILO_NET_DIRECT_GSO`, `SILO_NET_DIRECT_BBR_LOSS`, or `SILO_NET_DIRECT_ACK_DECIMATION` turns that setting off. A receive window outside its range uses the nearest limit, and one that isn't a whole number keeps the default. In each case Silo logs a `tuning knob: value adjusted` warning that names the variable.
+
+With direct connections on, open **Host tuning and listeners** under **Direct connections** to see the value Silo uses for each of these and the `SILO_NET_TCP_*` settings.
 
 ## Logging
 

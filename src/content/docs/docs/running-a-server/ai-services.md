@@ -1,7 +1,7 @@
 ---
 slug: docs/ai-services
-keywords: ["LLM", "AI subtitles", "auto-generate subtitles", "captions from audio", "machine translation", "GPT", "translation cost"]
-questions: ["Can Silo translate subtitles into another language?", "How do I make subtitles for a video that has none?", "Can I use my ChatGPT subscription instead of an API key?", "Why does translation say usage is paused?"]
+keywords: ["LLM", "AI subtitles", "auto-generate subtitles", "captions from audio", "machine translation", "GPT", "translation cost", "token usage"]
+questions: ["Can Silo translate subtitles into another language?", "How do I make subtitles for a video that has none?", "Can I use my ChatGPT subscription instead of an API key?", "Why does translation say usage is paused?", "How many tokens has Silo used?"]
 title: Configure AI services
 description: Connect AI providers or a ChatGPT plan, choose a model and reasoning level, set limits, and test one subtitle or description job.
 ---
@@ -58,7 +58,7 @@ When an account reaches its plan's usage limit, Silo pauses translation and show
 
 ## Choose a model and reasoning level
 
-Translation is a short task repeated many times: by default Silo sends a film's subtitles 40 lines at a time, so a feature film takes about 30 requests. A fast, low-cost model usually handles it well, and a larger model mostly adds time and cost. After you translate your first full film, check its cost on your provider's usage page before translating a library.
+Translation is a short task repeated many times: by default Silo sends a film's subtitles 40 lines at a time, so a feature film takes about 30 requests. A fast, low-cost model usually handles it well, and a larger model mostly adds time and cost. After you translate your first full film, check its cost on your provider's usage page before translating a library. [**AI usage**](#check-ai-usage) shows how many tokens it took.
 
 Before you rely on a model, translate a few items into each language your viewers use and read them. Weaker models can drift into a closely related language, such as Danish in a Norwegian translation, or leave names in the Latin alphabet inside Arabic or Chinese text.
 
@@ -79,6 +79,20 @@ Keep the default batch and audio-request sizes unless the provider reports a req
 Generated subtitle tracks are saved on the server, and anyone who can play the item can select them. Manage saved files under [Subtitle Files](/docs/subtitle-providers#inspect-saved-tracks).
 
 When anyone asks again to translate the same subtitle track into the same language with the same model, Silo reuses the saved translation and doesn't send the request to the provider. To translate it again, delete the AI track under **Admin > Libraries > Subtitle Files** first. After the subtitle file is edited, or a video with built-in subtitles is replaced, the next request makes a new translation. Creating subtitles from audio always runs again.
+
+### Check AI usage
+
+To see how much Silo uses your providers, open **Admin > Insights** in the web app, choose the **AI usage** tab, and pick a time range. Cards at the top give the period's **Total tokens**, **Requests**, **Audio transcribed**, and **Most used model**, as the providers reported them. Below them:
+
+- **Tokens per day** charts the period. With **Total** selected, split the chart **By model** or **By feature**. **Input** and **Output** show just those tokens.
+- The **By model** table lists each model with its provider. A ChatGPT plan shows as **ChatGPT**, and a provider you've since removed shows as **Removed provider**.
+- The **By feature** table shows what Silo was doing, such as **Subtitle translation** or **Subtitle transcription**. **Metadata translation** covers descriptions and taglines, and **Recommendations & search** covers [embeddings](/docs/recommendations).
+
+**Audio transcribed** shows how much audio your speech-to-text provider reported handling. A speech model that reports no tokens shows that audio length in the tables instead. The tab doesn't show prices; compare the counts with your provider's pricing.
+
+A job Silo had to retry can count more than once: a reply Silo couldn't use still counts when the provider reported usage for it. Requests the provider refused don't count, and neither do **Test text model** and the other connection tests.
+
+Usage is kept per UTC day for the whole server, so this tab has no library, account, or timezone filter. Silo counts usage from the day your server first ran a version with this tab, and earlier requests weren't recorded. If the time range starts before that, a notice at the top gives the first day counted.
 
 ## A test or job fails
 

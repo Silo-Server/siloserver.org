@@ -45,6 +45,16 @@ export const apps: AppEntry[] = [
     note: "No Google Play? Use the Downloader app with code 2988950 for phones and tablets, or 6033910 for Android TV.",
   },
   {
+    id: "roku",
+    devices: "Roku TV · Streaming players",
+    name: "Silo for Roku",
+    status: "On the Roku Channel Store",
+    body: "Search for Silo in the Streaming Store on your Roku, or add it to your Roku account from a browser. Needs Roku OS 15.1 or later.",
+    links: [{ label: "Roku Channel Store", href: "https://channelstore.roku.com/details/3870f32c3519de21064dfb40bd9c5e4d:290595e8fc2f8a2e115eb24059e53eee/silo-media-player", primary: true }],
+    note: "Want to test the latest before release? Tester builds can be sideloaded in Developer Mode.",
+    noteLink: { label: "Tester builds on GitHub", href: "https://github.com/Silo-Server/silo-roku/releases/tag/beta-latest" },
+  },
+  {
     id: "web",
     devices: "Any computer",
     name: "Silo on the web",

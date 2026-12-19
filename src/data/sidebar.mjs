@@ -30,6 +30,7 @@ export const sidebar = [
         "docs/missing-subtitles",
         "docs/tv-remote",
         "docs/downloads",
+        "docs/issues",
       ]),
       group("Your account and preferences", [
         "docs/accounts",
@@ -85,6 +86,7 @@ export const sidebar = [
       group("Automations and integrations", [
         "docs/api-keys",
         "docs/manage-requests",
+        "docs/manage-issues",
         "docs/notification-delivery",
         "docs/import-household-watch-history",
       ]),

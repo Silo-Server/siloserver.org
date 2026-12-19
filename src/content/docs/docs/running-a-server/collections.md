@@ -1,7 +1,7 @@
 ---
 slug: docs/manage-collections
 keywords: ["box set", "boxset", "dynamic collection", "auto-updating list", "holiday movies", "group movies together", "genre collections"]
-questions: ["How do I make a holiday movie shelf for everyone?", "Can I follow an MDBList list in my library?", "Why does my synced list show fewer movies than the original?", "Why can't one profile see a collection?", "Why is a collection's poster a grid of other posters?"]
+questions: ["How do I make a holiday movie shelf for everyone?", "Can I follow an MDBList list in my library?", "Why does my synced list show fewer movies than the original?", "Why can't one profile see a collection?", "Why is a collection's poster a grid of other posters?", "How do I keep an MDBList list's custom order?"]
 title: Create server collections
 description: Build a server collection by hand, from rules, or from a list, arrange shelves, and add starter packs.
 ---
@@ -34,6 +34,15 @@ A synced list reads a published list again on a schedule. Under **The list it fo
 - **TMDB chart**: trending, popular, top rated, now playing, upcoming, airing today, or on the air, for movies, TV shows, or both. These work without setup, because Silo includes a TMDB key.
 - **TMDB list**: paste a public TMDB list's link, such as `https://www.themoviedb.org/list/310-my-movie-list`. TMDB has no list search, so find the list on themoviedb.org first.
 
+For an MDBList list, choose under **MDBList order** which order its titles come in:
+
+- **MDBList ranking**, the default: the order MDBList ranks the list in. Keep it for lists nobody reordered.
+- **Custom order**: the order the list's owner set by hand with Custom Order on the list's MDBList page. Pasting a link with `?sort=usort` selects it.
+
+A private list, which Silo reads with your MDBList API key, always comes in MDBList ranking, even with **Custom order** chosen. Starter packs add their MDBList lists in MDBList ranking, which you can change in each list's editor.
+
+The collection shows titles in the chosen order while its **Order** is **List order**. With **Max titles** set, that order also decides which titles the collection keeps.
+
 Choose under **Sync** how often Silo reads the list again, from **Every hour** to monthly, or **No automatic sync** to sync only when you ask. **Custom schedule…** takes a cron schedule in server time.
 
 The list syncs for the first time when you create it. The collection shows only titles that are already in your library, so a list of 100 trending movies may show far fewer. To sync again, open **More actions** in the editor and choose **Sync now**. Save your changes first, because a sync runs the saved list.
@@ -45,6 +54,8 @@ Genre shelves and TMDB franchise collections come from [starter packs](#add-a-st
 **Admin > Libraries > Collections** opens on **List**, which shows every collection. Choose a library at the top, search, or filter by **Type**. A row's switch shows or hides the collection on its libraries' **Collections** tabs. Select a row to edit the collection, or open its action menu to **Sync now**, add it to Home or a library page, or delete it.
 
 To change several at once, open **More**, choose **Select collections**, and tick up to 100. The bar at the bottom syncs the selected lists, or has **Show on tabs**, **Hide from tabs**, and **Delete…**. Syncing skips manual and smart collections.
+
+To let a limited profile on your own account watch a collection's titles above its rating or advisory-age limit, choose **Allow for…** from the collection's action menu. It appears when **Show on the Collections tab** is on, you are using your primary profile, and another profile on your account has a limit. See [Allow a server collection above a profile's limit](/docs/profiles#allow-a-server-collection-above-a-profiles-limit). The primary profiles of other accounts can do the same for their own profiles from **Collections**. Hiding a collection from its tabs pauses every allowance for it until you show it again.
 
 ## Arrange shelves
 

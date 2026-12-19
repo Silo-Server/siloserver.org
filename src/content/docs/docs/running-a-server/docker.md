@@ -1,6 +1,6 @@
 ---
 slug: docs/docker
-keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag"]
+keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag", "port is already allocated", "address already in use"]
 questions: ["How do I keep Silo on one version instead of latest?", "How do I change the port if it's already taken?", "Why don't the apps find my server automatically?", "Why won't the container start after a Postgres upgrade?", "Why does part of an actor's name miss their movies in search?"]
 title: Docker deployment reference
 description: Understand Silo's image, ports, mounts, and optional search service, and other ways to run it.
@@ -138,7 +138,7 @@ Silo then starts directly as that account, without the image's setup steps that 
 
 ## Ports
 
-Change a host port in `.env` when it conflicts with another service. The container ports stay fixed.
+Change a host port in `.env` when it conflicts with another service. The container ports stay fixed, except for `SILO_NET_DIRECT_UDP_PORT`, which sets both.
 
 | Variable | Default | Serves |
 | --- | --- | --- |
@@ -147,12 +147,21 @@ Change a host port in `.env` when it conflicts with another service. The contain
 | `ABS_PORT` | 13378 | Audiobookshelf-compatible apps (Beta) |
 | `POSTGRES_PORT` | 5432 | PostgreSQL, published only for [nodes](#nodes-and-stop-timeouts), or on the host's loopback address with separate containers |
 | `REDIS_PORT` | 6379 | Redis, published the same way |
+| `SILO_NET_DIRECT_UDP_PORT` | 8094 | [Direct connections](#direct-connection-port), over UDP |
 
-The three Silo ports listen on every host interface. `PORT` answers HTTPS as well as plain HTTP. Its certificate is self-signed, so browsers don't trust it, but the Silo apps check that it belongs to your server before they [connect directly at home](#discovery-on-the-local-network). The Jellyfin and Audiobookshelf ports use plain HTTP only, and their listeners are on from the first start. If you don't use those apps, turn off **Allow Jellyfin apps to connect** and **Allow Audiobookshelf apps to connect** in **Admin > Integrations > Compatibility**. See [third-party access](/docs/third-party-access). Before allowing access from outside your network, put Silo behind [HTTPS](/docs/reverse-proxy).
+`PORT`, `JF_PORT`, and `ABS_PORT` listen on every host interface. `PORT` answers HTTPS as well as plain HTTP. Its certificate is self-signed, so browsers don't trust it, but the Silo apps check that it belongs to your server before they [connect directly at home](#discovery-on-the-local-network). The Jellyfin and Audiobookshelf ports use plain HTTP only, and their listeners are on from the first start. If you don't use those apps, turn off **Allow Jellyfin apps to connect** and **Allow Audiobookshelf apps to connect** in **Admin > Integrations > Compatibility**. See [third-party access](/docs/third-party-access). Before allowing access from outside your network, put Silo behind [HTTPS](/docs/reverse-proxy).
 
 `PORT`, `JF_PORT`, and `ABS_PORT` also set the ports Silo itself listens on: `8080`, `8096`, and `13378` when they're unset. The Compose files set them to those values on the `silo` service, and inside the container those values take precedence over `.env`. If you pass `.env` to the container another way, such as with `docker run --env-file .env`, the variables are the container side of each published port, for example `-p 13380:13380` for `ABS_PORT=13380`.
 
 If you've changed `ABS_PORT`, check that the `silo` service in your `docker-compose.yml` sets `ABS_PORT: "13378"` under `environment`, below `JF_PORT: "8096"`. Older copies of the file don't. Without that line, Silo listens on your `ABS_PORT` inside the container, where the published port doesn't reach it, so Audiobookshelf apps can't connect. Add the line to the `silo` service.
+
+### Direct connection port
+
+The current Compose files publish UDP port `8094` for direct connections. Nothing listens on it until an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**.
+
+If another service on the host already uses UDP port `8094`, the container doesn't start. Set `SILO_NET_DIRECT_UDP_PORT` to a free port in `.env`. Silo tells devices the port it listens on, so the Compose files publish the same number on the host and in the container, and this one variable sets both.
+
+With `docker run`, publish the same number on both sides, for example `-p 8094:8094/udp`. For another port, pass the variable too: `-e SILO_NET_DIRECT_UDP_PORT=8095 -p 8095:8095/udp`. The other direct connection settings are in [Direct connection settings](/docs/configuration#direct-connection-settings).
 
 ## Discovery on the local network
 
@@ -248,7 +257,9 @@ Search uses PostgreSQL unless you switch it. To use the Meilisearch in the conta
 
 While it's on, the fields it fills in on **Admin > Server > Search** are greyed out, with a note such as **Set by SILO_SEARCH_PROVIDER in the server's environment.** To turn it off, remove the line or set it to `false`, and recreate the container. Search goes back to PostgreSQL on that start. From the start after that, you can choose the engine on that page again.
 
-Silo limits the memory the bundled Meilisearch uses for indexing to a quarter of the container's memory limit, or of the host's memory if the container has no limit, and to at least 512 MiB. If Silo can't detect the memory, it logs a warning and Meilisearch uses its own default of two thirds. To set a different limit, add `MEILI_MAX_INDEXING_MEMORY` to `.env` in bytes or as a size such as `4Gb`, then recreate the container. Meilisearch's [configuration reference](https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference) describes the value.
+The bundled Meilisearch indexes with up to 512 MiB of memory. With less than 4 GiB in the container, or on the host if the container has no limit, it gets an eighth of that, but at least 256 MiB. If Silo can't detect the memory, it logs a warning and uses 512 MiB. Meilisearch indexes with two threads, or one on a single-CPU host, and uses at most four CPUs, so rebuilding the index doesn't take over the server.
+
+To change these, add `MEILI_MAX_INDEXING_MEMORY` to `.env` in bytes or as a size such as `1Gb`, or `MEILI_MAX_INDEXING_THREADS` as a number, then recreate the container. Set more than four threads to let Meilisearch use all of the container's CPUs. Meilisearch's [configuration reference](https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference) describes both values.
 
 Meilisearch can't open data written by a different version. If it doesn't start after an update moves it to a new version, set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty `config/meilisearch/data` and let Silo rebuild the index.
 
@@ -271,6 +282,8 @@ With [separate containers](#run-the-services-in-separate-containers):
 5. Silo builds the search index in the background and tries again on its own if a build fails. Test a known title once it finishes.
 
 Starting the container alone does not switch Silo's search engine. Port 7700 is published on the host's loopback address; keep it off the public internet. The file pins the Meilisearch version. To upgrade, change `MEILISEARCH_IMAGE` and set `MEILI_UPGRADE_DB=true` in `.env` for one start, then remove it. You can also empty the `meilisearch` directory and let Silo rebuild the index.
+
+The Compose file gives Meilisearch 512 MiB of indexing memory and two indexing threads. To change them, set `MEILI_MAX_INDEXING_MEMORY` or `MEILI_MAX_INDEXING_THREADS` in `.env` and run `docker compose --profile search up -d`. If your copy of the file has no such lines under `meilisearch`, copy them from the [current file](https://github.com/Silo-Server/silo-server/blob/main/docker-compose.advanced.yml) first.
 
 ### Check search
 

@@ -1,7 +1,7 @@
 ---
 slug: docs/s3-storage
-keywords: ["object storage", "cloud storage", "image cache", "poster cache", "presigned URLs", "migrate artwork", "metadata images", "bucket permissions"]
-questions: ["Can my movie files live in an S3 bucket?", "Where are posters saved on my server?", "How do I move artwork to Cloudflare R2 or a new disk?", "What does private storage identity mismatch mean?", "Why did Silo stop saving posters when my disk got full?"]
+keywords: ["object storage", "cloud storage", "image cache", "poster cache", "presigned URLs", "migrate artwork", "metadata images", "bucket permissions", "Cache-Control"]
+questions: ["Can my movie files live in an S3 bucket?", "Where are posters saved on my server?", "How do I move artwork to Cloudflare R2 or a new disk?", "What does private storage identity mismatch mean?", "Why did Silo stop saving posters when my disk got full?", "Which Silo images can my CDN cache?"]
 title: Storage, artwork, and capacity
 description: Choose local or S3 artwork storage, change it later, and know which data must persist.
 ---
@@ -18,7 +18,7 @@ Before the first library scan, open **Admin > Server > Storage** and set **Backe
 
 Save and follow the restart notice. For a single host, local disk is enough. You can also set storage from the [server's environment](/docs/configuration#storage-from-the-environment).
 
-**Save provider artwork to storage**, in the same group, is on by default. It copies posters and backdrops into artwork storage, on local disk or in S3, including [images you keep beside your media files](/docs/local-metadata#add-artwork). When it's off, clients load artwork straight from the providers and Silo ignores local images. Artwork saved earlier switches back to the providers' images, except on titles whose artwork you chose in **Edit Metadata**. A title with only local artwork keeps it until a refresh finds a provider image.
+**Save provider artwork to storage**, in the same group, is on by default. It copies posters and backdrops into artwork storage, on local disk or in S3, including [images you keep beside your media files](/docs/local-metadata#add-artwork). When it's off, clients load artwork straight from the providers and Silo ignores local images. Artwork saved earlier switches back to the providers' images, except images locked in **Edit Metadata**. [Choosing an image](/docs/metadata#choose-artwork) there locks it. A title with only local artwork keeps it until a refresh finds a provider image.
 
 Silo records the location the first time it stores a file. From then on, a change goes through a [storage transition](#change-storage-later).
 
@@ -31,6 +31,15 @@ Silo records the location the first time it stores a file. From then on, a chang
 **Admin > Server > Storage** shows **Public storage** and **Private storage** when **Backend** is **S3** or **Automatic**. With **Local disk** it hides them, and shows **Private storage** only if a private bucket is already saved. To add a private bucket to a local-disk install, set **Backend** to **Automatic**. Without a public bucket, Automatic keeps artwork on local disk and shows both sections.
 
 Silo records the private bucket's **Endpoint**, **Bucket**, and **Folder inside the bucket** when it starts, even if nothing is stored there yet. Changing them afterwards requires a [storage transition](#change-storage-later).
+
+## Image caching
+
+Silo sends most images with a cache header, so apps, browsers, and a CDN or proxy in front of Silo or the bucket can reuse them instead of downloading them again:
+
+- Artwork, chapter images, and seek previews get `public, max-age=2592000, immutable`. Any cache may keep them for 30 days and serve them to anyone with the address.
+- Posters for personal collections and profile avatars you upload get `private, max-age=604800, immutable`. Only the app or browser that loaded one may keep it, for 7 days.
+
+A replaced image gets a new address, so apps load the new image right away. Some images saved by older versions of Silo have no cache header.
 
 ## Set up S3
 
@@ -92,7 +101,15 @@ This needs a Cloudflare Pro plan or higher, for the `is_timed_hmac_valid_v0()` r
 
 If images don't load, look for blocked requests in the zone's security events. Check that the secret, the parameter length, and the lifetime are the same in the rule and in Silo.
 
-**Link lifetime** is in seconds; the default, `10800`, is three hours. Silo reuses each artwork link for a while so clients and Cloudflare keep their cached images, and every link it hands out works for at least three quarters of **Link lifetime**. A longer lifetime means links change less often, and a leaked link keeps working longer.
+**Link lifetime** is in seconds; the default, `10800`, is three hours. Silo keeps each image's link the same for a while so clients and Cloudflare reuse their cached copies. Up to `19200` (5 hours 20 minutes), a link works for about three quarters of **Link lifetime** or more; above that, for about 4 hours or more. A longer lifetime means links change less often, and a leaked link keeps working longer.
+
+To keep most image links the same for three days, so apps and Cloudflare download each image less often, raise the lifetime to `273600` (3 days 4 hours):
+
+1. In the Cloudflare rule, change the lifetime to `273600` and select **Deploy**. Do this first: while the rule's lifetime is shorter than Silo's, Cloudflare blocks images.
+2. In Silo, under **Advanced**, set **Link lifetime** to `273600`. Save and follow the restart notice.
+3. If you run more than one Silo server, restart each of them.
+
+Don't go above `273600`. Links still change every three days, and an old link can still pass the rule after Silo has deleted the image it points to.
 
 ### Garage
 
