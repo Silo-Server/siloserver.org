@@ -66,6 +66,8 @@ settings. You can't delete the primary profile or the profile you're using.
    **PIN (optional)**.
 3. For a child, turn on **Child Profile**. Choose a **Maximum content rating**
    and, if you like, turn on **Restrict libraries** and pick the libraries.
+   In the Apple apps, **Child Profile** also turns off **Allow requests**;
+   turn it back on if the child should be able to request titles.
 4. Select **Create Profile**.
 
 The Apple and Roku apps can't edit or delete a profile or change its PIN
@@ -86,8 +88,12 @@ afterwards. Use the web app for that.
    the profile can browse. The primary profile must keep **All libraries**.
    For a child, turn
    on **Child Profile** first: it fills in PG and **Choose libraries** for the
-   limits you haven't set yet. Turning it off clears both limits.
-5. Select **Create Profile** or **Save Changes**.
+   limits you haven't set yet, and turns off **Allow requests** unless you've
+   changed that switch. Turning it off clears both limits and turns
+   **Allow requests** back on.
+5. Turn off **Allow requests** to keep the profile out of
+   [requests](/docs/requests), or turn it on to let it request titles.
+6. Select **Create Profile** or **Save Changes**.
 
 ### Forgotten PIN
 
@@ -103,16 +109,18 @@ watch history and preferences.
 ## Set parental controls
 
 The web app has every parental control. The Apple and Roku apps can set a
-content rating and library limit when creating a child profile. The Android
-apps can set them on any profile, when creating or editing it, except a library
-limit on the primary profile.
+content rating and library limit when creating a child profile, and the Apple
+apps can also set **Allow requests** when creating any profile. The Android
+apps can set all three on any profile, when creating or editing it, except a
+library limit on the primary profile.
 
 In the web app, from the primary profile, open **Settings > Profiles** and
 select **Edit** on the profile you want to restrict. The web app calls it a
 **Kids profile**; the mobile and TV apps call it a **Child Profile**.
 
 1. Under **Access**, turn on **Kids profile**. This fills in safer starting
-   settings; look over the rating and library choices before saving.
+   settings and turns off **Allow requests**; look over the rating, library,
+   and request choices before saving.
 2. Choose **Maximum content rating** and, for an extra limit,
    **Maximum advisory age**.
 3. With an advisory-age limit selected, decide whether to turn on
@@ -123,7 +131,11 @@ select **Edit** on the profile you want to restrict. The web app calls it a
    this switch: it can use every library the account can. To keep a library
    out of its view, open **Settings > Libraries** on the primary profile and
    turn off **Visible in navigation** for that library.
-5. Select **Save profile**. Switch to that profile and open a title you expect
+5. Leave **Allow requests** on if this profile should be able to
+   [request titles](/docs/requests) the library doesn't have. Turn it off to
+   keep the profile out of requests while the account's other profiles keep
+   them.
+6. Select **Save profile**. Switch to that profile and open a title you expect
    to see and one you expect to be hidden.
 
 On a restricted profile, a link to a hidden title doesn't open, even one
@@ -142,6 +154,7 @@ view, turn off **Visible in navigation** for them in its
 | **Maximum content rating** | Limits titles by their movie or TV certification. Silo compares recognized ratings across national systems using viewer ages and rating tiers. |
 | **Maximum advisory age** | Adds a limit from 1 to 21 using recommendations from an advisory service, such as Common Sense Media. A title with an advisory age above your limit is hidden. |
 | **Hide titles without an advisory age** | With an advisory-age limit set, also hides titles that have no advisory age. When off, those titles are limited by the content rating and library settings only. |
+| **Allow requests** | Lets the profile search for and request titles that aren't in the library. It's on by default. The content rating limits those titles by their US rating only, and the advisory-age limit doesn't apply to them. |
 
 When both rating limits are set, a title must pass both. For example, an
 advisory-age limit of 12 hides a title marked 13+ even if its content rating
