@@ -191,15 +191,16 @@ one of your libraries.
 
 ### Android
 
-On a phone or tablet, open **Settings > Interface** and choose
-**Home Sections** under **Home**. Select a row's eye button to hide or show
-it, and drag a row by its handle to move it. TalkBack offers actions to move
-a row earlier or later.
+On a phone or tablet, open **Settings > Appearance** and choose
+**Home Sections** under **Home**. Choose **Home** or a library at the top.
+Select a row's eye button to hide or show it, and drag a row by its handle to
+move it. TalkBack offers actions to move a row earlier or later.
 
-On Android TV, open **Settings > General** and choose **Home Sections**.
-Select a row's eye button to hide or show it. To move rows, choose **Edit**
-and use a row's arrow buttons. **Done Editing** puts the arrows away, and
-**Done** closes the list.
+On Android TV, open **Settings > Appearance** and choose **Home Sections**,
+then choose **Home** or a library on the left. Select a row's eye button to
+hide or show it. To move rows, choose **Edit** and use a row's arrow buttons.
+**Done Editing** puts the arrows away, and **Done** closes the list.
 
-The Android apps only hide and move Home rows. To add rows or change library
-pages, use the web app or an Apple app.
+On Home, both editors also have **Next up episodes**, the
+[Next Up setting](#find-your-next-title) above. The Android apps only hide and
+move rows. To add rows, use the web app or an Apple app.
