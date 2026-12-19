@@ -42,24 +42,25 @@ Open **Search** and enter a title or a person's name. Cast and crew who match
 appear under **People**. When several results share a title, pick by year, or
 add the year to your search, such as `dune 2021`.
 
+Search can also show titles your library doesn't have, such as upcoming
+releases. If your server allows it, you can [request](/docs/requests) them.
+
 On a movie or series page, select a cast or crew member to open their
 **Filmography**. Choose **Movies** or **Series** to narrow it.
 
-To see their movies and series that aren't on your server, switch the
+To see their movies and series that aren't in your library, switch the
 filmography from **In library** to **Not in library**. The list comes from
-TMDB, newest first, and shows their roles on each title. Guest spots on a
-series and appearances as themselves are left out, and so are titles above
-your profile's rating limit.
+TMDB, newest first, and shows their roles on each title. It counts the same
+credits as **In library**, so small roles, guest spots on a series, and
+appearances as themselves are left out. Titles above your profile's rating
+limit don't appear either. The switch appears only for people matched to TMDB,
+and not on a profile with
+[**Allow requests**](/docs/profiles#set-parental-controls) turned off.
 
-To [request](/docs/requests) a title from that list, select **Request** on
-its card, or open the title and request it from its page. On Apple TV, press
-and hold the card to find **Request**. If requests are turned off on the
-server, the list still shows, but its titles can't be requested. The switch
-appears only for people matched to TMDB, and not on a profile that has
-requests turned off.
-
-Search can also show titles your server doesn't have, such as upcoming
-releases. If your server allows it, you can request them too.
+To request a title from that list, select **Request** on its card, or open
+the title and request it from its page. On Apple TV, press and hold the card
+to find **Request**. On Android TV, open the title. If requests are turned off
+on the server, the list still shows, but its titles can't be requested.
 
 ## Show availability on series posters
 
