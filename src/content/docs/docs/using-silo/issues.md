@@ -54,9 +54,12 @@ when other people report the same problem.
 
 Some servers also send issues to an outside issue tracker that the
 administrators use. The report dialog then says your report goes there too.
-The tracker gets your name, what you wrote, and any playback details, plus
-your email address if the administrators match reporters by email. If your
-comments go there too, the issue's page says so under the comment box.
+If the tracker takes only some kinds of problem, such as **Video**, the dialog
+says who can see your report after you choose under **What's wrong?**. Reports
+of other kinds stay in Silo. The tracker gets your name, what you wrote, and
+any playback details, plus your email address if the administrators match
+reporters by email. If your comments go there too, the issue's page says so
+under the comment box.
 
 ## Follow your issues
 
