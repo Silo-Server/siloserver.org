@@ -91,7 +91,9 @@ afterwards. Use the web app for that.
    limits you haven't set yet, and turns off **Allow requests** unless you've
    changed that switch. Turning it off clears both limits and turns
    **Allow requests** back on.
-5. Select **Create Profile** or **Save Changes**.
+5. Turn off **Allow requests** to keep the profile out of
+   [requests](/docs/requests), or turn it on to let it request titles.
+6. Select **Create Profile** or **Save Changes**.
 
 ### Forgotten PIN
 
