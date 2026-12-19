@@ -66,8 +66,8 @@ settings. You can't delete the primary profile or the profile you're using.
    **PIN (optional)**.
 3. For a child, turn on **Child Profile**. Choose a **Maximum content rating**
    and, if you like, turn on **Restrict libraries** and pick the libraries.
-   **Child Profile** also turns off **Allow requests**; turn it back on if the
-   child should be able to request titles.
+   In the Apple apps, **Child Profile** also turns off **Allow requests**;
+   turn it back on if the child should be able to request titles.
 4. Select **Create Profile**.
 
 The Apple and Roku apps can't edit or delete a profile or change its PIN
