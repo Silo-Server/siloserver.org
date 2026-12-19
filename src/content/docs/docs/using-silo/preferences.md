@@ -45,19 +45,20 @@ In **Settings > Language & Subtitles**, set **Spoken language** to choose
 which audio track plays when a title has more than one. The default,
 **Original language**, plays each title in the language the movie or series
 was made in. Choose a language to hear that one whenever the file has a track
-in it. In the mobile and TV apps, set **Audio Language** in
-**Settings > Playback**; a choice there applies to that device only.
+in it. In the mobile and TV apps, set **Audio Language** under
+**Audio & episodes** in **Settings > Playback**; a choice there applies to
+that device only.
 
-If the file has no track in the language you want, or Silo doesn't know the
-title's original language, Silo plays the track the file marks as its
-default, or else the first track. A language you chose never falls back to
-the original language.
+If the file has no track in the language you want, or you use
+**Original language** and Silo doesn't know the title's original language,
+Silo plays the track the file marks as its default, or else the first track.
+A language you chose never falls back to the original language.
 
 When you pick an audio track, while watching or under **Audio** on a movie's
 or episode's page, Silo remembers it for that movie, or for the whole show, on
 every device that uses your profile. Later plays use it in place of your
-**Spoken language**. To go back to your **Spoken language**, open **Audio** on
-the movie's or episode's page and choose **Auto**.
+**Spoken language**. To clear it, open **Audio** on the movie's or episode's
+page and choose **Auto**.
 
 ### Use a different spoken language for one library
 
