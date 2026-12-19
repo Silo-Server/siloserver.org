@@ -71,9 +71,10 @@ public internet, use a [reverse proxy](/docs/reverse-proxy).
 The server also appears on the Tailscale **Machines** page.
 
 The plugin runs only on the main server, so devices that connect through it
-stream from the main server, not from proxy nodes. If the plugin added a proxy
-node to your tailnet on an earlier version, remove that machine on the
-Tailscale **Machines** page.
+stream from the main server, not from proxy nodes. If the plugin added your
+proxy nodes to the tailnet on an earlier version, remove those machines on the
+Tailscale **Machines** page once the proxy nodes run with
+[a key](/docs/transcode-nodes#issue-a-key-to-an-existing-node).
 
 ## Connect your devices
 
