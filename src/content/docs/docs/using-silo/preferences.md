@@ -67,7 +67,7 @@ as **Deutsch** or **日本語**.
 
 Roku offers 16 of them: Croatian, Czech, Danish, Dutch, Finnish, French,
 German, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Russian,
-Spanish, Swedish, Turkish, and Ukrainian. If your profile or TV is set to
+Spanish, Swedish, Turkish, and Ukrainian. If your profile is set to
 Portuguese (Portugal), Roku shows Portuguese (Brazil). If your profile is set
 to another language Roku doesn't have, it uses your TV's language, or English
 if it doesn't have that either.
