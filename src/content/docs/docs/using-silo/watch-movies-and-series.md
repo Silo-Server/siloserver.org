@@ -25,7 +25,8 @@ episode for you.
   begin again.
 
 You can also choose the audio and subtitle tracks on the title's page before
-you start.
+you start. To choose which language titles start in, set your
+[spoken language](/docs/preferences#choose-the-spoken-language).
 
 ## Choose a version before playback
 
@@ -85,9 +86,6 @@ more than one.
 **Apple TV, Android TV, and Roku:** use the remote to show the controls and
 open the options panel (**Info and options** on Apple TV). It has tabs for
 **Video**, **Audio**, **Subtitles**, and **Chapters** when the file has them.
-
-To choose which language titles start in, set your
-[spoken language](/docs/preferences#choose-the-spoken-language).
 
 **Quality** lists **Auto** and lower qualities for the title. Choose **Auto**
 to let Silo pick, which plays the original file when your device and
