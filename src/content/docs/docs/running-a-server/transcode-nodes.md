@@ -55,9 +55,17 @@ The node takes everything else from the main server, including its FFmpeg path a
 
 The node calls the main server at `SILO_CORE_URL` while it serves viewers, and the main server calls the node at its **URL**, so your network has to allow both directions. If `SILO_CORE_URL` goes through a reverse proxy, the reverse proxy must pass requests under `/api/internal/nodes/` to Silo unchanged. The node passes viewers' sign-in tokens to the main server to check them, so run it on a host you trust, and use a network you trust or an `https://` address. With a plain `http://` address on another machine, the node logs a warning when it starts.
 
-A proxy node set up with `DATABASE_URL`, `REDIS_URL`, and the main server's `SECRET_KEY` stops working once the main server is updated to a build where proxy nodes use keys. Update the main server, every transcode node, and every proxy node together. In **Admin > Playback > Nodes**, select **Issue key** under the proxy's address and copy the two lines under **Node settings** into its `.env`. Remove `DATABASE_URL` and `REDIS_URL`, and set `SECRET_KEY` to any value other than the main server's key. Its entry keeps its **URL**, **Public URL**, and **Group**. Viewers who were streaming through it start playback again once. Once every proxy node runs with its key, turn [node access](/docs/docker#nodes-and-stop-timeouts) off again unless another API server uses it.
-
 Local artwork on the main server isn't shared with other hosts automatically. For several hosts, consider [S3 artwork storage](/docs/s3-storage).
+
+### Issue a key to an existing node
+
+A node set up before nodes used keys has `DATABASE_URL` and `REDIS_URL` in its `.env` and no `SILO_NODE_KEY`. It stops working once the main server is updated, so update every node in the same window. Once the main server runs the new build, do this for each node:
+
+1. In **Admin > Playback > Nodes**, select **Issue key** under the node's address and copy the two lines under **Node settings** into its `.env`, as in step 8 of [Add the node](#add-the-node).
+2. Remove `DATABASE_URL` and `REDIS_URL`, and set `SECRET_KEY` to any value other than the main server's key.
+3. On the node's host, run `docker compose pull` and `docker compose up -d`.
+
+A proxy node's entry keeps its **URL**, **Public URL**, and **Group**, and viewers who were streaming through it start playback again once. Once every node runs with its key, turn [node access](/docs/docker#nodes-and-stop-timeouts) off again unless another API server uses it.
 
 ## Add the node
 

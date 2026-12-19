@@ -20,7 +20,7 @@ Update during a quiet period and tell users that playback will stop briefly.
    Keep that output. `latest` won't identify the old image once you've pulled a new one.
 3. Let active playback and downloads finish.
 4. If `docker compose ps` lists `postgres` and `redis` beside `silo`, read [If your server runs PostgreSQL and Redis in their own containers](#if-your-server-runs-postgresql-and-redis-in-their-own-containers) first.
-5. If a proxy node's `.env` still has `DATABASE_URL`, plan to update it with the main server, as in [Proxy node settings](/docs/transcode-nodes#proxy-node-settings).
+5. If a proxy or transcode node's `.env` has no `SILO_NODE_KEY`, plan to update it with the main server and [issue it a key](/docs/transcode-nodes#issue-a-key-to-an-existing-node).
 
 ## Update with Docker Compose
 
@@ -139,7 +139,7 @@ Existing alpha servers will update in two steps: first to a final bridge release
 What to expect:
 
 - Plan one maintenance window for the whole setup. Don't run alpha and 1.0 servers or nodes at the same time.
-- Proxy and transcode nodes no longer connect to PostgreSQL or Redis. Stop them first. Once the main server runs 1.0, issue each node a key in **Admin > Playback > Nodes** and start it with `SILO_CORE_URL` and `SILO_NODE_KEY` in place of `DATABASE_URL` and `REDIS_URL`, as in [Add and check transcode nodes](/docs/transcode-nodes#prepare-the-node). The Compose file still asks for `SECRET_KEY`. Nodes don't use it, so replace the main server's key there with any other value. Until a node has its key, it's **Unhealthy** and gets no work. A proxy node keeps its **URL**, **Public URL**, and **Group**. Once every node runs with its key, turn [node access](/docs/docker#nodes-and-stop-timeouts) off again unless another API server uses it.
+- Proxy and transcode nodes no longer connect to PostgreSQL or Redis. Stop them first. Once the main server runs 1.0, [issue each node a key](/docs/transcode-nodes#issue-a-key-to-an-existing-node) and start it with `SILO_CORE_URL` and `SILO_NODE_KEY`. Until a node has its key, it's **Unhealthy** and gets no work.
 - Have the matching 1.0 app builds ready for your devices.
 - Playback, download, callback, and integration URLs created by the alpha server stop working. Create new ones from the 1.0 server and update external services such as autoscan and webhook senders. Don't edit old URLs by hand.
 - Health checks keep their addresses, `/api/v1/health` and `/api/v1/ready`.
