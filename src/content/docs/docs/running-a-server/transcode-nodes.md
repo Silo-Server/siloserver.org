@@ -1,12 +1,12 @@
 ---
 slug: docs/transcode-nodes
 keywords: ["distributed transcoding", "remote transcoding", "load balancing", "worker node", "second machine", "multiple servers", "cluster", "scale out", "offload transcoding", "node key", "GPU box", "no shared storage", "share a GPU", "friend's computer", "different mount path", "path mapping", "path substitution"]
-questions: ["How do I use a second computer's GPU for converting?", "Can another machine handle streaming to take load off my server?", "Why isn't my extra machine getting any transcodes?", "How do I update a node without stopping playback?", "Does a transcode node need my database password?", "Can a node convert video without mounting my library?"]
+questions: ["How do I use a second computer's GPU for converting?", "Can another machine handle streaming to take load off my server?", "Why isn't my extra machine getting any transcodes?", "How do I update a node without stopping playback?", "Do nodes need my database password?", "Can a node convert video without mounting my library?"]
 title: Add and check transcode nodes
 description: Add proxy and transcode nodes on other machines and check that playback uses them.
 ---
 
-A single Silo server already streams and converts video itself. Add nodes when you want part of that work on other machines. Every node runs the same Silo image in a different mode. A transcode node needs only the main server's address and a key you issue for it. A proxy node shares the main server's PostgreSQL, Redis, and encryption key.
+A single Silo server already streams and converts video itself. Add nodes when you want part of that work on other machines. Every node runs the same Silo image in a different mode, and needs only the main server's address and a key you issue for it.
 
 ## Choose a node type
 
@@ -43,36 +43,40 @@ The node calls the main server at `SILO_CORE_URL`, and the main server and proxy
 
 ### Proxy node settings
 
-A proxy node needs:
+A proxy node also connects to no database and holds none of the main server's secrets. It needs:
 
 - `MODE=proxy`.
-- `SILO_NODE_URL`, the node's own address with its `PORT` (`NODE_URL` still works). The container won't start a proxy node without it. Optionally set `SILO_NODE_NAME` (`NODE_NAME` still works) so Silo can match the proxy by name if its **URL** in Silo differs.
-- The same `SECRET_KEY` as the main server, and `DATABASE_URL` and `REDIS_URL` pointing at the shared PostgreSQL and Redis. Use the same Redis [database number](/docs/configuration#external-postgresql-and-redis) as the main server. Behind [Redis Sentinel](/docs/configuration#redis-sentinel), use the main server's Sentinel URL, and let the node reach every Sentinel and Redis server.
-- Enough PostgreSQL connections for every proxy node. Each one opens up to 20 database connections of its own, but the main server only sizes PostgreSQL's connection limit for itself. In the main server's `.env`, raise `POSTGRES_TUNE_CONNECTIONS` as described in [PostgreSQL tuning](/docs/configuration#postgresql-tuning).
+- `SILO_CORE_URL`, an address where the node can reach the main server, as for a transcode node.
+- `SILO_NODE_KEY`, the key you issue for this node when you [add it](#add-the-node).
 - The media mounted at the same container path the main server uses, such as `/mnt/media`.
-- A plugin directory (`SILO_PLUGIN_CACHE_DIR`).
 
-On the main server, PostgreSQL and Redis aren't reachable from other machines until you turn on [node access](/docs/docker#nodes-and-stop-timeouts). With [separate containers](/docs/docker#run-the-services-in-separate-containers), they're published only on the main host's loopback address until you change that. Keep PostgreSQL, Redis, and node ports on a trusted network. Only proxy nodes connect to PostgreSQL and Redis.
+The node takes everything else from the main server. The repository's `docker-compose.yml` still asks for `SECRET_KEY`, which a proxy node doesn't use, so any value works there. If `DATABASE_URL`, `REDIS_URL`, `SILO_NODE_URL`, or `SILO_NODE_NAME` are still in its `.env`, the node ignores them and logs a warning.
+
+The node calls the main server at `SILO_CORE_URL` while it serves viewers, and the main server calls the node at its **URL**, so your network has to allow both directions. The node passes viewers' sign-in tokens to the main server to check them, so use a network you trust or an `https://` address. With a plain `http://` address on another machine, the node logs a warning when it starts.
+
+A proxy node set up with `DATABASE_URL`, `REDIS_URL`, and the main server's `SECRET_KEY` stops working once the main server is updated to a release where proxies use keys. [Issue it a key](#add-the-node), replace those lines in its `.env` with `SILO_CORE_URL` and `SILO_NODE_KEY`, and update it along with the main server. Its entry keeps its **URL**, **Public URL**, and **Group**. Viewers who were streaming through it start playback again once.
+
+Neither kind of node connects to the main server's PostgreSQL or Redis, so you don't need [node access](/docs/docker#nodes-and-stop-timeouts) for them.
 
 Local artwork on the main server isn't shared with other hosts automatically. For several hosts, consider [S3 artwork storage](/docs/s3-storage).
 
 ## Add the node
 
-Add the node in Silo, then start it. A proxy node can instead add its own entry when it starts; see [Set a node's settings in its environment](#set-a-nodes-settings-in-its-environment).
+Add the node in Silo, then start it.
 
 1. Open **Admin > Playback > Nodes** and select **Add Transcode** or **Add Proxy**.
-2. Enter a **Name**. For a proxy node whose **URL** in Silo differs from `SILO_NODE_URL`, give it a unique name matching `SILO_NODE_NAME` (or `NODE_NAME`).
-3. Enter the **URL** the main server uses to reach the node. For a proxy node, Silo matches it by `SILO_NODE_URL` (or `NODE_URL`) first, then by name. A private address is fine.
+2. Enter a **Name**.
+3. Enter the **URL** the main server uses to reach the node. A private address is fine.
 4. For a proxy node, enter a **Public URL** if clients should use a different address, such as a public hostname in front of the node. Leave it empty to give clients the **URL**, which then must be reachable from clients.
 5. For a transcode node, choose its [**Source access**](#choose-a-nodes-source-access). Keep **Library mount on the node** if the node mounts your media.
 6. If the node shares a host or local network with other nodes, give them all the same **Group**, such as `rack-1`. Silo then keeps their streams inside the group; see [Groups](/docs/node-status#groups).
 7. Optionally set **Max Transcodes** or **Max Streams** (and **Max Egress Bandwidth (Mbps)** for a proxy), then select **Save**.
-8. For a transcode node, Silo offers its key as soon as you save. Select **Issue key**. In the dialog that opens, fill in **Server address for the node** if it's empty, then copy the two lines under **Node settings** into the node's `.env`. Silo shows the key only this once, so copy it before you select **I saved the key**.
+8. Silo offers the node's key as soon as you save. Select **Issue key**. In the dialog that opens, fill in **Server address for the node** if it's empty, then copy the two lines under **Node settings** into the node's `.env` next to its `MODE`. Silo shows the key only this once, so copy it before you select **I saved the key**.
 9. Start the node with its Compose file.
 
-A transcode node takes no work until it has a key. If you chose **Not now**, the node shows **No key: this node takes no work until a key is issued** under its address, with **Issue key** beside it. Once it has one, it shows **Key issued**.
+A node takes no work until it has a key. If you chose **Not now**, the node shows **No key: this node takes no work until a key is issued** under its address, with **Issue key** beside it. Once it has one, it shows **Key issued**.
 
-Silo checks a new node as soon as you save it, then every 30 seconds. A node you start after saving shows **Unhealthy** until the next check. Its state changes to **Healthy** once Silo can reach it, and for a transcode node, once the node is running with its key. A transcode node's **Acceleration** block shows the verified encoder, such as **VAAPI** or **SW**. Use the refresh button to check it right away. [Read node status](/docs/node-status) explains each reading.
+Silo checks a new node as soon as you save it, then every 30 seconds. A node you start after saving shows **Unhealthy** until the next check. Its state changes to **Healthy** once Silo can reach it and the node is running with its key. A transcode node's **Acceleration** block shows the verified encoder, such as **VAAPI** or **SW**. Use the refresh button to check it right away. [Read node status](/docs/node-status) explains each reading.
 
 Then play something that needs conversion, or from a client that uses the proxy. The **Activity** tab of **Admin > Insights** shows the session, and the node's **Capacity** block shows the job. Test seeking and stopping as well.
 
@@ -131,15 +135,14 @@ To keep a node's settings with its Compose file, set them in the node's `.env` i
 | Setting | Proxy node | Transcode node |
 | --- | --- | --- |
 | **Name**, **URL** | | `SILO_NODE_NAME`, `SILO_NODE_URL` |
-| **Public URL** | `SILO_NODE_PUBLIC_URL` | |
-| **Group** | `SILO_NODE_GROUP` | `SILO_NODE_GROUP` |
+| **Group** | | `SILO_NODE_GROUP` |
 | **Max Streams**, **Max Transcodes** | `SILO_NODE_MAX_STREAMS` | `SILO_NODE_MAX_TRANSCODES` |
 | **Max Egress Bandwidth (Mbps)** | `SILO_NODE_MAX_BANDWIDTH_KBPS` (kilobits per second, so `100000` for 100 Mbps) | |
 | **Source access** | | `SILO_NODE_SOURCE_ACCESS` (`local` for **Library mount on the node**, `core` for **Through the API servers**) |
 | **Hardware Acceleration**, **GPU Devices** | | `SILO_NODE_HW_ACCEL`, `SILO_NODE_HW_DEVICE` |
 | **Prepared file directory**, **Storage budget** | | `SILO_NODE_DOWNLOAD_ARTIFACT_DIR`, `SILO_NODE_DOWNLOAD_ARTIFACT_MAX_BYTES` (bytes) |
 
-On a proxy node, `SILO_NODE_NAME` and `SILO_NODE_URL` match the node to its entry instead of locking those fields; see [Proxy node settings](#proxy-node-settings). Don't copy them from a proxy node's `.env` to a transcode node, because a transcode node takes them as its own name and address.
+A proxy node's **Name**, **URL**, **Public URL**, and **Group** are set only in Silo. Its two limits can only lower what its entry allows: a higher value than the entry's is ignored. Don't copy `SILO_NODE_NAME` or `SILO_NODE_URL` from an old proxy node's `.env` to a transcode node, because a transcode node takes them as its own name and address.
 
 Leave a variable out or empty to keep editing that setting in Silo. For the stream, transcode, and bandwidth limits, `0` means unlimited; for the storage budget, `0` means no budget, matching **None**. The node section of the repository's [`.env.example`](https://github.com/Silo-Server/silo-server/blob/main/.env.example) has an example for each.
 
@@ -153,9 +156,7 @@ A transcode node still needs an entry and key on the main server; see [Add the n
 
 With `SILO_NODE_MAX_TRANSCODES` set, the node refuses new work past that number, counting remuxes, prepared downloads, and seek previews along with transcodes. Silo sends refused work elsewhere if **Routing** allows.
 
-A proxy node that sets any variable in the table needs an entry in Silo matching its URL or name, or it refuses to start. To have a proxy with no entry add its own at its URL, set `SILO_NODE_REGISTER=true`. Leave that off if the proxy's entry in Silo uses a different **URL** (such as its public hostname) and doesn't match by **Name**, or Silo can add a second entry for it.
-
-Update the main server before updating proxy nodes; a proxy that starts while the main server is migrating starts without its environment settings and applies them once the migration finishes. A transcode node can update first, enforces its own settings as soon as it starts, and syncs them once the main server updates.
+A proxy node waits until the main server answers before it starts serving. A transcode node can update first, enforces its own settings as soon as it starts, and syncs them once the main server updates.
 
 ## Borrow a friend's GPU
 
@@ -171,9 +172,9 @@ The original video uses your upload and the converted video uses theirs. Viewers
 
 ## If work does not reach the node
 
-Check that the node is enabled, **Healthy**, and below its limit. A transcode node also needs its key: check that it shows **Key issued**. With **Library mount on the node**, check that it can read the file at the expected path and that no missing or unreadable library folders are listed under its address. For a grouped node, check that every enabled node in its [group](/docs/node-status#groups) is **Healthy**.
+Check that the node is enabled, **Healthy**, and below its limit. It also needs its key: check that it shows **Key issued**. With **Library mount on the node**, check that it can read the file at the expected path and that no missing or unreadable library folders are listed under its address. For a grouped node, check that every enabled node in its [group](/docs/node-status#groups) is **Healthy**.
 
-A transcode node that stays **Unhealthy** after it starts usually can't sign in to the main server. Check that the node can reach the address in `SILO_CORE_URL`, that `SILO_NODE_KEY` is the key you issued last, and that its clock is within 30 seconds of the main server's. A proxy node can show **Healthy** and still refuse work when its clock is that far off.
+A node that stays **Unhealthy** after it starts usually can't sign in to the main server. Check that the node can reach the address in `SILO_CORE_URL`, that `SILO_NODE_KEY` is the key you issued last, and that its clock is within 30 seconds of the main server's.
 
 A transcode node whose transcode directory is 95% full is skipped while another node has room. If every transcode node is that full, Silo uses one anyway, and streams on it can fail once the disk fills. Silo never skips a node whose disk use it can't read.
 
@@ -198,10 +199,10 @@ After changing a node's driver or devices, use its re-probe button. Silo refuses
 
 To change a transcode node's encoder, select the pencil in the node's header, set **Hardware Acceleration** or **GPU Devices**, and select **Save**. New transcodes on the node use the change within about 30 seconds, and running sessions keep their old settings.
 
-To replace a transcode node's key, drain the node first, then select **Rotate key** under its address. The old key stops working at once, so streams still on the node fail, and the node takes no work until you put the new key in its `.env` as `SILO_NODE_KEY` and restart it.
+To replace a transcode node's key, drain the node first, then select **Rotate key** under its address. The old key stops working at once, so streams still on the node fail, and the node takes no work until you put the new key in its `.env` as `SILO_NODE_KEY` and restart it. A proxy node's key is replaced the same way, without the drain: streams through it fail, and viewers start playback again once it runs with the new key.
 
 To make a node re-read its configuration straight away, use force reload in the [admin API](/docs/api): `POST /api/v2/admin/nodes/{id}/force-reload` for one node, or `POST /api/v2/admin/nodes/force-reload` for every enabled node. There is no button for it. On a transcode node it also ends every live playback session.
 
-Update all nodes together with the main server when the release notes say so. The [1.0 update](/docs/updates#moving-from-alpha-to-10) is one of those: don't mix alpha and 1.0 nodes. Stop the transcode nodes first, and start them again only once the main server and proxy nodes run 1.0 and you've issued each transcode node its key. For other updates, if you update one machine at a time, update the transcode nodes first, then the proxy nodes, then the main server. Some releases change how the main server and proxy nodes talk to other nodes, and a node that hasn't been updated yet can't answer the new requests.
+Update all nodes together with the main server when the release notes say so. The [1.0 update](/docs/updates#moving-from-alpha-to-10) is one of those: don't mix alpha and 1.0 nodes. Stop the proxy and transcode nodes first, and start them again only once the main server runs 1.0 and you've issued each node its key. For other updates, if you update one machine at a time, update the transcode nodes first, then the proxy nodes, then the main server. Some releases change how the main server and proxy nodes talk to other nodes, and a node that hasn't been updated yet can't answer the new requests.
 
 A transcode node on an older version than the main server can't send subtitles from inside a video file along with the converted video. Silo then converts that playback on the main server or an updated node instead. Only if **Routing** leaves no such machine does an older node convert it, and the apps then download the subtitle separately, which can take minutes on network storage.
