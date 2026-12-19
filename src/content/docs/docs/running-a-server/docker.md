@@ -337,7 +337,7 @@ The LXC's load average is correct only when lxcfs runs with load average support
 
 [Proxy and transcode nodes](/docs/transcode-nodes) run the same image. A node's host uses the repository's `docker-compose.yml` with `MODE`, `SILO_CORE_URL`, and `SILO_NODE_KEY` in its `.env`. The container then starts none of its bundled services. The node section of the repository's `.env.example` lists the values.
 
-Nodes don't connect to the main server's PostgreSQL or Redis. Only another Silo server that shares this database, such as a second API server, does. For one on another host to reach the bundled PostgreSQL and Redis, set these in the main server's `.env`, then uncomment the two node-access port lines in its `docker-compose.yml` and run `docker compose up -d`:
+Nodes don't connect to the main server's PostgreSQL or Redis. To let a second API server, or another Silo server that shares the database, reach the bundled PostgreSQL and Redis from another host, set these in the main server's `.env`, then uncomment the two node-access port lines in its `docker-compose.yml` and run `docker compose up -d`:
 
 ```dotenv
 ENABLE_NODE_ACCESS=true
@@ -346,7 +346,7 @@ POSTGRES_PASSWORD=
 REDIS_PASSWORD=
 ```
 
-Set `NODE_ACCESS_HOST` to the main server's address on your network, and generate each password with `openssl rand -hex 24`. That server signs in as `silo` with those passwords. Neither connection is encrypted, so publish the ports only on a network you trust.
+Set `NODE_ACCESS_HOST` to the main server's address on your network, and generate each password with `openssl rand -hex 24`. That server signs in to PostgreSQL as `silo` with `POSTGRES_PASSWORD`, and to Redis with `REDIS_PASSWORD`. Neither connection is encrypted, so publish the ports only on a network you trust.
 
 Docker asks a container to stop and kills it 10 seconds later unless the service sets a longer `stop_grace_period`. The Compose files set one, so Silo can stop without cutting requests or streams:
 

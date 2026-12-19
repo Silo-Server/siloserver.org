@@ -158,9 +158,9 @@ docker compose -f docker-compose.advanced.yml -f your-override.yml config --quie
 
 PostgreSQL is required. Redis is optional for a single `integrated` or `api` server and required once you add proxy or transcode nodes.
 
-If several Silo installs share one Redis server, give each install its own database number in `REDIS_URL`. The number is the URL's path, such as `1` in `redis://redis.example.com:6379/1`, and a URL without one uses database 0. The main server and every node of one install use the same number. Installs on the same number mix their cached data and events, such as settings changes and live log rows.
+If several Silo installs share one Redis server, give each install its own database number in `REDIS_URL`. The number is the URL's path, such as `1` in `redis://redis.example.com:6379/1`, and a URL without one uses database 0. The main server and every other API server of one install use the same number. Installs on the same number mix their cached data and events, such as settings changes and live log rows.
 
-If you set up Redis in **Admin > Server > General** or the setup wizard instead of with `REDIS_URL`, the **Database number** field below **Connection URL** replaces the number in the URL. It shows the number in use, so give each node's `REDIS_URL` that number. Changing it requires a restart and switches Silo to another database without moving existing data.
+If you set up Redis in **Admin > Server > General** or the setup wizard instead of with `REDIS_URL`, the **Database number** field below **Connection URL** replaces the number in the URL. It shows the number in use, so give each other API server's `REDIS_URL` that number. Changing it requires a restart and switches Silo to another database without moving existing data.
 
 Start Redis before you set it up in either place. When you save a new **Connection URL** or **Database number**, Silo first connects with the new value. If it can't, Silo refuses the save and stores nothing, so it isn't left with a setting it can't start with. A number your Redis server doesn't have, such as 16 on a Redis with the default 16 databases, is refused too. Check these for each error:
 
@@ -245,7 +245,7 @@ Plan PostgreSQL major-version upgrades separately from Silo updates.
 | `proxy` | Remote streaming node |
 | `transcode` | Remote conversion worker |
 
-A proxy or transcode node needs only the main server's address and a key you issue for it. See [Transcode nodes](/docs/transcode-nodes).
+A proxy or transcode node connects to the main server with the server's address and a key you issue for the node. See [Transcode nodes](/docs/transcode-nodes).
 
 ## Rate limiting
 
