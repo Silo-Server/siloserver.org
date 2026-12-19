@@ -29,8 +29,8 @@ app shows **Damaged file** next to an episode like this. Replace the file, then
 the server, tell them which title it is.
 
 An upcoming update to Silo for Android and Android TV will let the player
-skip past some damaged video. If playback jumps ahead a few seconds, you'll
-see `Skipped a damaged section of the video.`
+skip past some damaged video. When it does, the player jumps ahead a few
+seconds and shows `Skipped a damaged section of the video.`
 If you missed a scene, or playback stops with
 `This video file appears to be damaged.`, try another version. If you run the
 server, play that part in another Silo app, such as the web app, before
