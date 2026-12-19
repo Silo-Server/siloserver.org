@@ -1,6 +1,6 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "rating exception"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "rating exception", "profile icon", "profile photo"]
 questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "Can my kid watch one collection above their age limit?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
@@ -88,6 +88,34 @@ afterwards. Use the web app for that.
    on **Child Profile** first: it fills in PG and **Choose libraries** for the
    limits you haven't set yet. Turning it off clears both limits.
 5. Select **Create Profile** or **Save Changes**.
+
+### Choose a profile picture
+
+A profile shows its first initial until you pick a picture. The pictures come
+from your server in five groups: **Animals**, **Farmers**, **Harvest**,
+**Buildings**, and **Machines**. Your server can add more in an update.
+
+- In the web app, on **New profile** or **Edit profile**, select a group
+  under **Preset avatars**, then a picture. Select the same picture again to
+  go back to the initial.
+- On iPhone and iPad, on **New Profile**, tap the picture at the top. Choose a
+  group from **Style**, then tap a picture. **Use Initials** goes back to the
+  initial.
+- On Apple TV, on **New Profile**, select a group under **Avatar**, then a
+  picture. Select it again to go back to the initial.
+- On Android phones, tablets, and TVs, select a group under **Avatar**, then a
+  picture. Select it again to go back to the initial.
+- On Roku, on **New Profile**, press OK on a group under **Avatar**, move down
+  to a picture, and press OK. Press OK again to go back to the initial.
+
+To use your own image instead, choose it under **Custom upload** on the same
+web form. If the form says `Custom uploads are unavailable`, the server stores
+artwork in S3 and has no
+[private bucket](/docs/s3-storage#public-and-private-storage) for uploads.
+
+A profile that had a picture from an earlier version of Silo now shows one of
+the farm animals, the same one on every device. Uploaded images stay as they
+are.
 
 ### Forgotten PIN
 
