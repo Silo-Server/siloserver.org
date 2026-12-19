@@ -63,7 +63,7 @@ Connect existing Silo accounts before their owners sign in with the provider. If
 - An admin connects it on the account's **Sign-in** tab with **Connect identity**. See [Sign-in and break-glass accounts](/docs/manage-accounts#sign-in-and-break-glass-accounts).
 - **Match existing accounts by email**, under **Single sign-on**, connects a first sign-in to the regular account with the same email, when the provider says the address is verified. It's off by default. Whoever controls that address at the provider takes over the Silo account, and matching signs the account out everywhere and deletes its API keys. Turn it on only if the provider verifies every email and people can't change their own. Admin, owner, and break-glass accounts are never matched.
 
-Connecting OpenID Connect or LDAP turns off the account's Silo password unless it's a break-glass account. A break-glass account keeps its password until the owner [turns off **Break-glass account**](/docs/manage-accounts#sign-in-and-break-glass-accounts). Before then, if the provider is OpenID Connect, have the person sign in through it in a private window and check that it opens the same Silo account.
+Connecting OpenID Connect or LDAP turns off the account's Silo password unless it's a break-glass account. A break-glass account keeps it, but turning off [**Break-glass account**](/docs/manage-accounts#sign-in-and-break-glass-accounts) later can turn it off. Before the owner does that, have the person sign in through the provider in a private window and check that it opens the same Silo account. With LDAP, they choose the directory under **Sign in with** on the sign-in page, because **Automatic** uses their Silo password.
 
 ## Re-check access at the provider
 
