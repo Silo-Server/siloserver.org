@@ -28,6 +28,13 @@ app shows **Damaged file** next to an episode like this. Replace the file, then
 [scan the library](/docs/manage-libraries#scan-or-refresh). If someone else runs
 the server, tell them which title it is.
 
+An upcoming update to Silo for Android and Android TV will let the player
+skip past damaged video. If playback resumes a few seconds later, you'll see
+`Skipped a damaged section of the video.`
+If you missed a scene or playback stops, try another version. If you run the
+server, check the file before replacing it. Otherwise, report the title and
+timestamp to the person who runs it.
+
 If you run the server, check [active playback](/docs/active-playback) to see
 whether the stream is being converted, and [server health](/docs/server-health)
 for errors at that time. Otherwise, share the details below with the person who
