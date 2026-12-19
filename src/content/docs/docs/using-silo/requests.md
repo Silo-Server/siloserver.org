@@ -15,8 +15,9 @@ The primary profile on your account can also turn off
 [**Allow requests**](/docs/profiles#set-parental-controls) for one profile,
 such as a child's. That profile can't search for, watchlist, or request titles
 outside the library. Silo keeps the requests it made earlier. In the web app,
-**Requests** stays in the sidebar while the profile has some, so it can still
-see and cancel them.
+**Requests** stays in the sidebar while the profile has some. It opens straight
+to the list that's usually under **Yours**, where the profile can still cancel
+them.
 
 ## Make a request
 
