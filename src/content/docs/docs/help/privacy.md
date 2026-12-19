@@ -44,10 +44,15 @@ logs over OpenTelemetry only when the operator sets
 
 ## What apps and browsers load directly
 
-The web app and native apps load some artwork, profile avatars (DiceBear),
-and trailers straight from those services rather than through your server.
-The [privacy policy](https://siloserver.org/privacy) lists them under third-party artwork, avatars,
+The web app and native apps load some artwork and trailers straight from
+those services rather than through your server. The
+[privacy policy](https://siloserver.org/privacy) lists them under third-party artwork, avatars,
 and trailers.
+
+Versions of the apps and web app that offer the picture groups in
+[Choose a profile picture](/docs/profiles#choose-a-profile-picture) load
+profile pictures from your server. Earlier versions of the Apple and Android
+apps, and the web app on an earlier server, can load them from DiceBear.
 
 ## Silo Sync and pairing
 

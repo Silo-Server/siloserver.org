@@ -3,7 +3,7 @@
 import PolicyPage from "../components/PolicyPage.astro";
 import { SITE } from "../data/siteConfig";
 
-const EFFECTIVE = "December 14, 2026";
+const EFFECTIVE = "December 19, 2026";
 const CONTACT_EMAIL = "feedback@siloserver.org";
 ---
 
@@ -150,16 +150,22 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
       request includes the requested image path and size.
     </li>
     <li>
-      <strong>DiceBear avatars.</strong> Generated avatar previews and saved
-      preset avatars may load directly from <code>api.dicebear.com</code> while
-      an avatar picker, profile-selection screen, or other profile display is
-      rendered. The request includes the selected style, seed, image format,
-      size, and other image options. Most presets use generated word-pair seeds.
-      The current Apple and Android TV initials-avatar flows instead use the
-      profile name as the DiceBear seed; after that choice is saved, another
-      Silo client may request the same name-based seed when it displays the
-      profile. Silo does not send DiceBear a Silo password, sign-in token, email
-      address, or self-hosted server address as part of an avatar-image request.
+      <strong>DiceBear avatars in earlier versions.</strong> Versions of the
+      apps and the first-party web client that offer Silo's farm profile
+      pictures load preset pictures from your self-hosted server and do not
+      contact DiceBear. In earlier versions of the Apple and Android apps, and
+      in the web client bundled with an earlier server, generated avatar
+      previews and saved preset avatars may load directly from
+      <code>api.dicebear.com</code> while an avatar picker, profile-selection
+      screen, or other profile display is rendered. The request includes the
+      selected style, seed, image format, size, and other image options. Most
+      presets use generated word-pair seeds. The initials-avatar flows in
+      those earlier Apple and Android TV versions instead use the profile name
+      as the DiceBear seed; after that choice is saved, another Silo client
+      running an earlier version may request the same name-based seed when it
+      displays the profile. Silo does not send DiceBear a Silo password,
+      sign-in token, email address, or self-hosted server address as part of
+      an avatar-image request.
     </li>
     <li>
       <strong>YouTube trailers.</strong> The Apple apps and first-party web
