@@ -68,7 +68,7 @@ Emailing the link needs [email set up](/docs/notification-delivery#set-up-email)
 
 To hand over a temporary password instead, choose **Reset password**, then **Set a temporary password**. Enter the password, keep **They must choose a new one at next sign-in** selected, and choose **Set password**. The person then signs in through the web app to replace it before using their other apps.
 
-Completing a reset link or setting a temporary password signs the account out on its devices. API keys remain active; [revoke those separately](/docs/api-keys#replace-a-key) if the account was compromised. Reset a [sign-in provider](/docs/single-sign-on) password with the provider. To give that account a Silo password, see [Sign-in and break-glass accounts](#sign-in-and-break-glass-accounts).
+Completing a reset link or setting a temporary password signs the account out on its devices. API keys remain active; [revoke those separately](/docs/api-keys#replace-a-key) if the account was compromised. For an account connected to a [sign-in provider](/docs/single-sign-on), reset the provider password with the provider. To give the account a Silo password instead, see [Sign-in and break-glass accounts](#sign-in-and-break-glass-accounts).
 
 ### Let people reset their own passwords
 
