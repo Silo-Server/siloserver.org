@@ -1,6 +1,6 @@
 ---
 slug: docs/active-playback
-keywords: ["who is watching", "now playing", "kick someone off", "stop someone's stream", "end a stream", "live sessions", "playback errors", "buffering report", "which device buffers"]
+keywords: ["who is watching", "now playing", "kick someone off", "stop someone's stream", "end a stream", "live sessions", "failed playback report", "buffering report", "which device buffers"]
 questions: ["How can I see what people are watching right now?", "How do I stop a stream someone else is playing?", "Can I send a message to someone's screen?", "How do I tell if a stream is transcoding?", "Whose playback failed or buffered last week?"]
 title: Monitor and control active playback
 description: Inspect a stream, find playback that failed or buffered, send a supported playback command, or end a session.
@@ -20,21 +20,23 @@ When reporting a problem, note the app and device as well as the title: two devi
 
 ## Find failed starts and heavy buffering
 
-To see whose playback failed or kept stalling after it's over, open **Admin > Insights** in the web app, choose the **Problems** tab, and pick a time range. A session shows once it has ended, in the range that holds its start. The cards at the top count:
+To see whose playback failed or kept stalling, open **Admin > Insights** in the web app, choose the **Problems** tab, and pick a time range. A session appears once it has ended, counted by when it started. The cards at the top count:
 
-- **Problems**: failed starts and heavy buffering together.
-- **Failed starts**: sessions that never showed a picture because the player reported an error or the server ended them, plus starts the server refused because something went wrong on its side.
-- **Heavy buffering**: sessions that played for at least 30 seconds and stalled for at least 10 seconds in total, and for at least a tenth of the time.
-- **Ended before picture**: sessions that stopped before a picture with no error reported. These aren't counted as problems.
-- **Not supported**: starts refused because the app or file can't play that way, such as **HLS not supported by client**, with the apps each reason affected. These aren't counted as problems either.
+- **Problems**: the **Failed starts** and **Heavy buffering** cards added together.
+- **Failed starts**: sessions that ended without a picture after a player error or after the server stopped them, plus starts the server refused because of a fault of its own, such as **Transcode failed to start**.
+- **Heavy buffering**: sessions that played for at least 30 seconds and spent at least 10 seconds, and at least a tenth of their time, stalled.
+- **Ended before picture**: sessions that stopped before a picture with no error reported.
+- **Not supported**: starts refused because the app or file can't play that way, such as **HLS not supported by client**, with the apps each reason came from.
 
-Only sessions from apps that send playback reports can count as failed starts or heavy buffering, and Jellyfin players don't send them. The line under the cards says how many sessions sent no reports and the date reports start from. Silo records reports from the update that added this tab.
+**Ended before picture** and **Not supported** aren't counted in **Problems**.
 
-To see where problems cluster, choose **Group by** and pick **Client**, **Platform**, **Device**, **Play method**, or **Conversion reason**. Select a row's name to filter the tab to it. The **All methods** and **All reasons** menus at the top filter the same way.
+Only sessions from apps that send playback reports can count as failed starts or heavy buffering, and Jellyfin players don't send them. The line under the cards says how many sessions sent no reports and the date reports start from. Sessions from before your server updated to a version with this tab have no reports, so they never count.
 
-**Recent problems** lists the newest sessions with what went wrong, such as a player error or how long playback stalled. Select a row to open that session's details.
+To see where problems cluster, choose **Group by** and pick **Client**, **Platform**, **Device**, **Play method**, or **Conversion reason**. Select a row's name to filter the whole tab to it. A client, platform, or device filter shows at the top with an **×** to clear it. A play method or conversion reason filter sets the **All methods** or **All reasons** menu there, which you can also choose from directly.
 
-**Refused starts** lists starts the server turned down, with the reason, its kind, how many times it happened, and who tried. A **Policy** refusal comes from a limit or setting you chose, such as **Stream limit reached**, and isn't counted as a problem. Refused starts are kept for 90 days.
+**Recent problems** lists the newest sessions that failed to start, buffered heavily, or ended before a picture, with what went wrong, such as a player error or how long playback stalled. Select a row to open that session's details.
+
+**Refused starts** lists starts the server turned down, with the reason, its kind, how many times it happened, and who tried. **Fault** refusals count as failed starts. **Not supported** and **Policy** refusals don't. A **Policy** refusal comes from a limit or setting you chose, such as **Stream limit reached**. Refused starts are kept for 90 days.
 
 ## Send a command
 
