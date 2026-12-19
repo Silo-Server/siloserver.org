@@ -57,9 +57,9 @@ Custom tags are your own labels on a movie or series, such as `scary` or `holida
 1. On the movie's or series' page, choose **Edit Metadata** from its actions menu.
 2. Open **Tags & Genres**.
 3. In **Custom tags**, type a tag and press Enter. Silo saves tags in lowercase, so `Scary` and `scary` are one tag. As you type, Silo suggests tags already on other titles.
-4. Select **Save Changes**.
+4. Select **Save Changes** in the bar that appears at the bottom (**Save** on a narrow screen).
 
-No metadata provider sets custom tags, so refreshing a title, **Reset to Provider**, and **Match Item** leave them as they are. Seasons and episodes have no **Custom tags** field: a profile that hides a series' tag also hides its seasons and episodes.
+No metadata provider sets custom tags, so **Quick Refresh**, **Reset to Provider**, and **Match Item** leave them as they are. Seasons and episodes have no **Custom tags** field: a profile that hides a series' tag also hides its seasons and episodes.
 
 ## Choose a fallback language
 

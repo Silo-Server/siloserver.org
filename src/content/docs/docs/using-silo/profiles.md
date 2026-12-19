@@ -173,10 +173,10 @@ tag. Tagging needs a server administrator or an account with
 
 Silo hides titles with any of those tags from the profile, and the profile
 can't play them. A tag on a series also hides its seasons and episodes.
-Titles found through [requests](/docs/requests) or on the
-[watchlist](/docs/saved-titles#watchlist-titles-you-dont-have-yet) come from
-TMDB and have no tags, so a tagged title can still appear there, but the
-profile can't open or play it.
+Titles in [requests](/docs/requests) and on the watchlist's
+[**Not in your library yet**](/docs/saved-titles#watchlist-titles-you-dont-have-yet)
+tab come from TMDB and have no tags, so a tagged title can still appear there,
+but the profile can't open or play it from your library.
 
 A tag still hides a title you've allowed above the profile's rating limit. In
 a title's **Allow for…** dialog, a profile that a tag hides shows
