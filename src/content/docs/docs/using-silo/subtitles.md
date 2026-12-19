@@ -57,7 +57,7 @@ apps have a **Subtitles** page under **Settings**. There you can choose:
 To get subtitles on foreign-language films, set a subtitle language.
 **Auto**, the default for when subtitles appear, then turns on a subtitle in
 that language whenever the audio that plays is in another language and the
-title has one. With no subtitle language (**None** in the web app), **Auto**
+title has one. With no subtitle language (**None**), **Auto**
 leaves full subtitles off. Because Silo plays each title in its
 [original language](/docs/preferences#choose-the-spoken-language) unless you
 choose a spoken language, a foreign film then plays without them.
