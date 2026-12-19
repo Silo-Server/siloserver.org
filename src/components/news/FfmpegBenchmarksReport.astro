@@ -1,0 +1,1347 @@
+---
+import {
+  PSNR_SCALE_MAX,
+  compareToEmby,
+  formatCpuExact,
+  formatMseFactor,
+  formatRss,
+  stackLegend,
+  subtitleBenchmarks,
+  testMedia,
+  testSystems,
+  tonemapPlatforms,
+} from "../../data/ffmpeg-benchmarks.mjs";
+
+interface Props {
+  section: "tonemap" | "subtitles" | "media" | "systems";
+}
+
+const { section } = Astro.props;
+
+function pct(value: number | null | undefined, max: number): string {
+  if (typeof value !== "number" || max <= 0) return "0%";
+  const clamped = Math.max(0, Math.min(100, (value / max) * 100));
+  return `${clamped.toFixed(2)}%`;
+}
+
+function makeTicks(max: number, step: number): number[] {
+  const ticks: number[] = [];
+  for (let v = 0; v <= max; v += step) {
+    ticks.push(v);
+  }
+  return ticks;
+}
+
+function fpsStepFor(max: number): number {
+  if (max >= 900) return 250;
+  if (max >= 500) return 150;
+  return 100;
+}
+
+function formatDbDelta(delta: number | null): string | null {
+  if (delta === null) return null;
+  const sign = delta >= 0 ? "+" : "";
+  return `${sign}${delta.toFixed(2)} dB`;
+}
+
+function formatMetricsSubline(entry: {
+  cpu?: number | null;
+  rssMb?: number | null;
+  ssim?: string | null;
+}): string[] {
+  const parts: string[] = [];
+  const cpu = formatCpuExact(entry.cpu);
+  if (cpu) parts.push(cpu);
+  const rss = formatRss(entry.rssMb);
+  if (rss) parts.push(rss);
+  if (entry.ssim) parts.push(`SSIM ${entry.ssim}`);
+  return parts;
+}
+
+const psnrTicks = [0, 20, 40, 60];
+const subFpsTicks = makeTicks(subtitleBenchmarks.fpsScaleMax, 250);
+const subCpuTicks = makeTicks(subtitleBenchmarks.cpuScaleMax, 60);
+---
+
+{section === "tonemap" && (
+  <div class="sc-report not-content" data-sc-tabs>
+    <div class="sc-controls" hidden data-sc-controls>
+      <div class="sc-tablist" role="tablist" aria-label="Hardware platforms">
+        {tonemapPlatforms.map((platform, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class="sc-tab"
+            id={`sc-tab-${platform.id}`}
+            aria-controls={`sc-panel-${platform.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            tabindex={idx === 0 ? "0" : "-1"}
+            data-sc-tab={platform.id}
+          >
+            {platform.label}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        class="sc-all-btn"
+        aria-pressed="false"
+        data-sc-all
+      >
+        All platforms
+      </button>
+    </div>
+
+    <div class="sc-panels">
+      {tonemapPlatforms.map((platform) => {
+        const fpsTicks = makeTicks(platform.fpsScaleMax, fpsStepFor(platform.fpsScaleMax));
+        return (
+          <section
+            class="sc-panel"
+            id={`sc-panel-${platform.id}`}
+            aria-labelledby={`sc-heading-${platform.id}`}
+            data-sc-panel={platform.id}
+          >
+            <header class="sc-panel-head">
+              <div class="sc-panel-title-row">
+                <h3 class="sc-panel-title" id={`sc-heading-${platform.id}`}>{platform.heading}</h3>
+                <span class="sc-panel-meta">{platform.hardware}</span>
+              </div>
+              <dl class="sc-stack-list">
+                <div>
+                  <dt>Encoder</dt>
+                  <dd><code>{platform.encoder}</code></dd>
+                </div>
+                <div>
+                  <dt>Silo v8.1.3-silo3</dt>
+                  <dd>{platform.siloStack}</dd>
+                </div>
+                <div>
+                  <dt>Emby 4.11.0.22</dt>
+                  <dd>{platform.embyStack}</dd>
+                </div>
+                <div>
+                  <dt>Silo before</dt>
+                  <dd>{platform.beforeStack}</dd>
+                </div>
+              </dl>
+            </header>
+
+            <div class="sc-charts" data-pagefind-ignore>
+              {/* Chart 1: PSNR reference agreement */}
+              <div class="sc-card">
+                <div class="sc-card-head">
+                  <div>
+                    <h4 class="sc-card-title">Picture accuracy against libplacebo v7.360.1</h4>
+                    <p class="sc-card-sub">PSNR in dB (0 to {PSNR_SCALE_MAX} dB scale, higher is closer to reference)</p>
+                  </div>
+                  <ul class="sc-legend" aria-label="Chart series">
+                    {stackLegend.map((item) => (
+                      <li class="sc-legend-item">
+                        <span class={`sc-swatch sc-swatch--${item.key}`} aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="sc-chart-body">
+                  {platform.rows.map((row) => {
+                    const series = [
+                      { key: "silo", label: "Silo", data: row.silo },
+                      { key: "emby", label: "Emby", data: row.emby },
+                      { key: "before", label: "Before", data: row.before },
+                    ];
+                    return (
+                      <div class="sc-group">
+                        <div class="sc-group-label">{row.signal}</div>
+                        <div class="sc-bars">
+                          {series.map(({ key, label, data }) => {
+                            const hasVal = typeof data.psnr === "number";
+                            const isFallback = Boolean(data.fallbackBadge);
+                            return (
+                              <div class="sc-bar-row">
+                                <span class="sc-bar-series">{label}</span>
+                                <div class="sc-bar-track" aria-hidden="true">
+                                  {hasVal && (
+                                    <div
+                                      class={`sc-bar-fill sc-bar-fill--${key}${isFallback ? " sc-bar-fill--fallback" : ""}`}
+                                      style={`width: ${pct(data.psnr, PSNR_SCALE_MAX)}`}
+                                    />
+                                  )}
+                                </div>
+                                <div class="sc-bar-value">
+                                  {hasVal ? (
+                                    <span class="sc-num">{data.psnr.toFixed(2)} dB</span>
+                                  ) : (
+                                    <span class="sc-pill sc-pill--unsupported">
+                                      {data.statusLabel ?? "Unavailable"}
+                                    </span>
+                                  )}
+                                </div>
+                                {data.fallbackBadge && (
+                                  <div class="sc-bar-callout">
+                                    <span class="sc-pill sc-pill--fallback">{data.fallbackBadge}</span>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <div class="sc-axis" aria-hidden="true">
+                    <span class="sc-axis-spacer" />
+                    <div class="sc-axis-track">
+                      {psnrTicks.map((t) => (
+                        <span class="sc-axis-tick" style={`left: ${pct(t, PSNR_SCALE_MAX)}`}>
+                          {t} dB
+                        </span>
+                      ))}
+                    </div>
+                    <span class="sc-axis-spacer" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Chart 2: Full-transcode speed (FPS) */}
+              <div class="sc-card">
+                <div class="sc-card-head">
+                  <div>
+                    <h4 class="sc-card-title">Full-transcode speed (4K to 720p H.264)</h4>
+                    <p class="sc-card-sub">Frames per second (median of 3 warm runs, higher is faster)</p>
+                  </div>
+                  <ul class="sc-legend" aria-label="Chart series">
+                    {stackLegend.map((item) => (
+                      <li class="sc-legend-item">
+                        <span class={`sc-swatch sc-swatch--${item.key}`} aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="sc-chart-body">
+                  {platform.rows.map((row) => {
+                    const series = [
+                      { key: "silo", label: "Silo", data: row.silo },
+                      { key: "emby", label: "Emby", data: row.emby },
+                      { key: "before", label: "Before", data: row.before },
+                    ];
+                    return (
+                      <div class="sc-group">
+                        <div class="sc-group-label">{row.signal}</div>
+                        <div class="sc-bars">
+                          {series.map(({ key, label, data }) => {
+                            const hasVal = typeof data.fps === "number";
+                            const isFallback = Boolean(data.fallbackBadge);
+                            return (
+                              <div class="sc-bar-row">
+                                <span class="sc-bar-series">{label}</span>
+                                <div class="sc-bar-track" aria-hidden="true">
+                                  {hasVal && (
+                                    <div
+                                      class={`sc-bar-fill sc-bar-fill--${key}${isFallback ? " sc-bar-fill--fallback" : ""}`}
+                                      style={`width: ${pct(data.fps, platform.fpsScaleMax)}`}
+                                    />
+                                  )}
+                                </div>
+                                <div class="sc-bar-value">
+                                  {hasVal ? (
+                                    <span class="sc-num">{data.fps.toFixed(1)} fps</span>
+                                  ) : (
+                                    <span class="sc-pill sc-pill--unsupported">
+                                      {data.statusLabel ?? data.speedStatus ?? "Unavailable"}
+                                    </span>
+                                  )}
+                                </div>
+                                {data.fallbackBadge && (
+                                  <div class="sc-bar-callout">
+                                    <span class="sc-pill sc-pill--fallback">{data.fallbackBadge}</span>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <div class="sc-axis" aria-hidden="true">
+                    <span class="sc-axis-spacer" />
+                    <div class="sc-axis-track">
+                      {fpsTicks.map((t) => (
+                        <span class="sc-axis-tick" style={`left: ${pct(t, platform.fpsScaleMax)}`}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <span class="sc-axis-spacer" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Full data table */}
+            <div class="sc-table-wrap" tabindex="0" role="region" aria-label={`${platform.heading} full measurements`}>
+              <table class="sc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">HDR format</th>
+                    <th scope="col">Silo before</th>
+                    <th scope="col">Emby 4.11.0.22</th>
+                    <th scope="col">Silo v8.1.3-silo3</th>
+                    <th scope="col">Silo vs Emby</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {platform.rows.map((row) => {
+                    const cmp = compareToEmby(row.silo, row.emby);
+                    const mseLabel = formatMseFactor(cmp.mseFactor);
+                    const dbLabel = formatDbDelta(cmp.dbDelta);
+                    return (
+                      <tr>
+                        <th scope="row" class="sc-cell-signal">{row.signal}</th>
+
+                        {/* Silo before */}
+                        <td>
+                          {row.before.status === "unsupported" ? (
+                            <div class="sc-cell-stack">
+                              <span class="sc-pill sc-pill--unsupported">{row.before.statusLabel}</span>
+                              {row.before.note && <span class="sc-cell-note">{row.before.note}</span>}
+                            </div>
+                          ) : (
+                            <div class="sc-cell-stack">
+                              <span class="sc-cell-primary">
+                                {typeof row.before.fps === "number"
+                                  ? `${row.before.fps.toFixed(1)} fps`
+                                  : row.before.speedStatus ?? "Not timed"}
+                                {typeof row.before.psnr === "number" ? ` · ${row.before.psnr.toFixed(2)} dB` : ""}
+                              </span>
+                              {formatMetricsSubline(row.before).length > 0 && (
+                                <span class="sc-cell-sub">{formatMetricsSubline(row.before).join(" · ")}</span>
+                              )}
+                              {row.before.note && <span class="sc-cell-note">{row.before.note}</span>}
+                            </div>
+                          )}
+                        </td>
+
+                        {/* Emby 4.11.0.22 */}
+                        <td>
+                          <div class="sc-cell-stack">
+                            <span class="sc-cell-primary">
+                              {typeof row.emby.fps === "number"
+                                ? `${row.emby.fps.toFixed(1)} fps`
+                                : row.emby.speedStatus ?? "Not timed"}
+                              {typeof row.emby.psnr === "number" ? ` · ${row.emby.psnr.toFixed(2)} dB` : ""}
+                            </span>
+                            {row.emby.fallbackBadge && (
+                              <span class="sc-pill sc-pill--failed">{row.emby.fallbackBadge}</span>
+                            )}
+                            {formatMetricsSubline(row.emby).length > 0 && (
+                              <span class="sc-cell-sub">{formatMetricsSubline(row.emby).join(" · ")}</span>
+                            )}
+                            {row.emby.note && <span class="sc-cell-note">{row.emby.note}</span>}
+                          </div>
+                        </td>
+
+                        {/* Silo v8.1.3-silo3 */}
+                        <td class="sc-cell-silo">
+                          <div class="sc-cell-stack">
+                            <span class="sc-cell-primary">
+                              {row.silo.fps.toFixed(1)} fps · {row.silo.psnr.toFixed(2)} dB
+                            </span>
+                            {formatMetricsSubline(row.silo).length > 0 && (
+                              <span class="sc-cell-sub">{formatMetricsSubline(row.silo).join(" · ")}</span>
+                            )}
+                            {row.silo.note && <span class="sc-cell-note">{row.silo.note}</span>}
+                          </div>
+                        </td>
+
+                        {/* Silo vs Emby */}
+                        <td>
+                          <div class="sc-cell-stack">
+                            <span class="sc-cell-delta">
+                              {cmp.speedRatio !== null ? `${cmp.speedRatio.toFixed(2)}x speed` : "Speed not timed"}
+                            </span>
+                            {dbLabel && mseLabel && (
+                              <span class="sc-cell-delta-sub">
+                                {dbLabel} · {mseLabel} lower MSE
+                              </span>
+                            )}
+                            {row.compareNote && <span class="sc-cell-note">{row.compareNote}</span>}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+{section === "subtitles" && (
+  <div class="sc-report not-content">
+    <div class="sc-charts" data-pagefind-ignore>
+      {/* Chart 1: Subtitle burn-in throughput */}
+      <div class="sc-card">
+        <div class="sc-card-head">
+          <div>
+            <h3 class="sc-card-title">Subtitle burn-in throughput (ASS track)</h3>
+            <p class="sc-card-sub">Frames per second (10 s median of 3 warm runs, higher is faster)</p>
+          </div>
+          <ul class="sc-legend" aria-label="Chart series">
+            <li class="sc-legend-item">
+              <span class="sc-swatch sc-swatch--silo" aria-hidden="true" />
+              <span>Silo (v8.1.3-silo3 / silo2)</span>
+            </li>
+            <li class="sc-legend-item">
+              <span class="sc-swatch sc-swatch--emby" aria-hidden="true" />
+              <span>Emby 4.11.0.22 (GPU overlay)</span>
+            </li>
+            <li class="sc-legend-item">
+              <span class="sc-swatch sc-swatch--before" aria-hidden="true" />
+              <span>Silo before (CPU subtitles)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sc-chart-body">
+          {subtitleBenchmarks.rows.map((row) => {
+            const series = [
+              { key: "silo", label: "Silo", fps: row.silo.fps },
+              { key: "emby", label: "Emby", fps: row.emby.fps },
+              { key: "before", label: "Before", fps: row.before.fps },
+            ];
+            return (
+              <div class="sc-group">
+                <div class="sc-group-label">{row.shortLabel}</div>
+                <div class="sc-bars">
+                  {series.map(({ key, label, fps }) => (
+                    <div class="sc-bar-row">
+                      <span class="sc-bar-series">{label}</span>
+                      <div class="sc-bar-track" aria-hidden="true">
+                        <div
+                          class={`sc-bar-fill sc-bar-fill--${key}`}
+                          style={`width: ${pct(fps, subtitleBenchmarks.fpsScaleMax)}`}
+                        />
+                      </div>
+                      <div class="sc-bar-value">
+                        <span class="sc-num">{fps.toFixed(1)} fps</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          <div class="sc-axis" aria-hidden="true">
+            <span class="sc-axis-spacer" />
+            <div class="sc-axis-track">
+              {subFpsTicks.map((t) => (
+                <span class="sc-axis-tick" style={`left: ${pct(t, subtitleBenchmarks.fpsScaleMax)}`}>
+                  {t}
+                </span>
+              ))}
+            </div>
+            <span class="sc-axis-spacer" />
+          </div>
+        </div>
+      </div>
+
+      {/* Chart 2: Host CPU usage during subtitle burn-in */}
+      <div class="sc-card">
+        <div class="sc-card-head">
+          <div>
+            <h3 class="sc-card-title">Host CPU utilization during subtitle burn-in</h3>
+            <p class="sc-card-sub">Process CPU percentage (lower is less host CPU load)</p>
+          </div>
+          <ul class="sc-legend" aria-label="Chart series">
+            <li class="sc-legend-item">
+              <span class="sc-swatch sc-swatch--silo" aria-hidden="true" />
+              <span>Silo (v8.1.3-silo3 / silo2)</span>
+            </li>
+            <li class="sc-legend-item">
+              <span class="sc-swatch sc-swatch--emby" aria-hidden="true" />
+              <span>Emby 4.11.0.22 (GPU overlay)</span>
+            </li>
+            <li class="sc-legend-item">
+              <span class="sc-swatch sc-swatch--before" aria-hidden="true" />
+              <span>Silo before (CPU subtitles)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sc-chart-body">
+          {subtitleBenchmarks.rows.map((row) => {
+            const series = [
+              { key: "silo", label: "Silo", cpu: row.silo.cpu },
+              { key: "emby", label: "Emby", cpu: row.emby.cpu },
+              { key: "before", label: "Before", cpu: row.before.cpu },
+            ];
+            return (
+              <div class="sc-group">
+                <div class="sc-group-label">{row.shortLabel}</div>
+                <div class="sc-bars">
+                  {series.map(({ key, label, cpu }) => (
+                    <div class="sc-bar-row">
+                      <span class="sc-bar-series">{label}</span>
+                      <div class="sc-bar-track" aria-hidden="true">
+                        <div
+                          class={`sc-bar-fill sc-bar-fill--${key}`}
+                          style={`width: ${pct(cpu, subtitleBenchmarks.cpuScaleMax)}`}
+                        />
+                      </div>
+                      <div class="sc-bar-value">
+                        <span class="sc-num">{cpu.toFixed(1)}%</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          <div class="sc-axis" aria-hidden="true">
+            <span class="sc-axis-spacer" />
+            <div class="sc-axis-track">
+              {subCpuTicks.map((t) => (
+                <span class="sc-axis-tick" style={`left: ${pct(t, subtitleBenchmarks.cpuScaleMax)}`}>
+                  {t}%
+                </span>
+              ))}
+            </div>
+            <span class="sc-axis-spacer" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Complete subtitle burn-in measurements table */}
+    <div class="sc-table-wrap" tabindex="0" role="region" aria-label="Subtitle burn-in full measurements">
+      <table class="sc-table">
+        <thead>
+          <tr>
+            <th scope="col">Workload</th>
+            <th scope="col">Silo before</th>
+            <th scope="col">Emby 4.11.0.22</th>
+            <th scope="col">Silo</th>
+            <th scope="col">Silo vs Emby</th>
+          </tr>
+        </thead>
+        <tbody>
+          {subtitleBenchmarks.rows.map((row) => {
+            const ratio = row.silo.fps / row.emby.fps;
+            const rss = formatRss(row.silo.rssMb);
+            return (
+              <tr>
+                <th scope="row" class="sc-cell-signal">
+                  <div class="sc-cell-stack">
+                    <span>{row.workload}</span>
+                    <span class="sc-cell-note">Build: {row.build}</span>
+                  </div>
+                </th>
+                <td>
+                  <div class="sc-cell-stack">
+                    <span class="sc-cell-primary">{row.before.fps.toFixed(1)} fps</span>
+                    <span class="sc-cell-sub">{row.before.cpu.toFixed(1)}% CPU</span>
+                    <span class="sc-cell-note">{row.before.path}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sc-cell-stack">
+                    <span class="sc-cell-primary">{row.emby.fps.toFixed(1)} fps</span>
+                    <span class="sc-cell-sub">{row.emby.cpu.toFixed(1)}% CPU</span>
+                    <span class="sc-cell-note">{row.emby.path}</span>
+                    {row.emby.altNote && <span class="sc-cell-note">{row.emby.altNote}</span>}
+                  </div>
+                </td>
+                <td class="sc-cell-silo">
+                  <div class="sc-cell-stack">
+                    <span class="sc-cell-primary">{row.silo.fps.toFixed(1)} fps</span>
+                    <span class="sc-cell-sub">
+                      {row.silo.cpu.toFixed(1)}% CPU{rss ? ` · ${rss}` : ""}
+                    </span>
+                    <span class="sc-cell-note">{row.silo.path}</span>
+                    {row.silo.note && <span class="sc-cell-note">{row.silo.note}</span>}
+                  </div>
+                </td>
+                <td>
+                  <div class="sc-cell-stack">
+                    <span class="sc-cell-delta">{ratio.toFixed(2)}x speed</span>
+                    <span class="sc-cell-sub">
+                      {row.silo.cpu.toFixed(1)}% vs {row.emby.cpu.toFixed(1)}% CPU
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    {/* GPU-vs-CPU parity table */}
+    <div class="sc-table-wrap sc-parity-wrap" tabindex="0" role="region" aria-label="GPU versus CPU subtitle output parity">
+      <table class="sc-table sc-table--compact">
+        <thead>
+          <tr>
+            <th scope="col">GPU subtitle filter</th>
+            <th scope="col">Workload</th>
+            <th scope="col">PSNR compared with CPU subtitles</th>
+            <th scope="col">SSIM compared with CPU subtitles</th>
+          </tr>
+        </thead>
+        <tbody>
+          {subtitleBenchmarks.parity.map((item) => (
+            <tr>
+              <th scope="row" class="sc-cell-signal"><code>{item.filter}</code></th>
+              <td>{item.workload}</td>
+              <td class="sc-num">{item.psnr}</td>
+              <td class="sc-num">{item.ssim}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+{section === "media" && (
+  <div class="sc-report sc-report--table-only not-content">
+    <div class="sc-table-wrap" tabindex="0" role="region" aria-label="Test media clips and scored keyframes">
+      <table class="sc-table sc-table--media">
+        <thead>
+          <tr>
+            <th scope="col">HDR format</th>
+            <th scope="col">Clip and filename</th>
+            <th scope="col">Format and color</th>
+            <th scope="col">Duration and size</th>
+            <th scope="col">Keyframes scored</th>
+          </tr>
+        </thead>
+        <tbody>
+          {testMedia.map((item) => (
+            <tr>
+              <th scope="row" class="sc-cell-signal">{item.signal}</th>
+              <td>
+                <div class="sc-cell-stack">
+                  <span class="sc-cell-title">{item.clip}</span>
+                  <code class="sc-inline-code">{item.file}</code>
+                </div>
+              </td>
+              <td>
+                <div class="sc-cell-stack">
+                  <span>{item.format}</span>
+                  <span class="sc-cell-note">{item.color}</span>
+                </div>
+              </td>
+              <td class="sc-cell-nowrap">{item.size}</td>
+              <td>
+                <div class="sc-cell-stack sc-keyframes">
+                  <span><span class="sc-kf-label">Linux / Arc:</span> <code class="sc-inline-code">[{item.linuxKeyframes}]</code></span>
+                  <span><span class="sc-kf-label">macOS:</span> <code class="sc-inline-code">[{item.macosKeyframes}]</code></span>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+{section === "systems" && (
+  <div class="sc-report sc-report--table-only not-content">
+    <div class="sc-table-wrap" tabindex="0" role="region" aria-label="Test systems, drivers, and FFmpeg builds">
+      <table class="sc-table sc-table--systems">
+        <thead>
+          <tr>
+            <th scope="col">Environment</th>
+            <th scope="col">Hardware</th>
+            <th scope="col">Drivers and runtimes</th>
+            <th scope="col">FFmpeg and reference builds</th>
+          </tr>
+        </thead>
+        <tbody>
+          {testSystems.map((sys) => (
+            <tr>
+              <th scope="row" class="sc-cell-env">{sys.environment}</th>
+              <td>{sys.hardware}</td>
+              <td>{sys.drivers}</td>
+              <td>{sys.builds}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+<script>
+  function initBenchmarkTabs() {
+    const roots = document.querySelectorAll<HTMLElement>("[data-sc-tabs]");
+    roots.forEach((root) => {
+      if (root.dataset.scReady === "true") return;
+      root.dataset.scReady = "true";
+
+      const controls = root.querySelector<HTMLElement>("[data-sc-controls]");
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-sc-tab]"));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-sc-panel]"));
+      const allBtn = root.querySelector<HTMLButtonElement>("[data-sc-all]");
+      if (!controls || tabs.length === 0 || panels.length === 0) return;
+
+      controls.hidden = false;
+      let activeId = tabs[0].dataset.scTab ?? "";
+      let showAll = false;
+
+      const render = () => {
+        root.dataset.showAll = showAll ? "true" : "false";
+        if (allBtn) {
+          allBtn.setAttribute("aria-pressed", showAll ? "true" : "false");
+        }
+        tabs.forEach((tab, idx) => {
+          const isSelected = !showAll && tab.dataset.scTab === activeId;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          tab.tabIndex = isSelected || (showAll && idx === 0) ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const panelId = panel.dataset.scPanel ?? "";
+          if (showAll) {
+            panel.removeAttribute("role");
+            panel.setAttribute("aria-labelledby", `sc-heading-${panelId}`);
+            panel.hidden = false;
+          } else {
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", `sc-tab-${panelId}`);
+            panel.hidden = panelId !== activeId;
+          }
+        });
+      };
+
+      const selectTab = (index: number, focus = false) => {
+        const clamped = (index + tabs.length) % tabs.length;
+        activeId = tabs[clamped].dataset.scTab ?? "";
+        showAll = false;
+        render();
+        if (focus) tabs[clamped].focus();
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => selectTab(idx));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            selectTab(idx + 1, true);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            selectTab(idx - 1, true);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            selectTab(0, true);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            selectTab(tabs.length - 1, true);
+          }
+        });
+      });
+
+      if (allBtn) {
+        allBtn.addEventListener("click", () => {
+          showAll = !showAll;
+          render();
+        });
+      }
+
+      render();
+    });
+  }
+
+  initBenchmarkTabs();
+</script>
+
+<style>
+  .sc-report {
+    /* Self-contained dark palette matching src/styles/docs.css and .mk--docs. */
+    --sl-font: var(--ff, "Plus Jakarta Sans", system-ui, sans-serif);
+    --sl-font-mono: var(--ff-mono, "IBM Plex Mono", ui-monospace, monospace);
+    --sl-text-base: 1rem;
+    --sl-text-sm: 0.875rem;
+    --sl-text-xs: 0.8125rem;
+    --docs-brand-orange: #fa7604;
+    --docs-panel: #141d27;
+    --sl-color-accent-low: #172a4a;
+    --sl-color-accent: #2f6bff;
+    --sl-color-accent-high: #7ba4ff;
+    --sl-color-white: #f1f4f8;
+    --sl-color-gray-1: #dae0e8;
+    --sl-color-gray-2: #bfc8d3;
+    --sl-color-gray-3: #8b96a5;
+    --sl-color-gray-4: #5d6979;
+    --sl-color-gray-5: #2a3745;
+    --sl-color-gray-6: #1c2632;
+    --sl-color-black: #101820;
+    --sl-color-orange-low: #2a1c10;
+    --sl-color-orange: #fa7604;
+    --sl-color-orange-high: #ffc28a;
+    --sl-color-red-low: #2e141b;
+    --sl-color-red: #ff3d6e;
+    --sl-color-red-high: #ffb3c4;
+    --sl-color-bg-inline-code: #1c2632;
+    --sl-color-hairline: #1e2a35;
+    --sl-color-hairline-light: #263341;
+
+    container-type: inline-size;
+    margin-block: 1.5rem 2rem;
+    font-family: var(--sl-font);
+    color: var(--sl-color-gray-2);
+  }
+
+  .sc-report--table-only {
+    margin-block: 1rem 1.75rem;
+  }
+
+  /* ---- Platform switcher ---- */
+  .sc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .sc-controls[hidden] {
+    display: none;
+  }
+
+  .sc-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sc-tab,
+  .sc-all-btn {
+    appearance: none;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.5rem;
+    background-color: var(--docs-panel);
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 0.5rem 0.8rem;
+    min-height: 2.4rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sc-tab:hover,
+  .sc-all-btn:hover {
+    border-color: var(--sl-color-gray-4);
+    color: var(--sl-color-white);
+  }
+
+  .sc-tab:focus-visible,
+  .sc-all-btn:focus-visible,
+  .sc-table-wrap:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .sc-tab[aria-selected="true"],
+  .sc-all-btn[aria-pressed="true"] {
+    background-color: var(--sl-color-accent-low);
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-accent-high);
+    font-weight: 700;
+  }
+
+  .sc-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sc-panel[hidden] {
+    display: none;
+  }
+
+  /* ---- Panel header ---- */
+  .sc-panel-head {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.65rem;
+    background-color: var(--docs-panel);
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .sc-panel-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .sc-panel-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--sl-color-white);
+  }
+
+  .sc-panel-meta {
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+
+  .sc-stack-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.45rem 1.25rem;
+    margin: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: var(--sl-text-xs);
+  }
+
+  .sc-stack-list > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .sc-stack-list dt {
+    color: var(--sl-color-gray-3);
+    font-weight: 600;
+  }
+
+  .sc-stack-list dd {
+    margin: 0;
+    color: var(--sl-color-gray-1);
+    overflow-wrap: anywhere;
+  }
+
+  .sc-stack-list code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.92em;
+    color: var(--sl-color-gray-1);
+  }
+
+  /* ---- Charts ---- */
+  .sc-charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  @container (min-width: 54rem) {
+    .sc-charts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .sc-card {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.65rem;
+    background-color: var(--docs-panel);
+    padding: 1rem 1.15rem 1.1rem;
+  }
+
+  .sc-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .sc-card-title {
+    margin: 0;
+    font-size: var(--sl-text-base);
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .sc-card-sub {
+    margin: 0.15rem 0 0;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+
+  .sc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-2);
+  }
+
+  .sc-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .sc-swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 0.18rem;
+    flex: none;
+  }
+
+  .sc-swatch--silo,
+  .sc-bar-fill--silo {
+    background-color: var(--sl-color-accent);
+  }
+
+  .sc-swatch--emby,
+  .sc-bar-fill--emby {
+    background-color: var(--docs-brand-orange);
+  }
+
+  .sc-swatch--before,
+  .sc-bar-fill--before {
+    background-color: var(--sl-color-gray-4);
+  }
+
+  .sc-bar-fill--fallback {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      color-mix(in srgb, var(--sl-color-black) 26%, transparent) 5px,
+      color-mix(in srgb, var(--sl-color-black) 26%, transparent) 9px
+    );
+  }
+
+  .sc-chart-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .sc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .sc-group-label {
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    color: var(--sl-color-white);
+    letter-spacing: 0.01em;
+  }
+
+  .sc-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .sc-bar-row {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr) 6.4rem;
+    align-items: center;
+    gap: 0.2rem 0.55rem;
+  }
+
+  .sc-bar-callout {
+    grid-column: 2 / 4;
+    padding-bottom: 0.15rem;
+  }
+
+  .sc-bar-series {
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    text-align: right;
+  }
+
+  .sc-bar-track {
+    position: relative;
+    height: 0.78rem;
+    border-radius: 0.22rem;
+    background-color: color-mix(in srgb, var(--sl-color-gray-5) 55%, var(--sl-color-black));
+    overflow: hidden;
+  }
+
+  .sc-bar-fill {
+    height: 100%;
+    min-width: 2px;
+    border-radius: 0.22rem;
+  }
+
+  .sc-bar-value {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .sc-num {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: var(--sl-color-white);
+    white-space: nowrap;
+  }
+
+  .sc-axis {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr) 6.4rem;
+    gap: 0.55rem;
+    padding-top: 0.25rem;
+  }
+
+  .sc-axis-track {
+    position: relative;
+    height: 1.15rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .sc-axis-tick {
+    position: absolute;
+    top: 0.2rem;
+    transform: translateX(-50%);
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  .sc-axis-tick:first-child {
+    transform: translateX(0);
+  }
+
+  .sc-axis-tick:last-child {
+    transform: translateX(-100%);
+  }
+
+  /* ---- Status pills ---- */
+  .sc-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    width: fit-content;
+  }
+
+  .sc-pill--unsupported {
+    background-color: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-hairline-light);
+    color: var(--sl-color-gray-2);
+  }
+
+  .sc-pill--fallback {
+    background-color: var(--sl-color-orange-low);
+    border: 1px solid color-mix(in srgb, var(--sl-color-orange) 45%, transparent);
+    color: var(--sl-color-orange-high);
+  }
+
+  .sc-pill--failed {
+    background-color: var(--sl-color-red-low);
+    border: 1px solid color-mix(in srgb, var(--sl-color-red) 45%, transparent);
+    color: var(--sl-color-red-high);
+  }
+
+  /* ---- Tables ---- */
+  .sc-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.65rem;
+    background-color: var(--docs-panel);
+  }
+
+  .sc-parity-wrap {
+    margin-top: 1rem;
+  }
+
+  .sc-table {
+    width: 100%;
+    min-width: 44rem;
+    border-collapse: collapse;
+    font-size: var(--sl-text-xs);
+    line-height: 1.45;
+  }
+
+  .sc-table--compact {
+    min-width: 30rem;
+  }
+
+  .sc-table--media {
+    min-width: 54rem;
+  }
+
+  .sc-table--systems {
+    min-width: 48rem;
+  }
+
+  .sc-cell-title,
+  .sc-cell-env {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .sc-cell-env {
+    min-width: 11rem;
+  }
+
+  .sc-cell-nowrap {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--sl-color-gray-1);
+  }
+
+  .sc-inline-code {
+    display: inline-block;
+    width: fit-content;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.28rem;
+    padding: 0.08rem 0.35rem;
+    background-color: var(--sl-color-bg-inline-code);
+    font-family: var(--sl-font-mono);
+    font-size: 0.9em;
+    color: var(--sl-color-gray-1);
+    overflow-wrap: anywhere;
+  }
+
+  .sc-keyframes {
+    gap: 0.3rem;
+  }
+
+  .sc-kf-label {
+    color: var(--sl-color-gray-3);
+    font-weight: 600;
+  }
+
+  .sc-table th,
+  .sc-table td {
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .sc-table thead th {
+    background-color: color-mix(in srgb, var(--sl-color-gray-6) 75%, var(--docs-panel));
+    color: var(--sl-color-white);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .sc-table tbody tr:last-child th,
+  .sc-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .sc-cell-signal {
+    color: var(--sl-color-white);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .sc-cell-signal code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.94em;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .sc-cell-silo {
+    background-color: color-mix(in srgb, var(--sl-color-accent-low) 42%, transparent);
+  }
+
+  .sc-cell-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .sc-cell-primary {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .sc-cell-sub {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sc-cell-note {
+    color: var(--sl-color-gray-3);
+    white-space: normal;
+  }
+
+  .sc-cell-delta {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--sl-color-accent-high);
+  }
+
+  .sc-cell-delta-sub {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--sl-color-gray-1);
+  }
+
+  @media (max-width: 36rem) {
+    .sc-panel-head,
+    .sc-card {
+      padding: 0.85rem;
+    }
+
+    .sc-bar-row {
+      grid-template-columns: 2.9rem minmax(0, 1fr) 5.6rem;
+      gap: 0.2rem 0.4rem;
+    }
+
+    .sc-axis {
+      grid-template-columns: 2.9rem minmax(0, 1fr) 5.6rem;
+      gap: 0.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc-tab,
+    .sc-all-btn {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .sc-controls {
+      display: none !important;
+    }
+
+    .sc-panel[hidden] {
+      display: block !important;
+    }
+  }
+</style>

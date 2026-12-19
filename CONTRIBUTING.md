@@ -7,20 +7,26 @@ website-specific workflow.
 
 ## Before you start
 
-Open an [issue](https://github.com/Silo-Server/siloserver.org/issues) before a
-site-wide redesign, navigation or information-architecture change, deployment
-change, or new product claim. Documentation corrections and narrow copy or
-accessibility fixes can go straight to a pull request.
+Only website maintainers open pull requests here. Maintainers can fix the
+site or the manual without opening an issue. Describe the correction and
+how you verified it in the pull request. Link any existing report.
+
+To suggest a change, select **Suggest a change** at the bottom of the docs
+page or use the [issue tracker](https://github.com/Silo-Server/siloserver.org/issues).
+For work already covered by an implementation pull request, record the docs
+impact there. Link the draft docs pull request to the implementation and
+wait for it to merge before publishing the update.
 
 Product behavior is defined by the implementation repositories. Verify factual
 claims against `silo-server`, `silo-apple`, or `silo-android` rather than treating
 existing marketing copy as the source of truth.
 
+The rest of this guide is for website maintainers.
+
 ## Development setup
 
-Use Bun for parity with CI; Node.js 20 or newer also works for local Astro
-development. Read [README.md](README.md) for the content map and deployment
-model.
+Use Bun and Node.js 22.23.4 or newer. See [README.md](README.md) for the CI
+versions, content map and deployment model.
 
 ```sh
 bun install --frozen-lockfile
@@ -32,7 +38,7 @@ bun run dev
 The manual lives in `src/content/docs/docs/`, grouped into folders by
 audience. The sidebar is defined in `src/data/sidebar.mjs`. The public
 [Improve these docs](https://siloserver.org/docs/improve-the-docs) page
-covers browser edits and writing tips for readers.
+tells readers how to suggest a change in an issue, with writing tips.
 
 ### URLs and redirects
 

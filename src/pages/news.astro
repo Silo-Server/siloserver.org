@@ -1,0 +1,226 @@
+---
+import MarketingPage from "../layouts/MarketingPage.astro";
+import { formatNewsDate, getPublishedNews, toIsoDate } from "../data/news";
+
+const posts = await getPublishedNews();
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const href = (p: string) => `${baseUrl}${p}`;
+---
+
+<MarketingPage
+  title="News"
+  description="Updates from Silo, including releases and benchmarks."
+>
+  <div class="container news-index">
+    <header class="page-head news-head">
+      <div class="news-head__copy">
+        <p class="eyebrow">News</p>
+        <h1 class="page-title">Silo news.</h1>
+        <p class="lede">Updates from Silo, including releases and benchmarks.</p>
+      </div>
+      <div class="news-head__actions">
+        <a class="news-rss-link" href={href("/news/rss.xml")}>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <circle cx="3.5" cy="12.5" r="1.5" fill="currentColor"></circle>
+            <path
+              d="M2.5 7.5a6 6 0 0 1 6 6M2.5 3a10.5 10.5 0 0 1 10.5 10.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+          RSS feed
+        </a>
+      </div>
+    </header>
+
+    {
+      posts.length === 0 ? (
+        <p class="news-empty">No news posts yet.</p>
+      ) : (
+        <ol class="news-list">
+          {posts.map((post) => (
+            <li class="news-item">
+              <article class="news-row">
+                <div class="news-row__meta">
+                  <time datetime={toIsoDate(post.data.date)}>
+                    {formatNewsDate(post.data.date)}
+                  </time>
+                  {post.data.category && (
+                    <span class="news-tag">{post.data.category}</span>
+                  )}
+                </div>
+                <div class="news-row__body">
+                  <h2 class="news-row__title">
+                    <a href={href(`/news/${post.id}`)}>{post.data.title}</a>
+                  </h2>
+                  <p class="news-row__desc">{post.data.description}</p>
+                  <a class="news-row__cta" href={href(`/news/${post.id}`)}>
+                    Read post
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path
+                        d="M3.5 8h9M8.5 4l4 4-4 4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</MarketingPage>
+
+<style>
+  .news-index {
+    padding-bottom: var(--section-y);
+  }
+
+  .news-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 32px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .news-head__actions {
+    padding-bottom: 4px;
+  }
+
+  .news-rss-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-raise);
+    color: var(--fg-soft);
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+
+  .news-rss-link:hover {
+    border-color: var(--blue-text);
+    color: var(--fg);
+  }
+
+  .news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .news-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .news-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 220px) minmax(0, 1fr);
+    gap: 16px 48px;
+    padding-block: clamp(32px, 4.5vw, 48px);
+    align-items: baseline;
+  }
+
+  .news-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    font-size: 14px;
+    color: var(--fg-mute);
+  }
+
+  .news-row__meta time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .news-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-raise);
+    color: var(--fg-soft);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .news-row__body {
+    max-width: 720px;
+  }
+
+  .news-row__title {
+    margin: 0;
+    font-size: clamp(24px, 2.8vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+
+  .news-row__title a {
+    transition: color 0.2s;
+  }
+
+  .news-row__title a:hover {
+    color: var(--blue-text);
+  }
+
+  .news-row__desc {
+    margin: 14px 0 0;
+    color: var(--fg-soft);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .news-row__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    color: var(--blue-text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s, transform 0.2s var(--ease-out);
+  }
+
+  .news-row__cta svg {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .news-row__cta:hover {
+    color: var(--fg);
+  }
+
+  .news-row__cta:hover svg {
+    transform: translateX(3px);
+  }
+
+  .news-empty {
+    margin: 48px 0 0;
+    color: var(--fg-mute);
+  }
+
+  @media (max-width: 760px) {
+    .news-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>

@@ -30,12 +30,14 @@ export const sidebar = [
         "docs/missing-subtitles",
         "docs/tv-remote",
         "docs/downloads",
+        "docs/issues",
       ]),
       group("Your account and preferences", [
         "docs/accounts",
         "docs/profiles",
         "docs/preferences",
         "docs/notification-inbox",
+        "docs/your-data",
       ]),
       group("Watch history", [
         "docs/watch-history",
@@ -50,6 +52,7 @@ export const sidebar = [
     items: [
       page("docs/install"),
       page("docs/requirements"),
+      page("docs/mac"),
       group("Build your library", [
         "docs/media-folders",
         "docs/manage-libraries",
@@ -72,6 +75,7 @@ export const sidebar = [
       ]),
       group("Playback and providers", [
         "docs/plugins",
+        "docs/provision-plugins",
         "docs/playback",
         "docs/transcode-nodes",
         "docs/node-status",
@@ -82,11 +86,16 @@ export const sidebar = [
       group("Automations and integrations", [
         "docs/api-keys",
         "docs/manage-requests",
+        "docs/manage-issues",
         "docs/notification-delivery",
         "docs/import-household-watch-history",
       ]),
-      group("Maintain and recover", [
+      group("Back up and restore", [
+        "docs/backups",
+        "docs/restore",
         "docs/backup-restore",
+      ]),
+      group("Maintain and recover", [
         "docs/updates",
         "docs/server-health",
         "docs/download-storage",
@@ -96,6 +105,7 @@ export const sidebar = [
       ]),
       group("Deployment reference", [
         "docs/docker",
+        "docs/proxy-examples",
         "docs/configuration",
         "docs/s3-storage",
       ]),

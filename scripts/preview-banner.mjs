@@ -27,7 +27,7 @@ body > a:focus { z-index: 10001 !important; }
 .filterbar { top: calc(52px + var(--preview-height)) !important; }
 .page > .header { inset-block-start: var(--preview-height) !important; }
 .sidebar-pane { inset-block-start: calc(var(--sl-nav-height) + var(--preview-height)) !important; }
-starlight-menu-button button { top: calc(var(--preview-height) + (var(--sl-nav-height) - var(--sl-menu-button-size)) / 2) !important; }
+.sl-menu-button { top: calc(var(--preview-height) + (var(--sl-nav-height) - var(--sl-menu-button-size)) / 2) !important; }
 mobile-starlight-toc nav { top: calc(var(--sl-nav-height) + var(--preview-height)) !important; }
 @media (min-width: 72rem) { .right-sidebar { top: var(--preview-height) !important; height: calc(100vh - var(--preview-height)) !important; } }
 @media (max-width: 480px) { :root { --preview-height: 5rem; } }
@@ -66,6 +66,8 @@ export async function decorateDirectory(directory, info) {
   let count = 0;
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
+    // These standalone pages handle private fragments. Keep injected scripts off both.
+    if (entry.name === 'pair.html' || entry.name === 'join.html') continue;
     if (entry.isDirectory()) count += await decorateDirectory(path, info);
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');

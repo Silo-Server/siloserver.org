@@ -1,5 +1,7 @@
 ---
 slug: docs/tailscale-sign-in
+keywords: ["log in without password", "one-click sign-in", "Tailscale ACL", "Tailscale identity", "invite friends"]
+questions: ["Can family log in without a password over Tailscale?", "How do I share my server with friends using Tailscale?", "Why doesn't the Continue as button show up?", "How do I cut off someone I shared my server with?"]
 beta: true
 title: Sign in with Tailscale (Beta)
 description: Let people on your tailnet sign in without a password, and share your server with family and friends through Tailscale.
@@ -10,9 +12,9 @@ This feature is in Beta and may change or be removed in a future release.
 :::
 
 People who reach your server over Tailscale can sign in without a password.
-The sign-in screen shows **Continue as** with their Tailscale name, and a TV
-signs in with one press. You can also share the server with family and
-friends through Tailscale so they sign in the same way.
+The sign-in screen shows **Continue as** with their Tailscale name, and Apple
+TV and Android TV sign in with one press. You can also share the server with
+family and friends through Tailscale so they sign in the same way.
 
 Before you start, set up the Tailscale plugin and connect the server as
 described in [Reach your server with Tailscale](/docs/tailscale). Tailscale
@@ -110,8 +112,8 @@ tailnet don't need a share.
 1. Accept the invite, signing in to Tailscale or creating an account.
    Tailscale requires them to be the admin of their own tailnet, which they
    are if they created their own account.
-2. Install the Tailscale app on each device they'll watch on, including the
-   TV, and sign in with that same account.
+2. Install the Tailscale app on each device they'll watch on, including Apple
+   TV and Android TV, and sign in with that same account.
 3. Open Silo, enter the server address, and select **Continue as**.
 
 Every device signed in to the same Tailscale account signs in to the same

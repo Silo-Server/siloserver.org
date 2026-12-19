@@ -56,7 +56,7 @@ jobs:
       - name: Check that the pull request is still closed
         if: env.PR_NUMBER != ''
         id: state
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             if (!/^[1-9][0-9]*$/.test(process.env.PR_NUMBER)) {
@@ -81,18 +81,26 @@ jobs:
         # preview matters more than where its address points afterwards.
         if: steps.state.outputs.published == 'true'
         continue-on-error: true
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: trusted-preview
           sparse-checkout: .github/preview-tools
           persist-credentials: false
 
+      - name: Set up Node.js
+        if: steps.state.outputs.published == 'true'
+        continue-on-error: true
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
       - name: Install locked deployment tooling
         if: steps.state.outputs.published == 'true'
         continue-on-error: true
         timeout-minutes: 5
-        run: npm ci --prefix trusted-preview/.github/preview-tools --no-audit --no-fund
+        run: npm ci --prefix trusted-preview/.github/preview-tools --ignore-scripts --no-audit --no-fund
 
       - name: Publish a redirect on the preview address
         if: steps.state.outputs.published == 'true'
@@ -208,7 +216,7 @@ jobs:
 
       - name: Update the pull request comment
         if: github.event_name == 'pull_request_target' && steps.state.outputs.closed == 'true' && steps.state.outputs.published == 'true'
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           number: ${{ github.event.pull_request.number }}
           header: preview
