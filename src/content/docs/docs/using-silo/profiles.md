@@ -160,22 +160,20 @@ decide whether they appear under a content-rating limit. See
 ### Hide titles with tags
 
 To keep particular titles away from a profile whatever their rating,
-[tag them](/docs/metadata#add-custom-tags), such as `Scary`, then hide the
+[tag them](/docs/metadata#add-custom-tags), such as `scary`, then hide the
 tag. Tagging needs a server administrator or an account with
 **Metadata Curation**.
 
 1. In the web app, from the primary profile, open **Settings > Profiles** and
    select **Edit** on the profile.
-2. Under **Access**, turn on **Hide titles with tags**. If no title has a
-   custom tag yet, a note replaces the switch; tag some titles first.
-3. Select **Search tags** and pick at least one tag. The list shows the tags
-   on titles you can see and how many titles have each; type to narrow it.
+2. Under **Access**, turn on **Hide titles with tags**.
+3. In the field below the switch, type a tag and press Enter, or pick one of
+   the tags Silo suggests from your titles. Add at least one.
 4. Select **Save profile**.
 
 Silo hides titles with any of those tags from the profile, and the profile
-can't play them. A tag on a series also hides its seasons and episodes. Tags
-match regardless of case, so picking `Scary` also hides titles tagged
-`scary`. Titles found through [requests](/docs/requests) or on the
+can't play them. A tag on a series also hides its seasons and episodes.
+Titles found through [requests](/docs/requests) or on the
 [watchlist](/docs/saved-titles#watchlist-titles-you-dont-have-yet) come from
 TMDB and have no tags, so a tagged title can still appear there, but the
 profile can't open or play it.

@@ -52,14 +52,14 @@ To undo all your edits at once, select **Reset to Provider** and confirm with **
 
 ## Add custom tags
 
-Custom tags are your own labels on a movie or series, such as `Scary` or `Holiday`. A profile can [hide every title with a tag you choose](/docs/profiles#hide-titles-with-tags). Server administrators and accounts with **Metadata Curation** can add them in the web app.
+Custom tags are your own labels on a movie or series, such as `scary` or `holiday`. A profile can [hide every title with a tag you choose](/docs/profiles#hide-titles-with-tags). Server administrators and accounts with **Metadata Curation** can add them in the web app.
 
-1. Choose **Edit Metadata** from the movie's or series' actions menu.
+1. On the movie's or series' page, choose **Edit Metadata** from its actions menu.
 2. Open **Tags & Genres**.
-3. In **Custom tags**, type a tag and press Enter. As you type, Silo suggests tags already on other titles, so you can reuse their spelling.
+3. In **Custom tags**, type a tag and press Enter. Silo saves tags in lowercase, so `Scary` and `scary` are one tag. As you type, Silo suggests tags already on other titles.
 4. Select **Save Changes**.
 
-No metadata provider sets custom tags, so **Quick Refresh** and **Reset to Provider** leave them as they are. Seasons and episodes have no **Custom tags** field: a profile that hides a series' tag also hides its seasons and episodes.
+No metadata provider sets custom tags, so refreshing a title, **Reset to Provider**, and **Match Item** leave them as they are. Seasons and episodes have no **Custom tags** field: a profile that hides a series' tag also hides its seasons and episodes.
 
 ## Choose a fallback language
 
