@@ -67,8 +67,13 @@ values apply to every device signed in to that profile.
 
 ## Other tasks on a Mac
 
+To host a [Watch Party](/docs/watch-together) or join one, turn on
+**Watch Party** in **Settings > General**. Open your profile at the bottom
+of the sidebar and select **Watch Party**. To [join a party](/docs/watch-together#join-a-party),
+enter the code or paste the invite link and select **Join party**.
+
 Use the web app for [audiobooks](/docs/listen-to-audiobooks),
-[ebooks and comics](/docs/ebooks), [Watch Party](/docs/watch-together),
+[ebooks and comics](/docs/ebooks),
 [watch-provider sync](/docs/watch-sync),
 [notifications](/docs/notification-inbox), and server administration.
 

@@ -1,7 +1,7 @@
 ---
 slug: docs/watch-together
-keywords: ["SyncPlay", "Watch Together", "group watch", "movie night", "watch with friends", "long distance", "synced playback", "co-watching"]
-questions: ["How do I watch a movie with friends at the same time?", "How do I join a room with a code?", "Why can't I find Watch Party on my iPhone?", "Does Watch Party work on Android?"]
+keywords: ["Watch Together", "SyncPlay", "group watch", "movie night", "watch with friends", "long distance", "synced playback", "co-watching"]
+questions: ["How do I watch a movie with friends at the same time?", "How do I join a room with a code?", "Why can't I find Watch Party on my iPhone?", "Does Watch Party work on Android?", "How do I stop the next episode from starting in a party?", "How can my guests skip ahead?"]
 beta: true
 title: Watch Party (Beta)
 description: Watch a movie or episode together with other people on your Silo server.
@@ -13,17 +13,19 @@ This feature is in Beta and may change or be removed in a future release.
 
 Watch Party lets people on the same Silo server pick a movie or episode and
 watch it together. Everyone's playback stays in step, and the host controls
-play, pause, and seeking.
+play, pause, and seeking by default.
 
 | App | Watch Party |
 | --- | --- |
 | Web | In the sidebar |
 | Roku | In the profile menu (Roku OS 16.0 or later) |
-| iPhone, iPad, and Apple TV | Turn it on in Settings first |
+| iPhone, iPad, Mac, and Apple TV | Turn it on in Settings first |
 | Android phone, tablet, and TV | Turn it on in Settings first |
 
 People can join from any of these apps, so one party can include web, Apple,
-Android, and Roku viewers.
+Android, and Roku viewers. If you use a [Jellyfin-compatible app](/docs/jellyfin-apps),
+open one of the Silo apps above to join. Silo doesn't support Jellyfin's
+SyncPlay.
 
 ## Turn it on in the apps
 
@@ -31,6 +33,8 @@ Watch Party is off in the Apple and Android apps until you turn it on. The
 switch is for this device only.
 
 - On iPhone or iPad, open **Settings** and turn on **Watch Party** under
+  **Extra Features**.
+- On a Mac, open **Settings > General** and turn on **Watch Party** under
   **Extra Features**.
 - On Apple TV, open **Settings > Server** and turn on **Watch Party** under
   **Extra Features**.
@@ -56,9 +60,11 @@ vote**.
 
 To start with a title already picked, open its page first. In the web app,
 open the **More actions** menu and select **Start a Watch Party**. For a
-series, you can change the episode. **Allow guests to pause** starts at the
-choice you last made as host. Then select **Create party & copy invite**. In
-the apps, choose **Watch Party** from the title's **More** menu.
+series, you can change the episode. Under **Playback controls**, choose
+**Host only** or **Everyone can play, pause, seek and skip intros**. Keep
+**Profile default** to use your last choice. Select **Create party &
+copy invite**. In the apps, choose **Watch Party** from the title's **More**
+menu.
 
 ## Invite people
 
@@ -77,6 +83,8 @@ someone watch a title their profile can't open.
 - In the web app, open **Watch Party**, enter the code, and select **Join
   Watch Party**. An invite link opens the party after you sign in and choose
   a profile.
+- On a Mac, open your profile at the bottom of the sidebar. Select **Watch
+  Party**, enter the code or paste the invite link, then select **Join party**.
 - On iPhone, iPad, Apple TV, or an Android phone or tablet, open **Watch
   Party**, enter the code or paste the invite link, and select **Join
   party**.
@@ -91,40 +99,72 @@ To get back into a party you left, open **Watch Party** again and select
 
 ## Choose what to watch
 
-In a party where the host picks, the host searches for a movie or series and
-chooses what to play. For a series, pick the season and episode. Guests can
-suggest titles, and the host can queue one of them.
+Open the title picker in the party lobby. Select a movie or a series. For
+a series, you can select the suggested episode or browse the seasons to
+choose another one.
 
-In a party where everyone votes, anyone can suggest titles and vote for them.
-The host starts the one with the most votes, or any other suggestion.
+- **Continue Together** shows what you watched with others in a party.
+  If you finished an episode, look here for the next one.
+- **Continue Watching** shows your own picks. Other people in the room
+  see their own list.
+- On either row, choose **Hide for me** on a title to take it off that
+  list. This keeps your progress and leaves everyone else's list alone.
+  Choose **Undo** to bring it back.
 
-Guests can mark themselves **I'm ready**. The host selects **Start for
-everyone** when people are ready, or starts anyway. Watch Party plays movies
-and episodes only.
+With **Host picks**, guests can suggest titles. Once the host has picked
+one, guests can select **I’m ready**. The host selects **Start for everyone**.
+If Silo saved a position for the party, the host can choose **Resume at …**
+or **Start from beginning**. This also works when you pick an unfinished
+title from **Continue Together**.
+
+With **Everyone votes**, select a suggestion to vote for it. The host
+can start any suggestion, including the one with the most votes.
 
 ## During the party
 
-Only the host can seek. To let guests play and pause too, the host turns on
-**Guests can pause** in the web app, or sets **Play & pause** to **Host and
-guests** in the party options in the apps. On Apple TV, Android TV, and Roku,
-the setting is **Playback controls**, with **Guests can play and pause**. Silo
-saves your choice to your profile, and the next party you host starts with
-it, whichever app you host from.
+To let guests play, pause, seek and skip an intro or recap for everyone,
+open the party options. If guests can already play and pause, use the
+same steps to let them seek too.
 
-While the party plays:
+- On the web, turn on **Playback controls**.
+- On Apple TV, Android TV and Roku, choose **Everyone**.
+- On phones, tablets and Mac, choose **Everyone can play, pause, seek and skip intros**.
 
-- Everyone plays at normal speed, and the next episode doesn't start on its
-  own. When a title ends, everyone returns to the party to choose the next
-  one.
-- If someone's video stops to buffer, the party waits for them briefly. If
-  they're still not ready, it keeps playing and they catch up.
-- Silo doesn't lower your quality on its own. If your connection can't keep
-  up, the web, Apple, and Android apps offer to lower it for you. You can
-  still change the quality yourself.
+Silo remembers your choice for the next party you host, even on another device.
 
-The host can send everyone back to the party to choose something else, with
-**Stop for everyone** in the web app or **Return everyone to lobby** in the
-apps.
+A brief notice shows who joined, left, paused, resumed or jumped to another
+point. Everyone watches at normal speed. If someone's video stops to buffer,
+the party waits briefly. If they're still loading, they catch up when they
+can play. Silo keeps your chosen quality. The web, Apple and Android apps
+can offer to lower it if your connection can't keep up.
+
+To take a break, the host can choose **Stop for everyone** on the web or
+**Return everyone to lobby** in the apps. When you're ready, resume at the
+time shown or choose **Start from beginning**.
+
+## When an episode ends
+
+With **Host picks**, the next episode plays automatically by default if
+everyone can watch it and their apps can load it ahead of time. A countdown
+starts at 10 seconds while the players load the episode. The host can
+choose **Play now** to end the countdown early. If someone is still loading
+at zero, playback can wait a few more seconds.
+
+Choose **Cancel** to keep the next episode selected in the lobby. You'll
+also see it there if an app can't load episodes ahead of time or the host's
+player isn't ready in time.
+
+To wait between episodes in a **Host picks** party, open the party options.
+
+- On Apple TV or Android TV, select **After an episode** until it reads
+  **Wait for host**.
+- In the other apps, turn off **Play next episode automatically**.
+
+This choice follows your profile and leaves solo playback settings alone.
+
+With **Everyone votes**, the next episode goes on the ballot if everyone can
+play it. After a movie or the last available episode, the party returns to
+the lobby to choose what to watch.
 
 ## Leave or end a party
 
