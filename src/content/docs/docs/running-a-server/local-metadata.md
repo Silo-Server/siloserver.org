@@ -259,15 +259,15 @@ Later scans and refreshes keep a title you choose with [**Match Item**](/docs/me
 To separate a movie from a wrong match:
 
 1. Open the movie and choose **Split Versions** from its **More** menu (⋮).
-2. Under **Files to move**, select the files that belong to a different movie.
+2. **Files to move** groups the files by folder. Select the checkbox beside a folder that holds a different movie, so every file in it moves. The files you leave stay with the original movie.
 3. Choose **Detach as unmatched (identify later)**, then select **Split**.
 
-The files become a separate movie. If you moved every file in their folder, Silo scans the folder again and gives the new movie the details from its NFO, and the images beside it. The NFO must have no provider ID and give at least one detail, such as a title or plot. Images aren't used without such an NFO.
+The files become a separate movie. If you moved every file in their folder and **Local metadata (NFO + artwork)** is on for the library, Silo scans the folder again and gives the new movie the details from its NFO, and the images beside it. The NFO must have no provider ID and give at least one detail, such as a title or plot. Images aren't used without such an NFO.
 
-If the NFO has no title or year, the movie keeps the title or year it had after the split. Later edits to the NFO apply as they do for any movie, and **Reset to Provider** replaces your edits with the NFO's values.
+If the NFO has no title or year, the movie keeps the title or year it had after the split. Later edits to the NFO apply as they do for any movie, and [**Reset to Provider**](/docs/metadata#change-a-description-or-title) replaces your edits with the NFO's values.
 
-Silo skips an NFO that has a `<uniqueid>` or a provider link, even one you add later, so the movie keeps its current details and is never merged back into the title you split it from. To link it to an online title, use [**Match Item**](/docs/metadata#correct-a-wrong-match).
+Silo skips an NFO that has any provider ID, such as a `<uniqueid>` or a link, even one you add later, so the movie keeps its current details and is never merged back into the title you split it from. To link it to an online title, use [**Match Item**](/docs/metadata#correct-a-wrong-match).
 
 If you later split one of its versions off, or another movie's files end up in its folder, the movie keeps its title and stays separate, but Silo stops updating it from that folder.
 
-Older versions of Silo can merge a split movie that has its NFO details back into the title you split it from, and updating afterwards doesn't undo it. If you run more than one API server, stop the older ones before you update the first, and don't run an older version on that database again, even to roll back.
+Once a split movie has its NFO details, don't run an older version of Silo on that database, even to roll back. If you run more than one API server, stop the ones on an older version before you update the first. An older version can merge such a movie back into the title you split it from, and updating afterwards doesn't undo it.
