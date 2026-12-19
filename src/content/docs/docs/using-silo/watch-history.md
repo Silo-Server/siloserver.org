@@ -13,9 +13,10 @@ keep their own progress.
 ## Continue or start over
 
 Open an unfinished item from **Continue Watching**, or open its page and
-select **Play** or **Resume**. A title shows up in **Continue Watching** once
-you've played past 5% of it. The person who runs your server can change the
-5%, or set a time into playback instead, such as 1 minute.
+select **Play** or **Resume**. Silo saves your place and adds the title to
+**Continue Watching** once you've played 5% of it. The person who runs your
+server can change the 5%, or set a time into playback instead, such as
+1 minute.
 **Continue Watching** also shows the next episode of each series you're
 watching. To give those episodes their own
 **Next Up** row, open **Settings > Home Screen** in the web app and set
