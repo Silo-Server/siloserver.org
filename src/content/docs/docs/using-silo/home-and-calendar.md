@@ -185,9 +185,11 @@ one of your libraries.
   to put it down. Press Menu instead to put it back where it was.
 - Press Play/Pause or Right on a row for **Hide Row**, **Move to Top**, and
   **Move to Bottom**. A row you added also has **Delete Row**.
-- Below the rows, **Add Row**, **Hidden Rows**, **Home Options** (**Options**
-  on a library page), and **Done** work as on iPhone. **Hidden Rows** appears
-  only when a row is hidden.
+- Below the rows, **Hidden Rows**, **Home Options** (**Options** on a library
+  page), and **Done** work as on iPhone. **Hidden Rows** appears only when a
+  row is hidden.
+- In **Add Row**, selecting a row or collection adds it right away. Choose
+  **Done** to go back to your rows.
 
 ### Android
 
