@@ -46,21 +46,25 @@ Search can also show titles your library doesn't have, such as upcoming
 releases. If your server allows it, you can [request](/docs/requests) them.
 
 On a movie or series page, select a cast or crew member to open their
-**Filmography**. Choose **Movies** or **Series** to narrow it.
+**Filmography**. Choose **Movies** or **Series** (**TV** on an Android phone or
+tablet) to narrow it.
 
-To see their movies and series that aren't in your library, switch the
-filmography from **In library** to **Not in library**. The list comes from
-TMDB, newest first, and shows their roles on each title. It counts the same
-credits as **In library**, so small roles, guest spots on a series, and
-appearances as themselves are left out. Titles above your profile's rating
-limit don't appear either. The switch appears only for people matched to TMDB,
-and not on a profile with
+In the web app and the Apple and Android apps, switch the filmography from
+**In library** to **Not in library** to see their movies and series that
+aren't in your library. The list comes from TMDB, newest first, and shows
+their roles on each title. It counts the same credits as **In library**, so
+small roles, guest spots on a series, and appearances as themselves are left
+out. If your profile has a content rating limit, the list also hides titles
+above it and titles with no rating. The switch appears only for people matched
+to TMDB, and not on a profile with
 [**Allow requests**](/docs/profiles#set-parental-controls) turned off.
 
 To request a title from that list, select **Request** on its card, or open
-the title and request it from its page. On Apple TV, press and hold the card
-to find **Request**. On Android TV, open the title. If requests are turned off
-on the server, the list still shows, but its titles can't be requested.
+the title and request it from its page. In the web app, **Request** appears
+when you point to the poster. Open the title instead to choose a series'
+seasons. On Apple TV, press and hold the card to find **Request**. On Android
+TV, open the title. If requests are turned off on the server, the list still
+shows, but its titles can't be requested.
 
 ## Show availability on series posters
 
