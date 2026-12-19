@@ -31,9 +31,11 @@ the server, tell them which title it is.
 An upcoming update to Silo for Android and Android TV lets the player skip
 past some damaged video. If playback resumes a few seconds further into the
 video, you'll see `Skipped a damaged section of the video.`
-If you missed a scene or playback stops, try another version. If you run the
-server, check the file before replacing it. Otherwise, report the title and
-timestamp to the person who runs it.
+If you missed a scene, or playback stops with
+`This video file appears to be damaged.`, try another version. If you run the
+server, play that part in another Silo app, such as the web app, before
+replacing the file. Otherwise, report the title and timestamp to the person
+who runs it.
 
 If you run the server, check [active playback](/docs/active-playback) to see
 whether the stream is being converted, and [server health](/docs/server-health)
