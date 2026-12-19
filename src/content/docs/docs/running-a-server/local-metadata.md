@@ -256,15 +256,18 @@ Later scans and refreshes keep a title you choose with [**Match Item**](/docs/me
 
 ## After you detach a movie as unmatched
 
-When you split a movie away from a wrong match with **Split Versions** and choose **Detach as unmatched (identify later)**, it stays a separate movie. The next scan gives it the details from the NFO in its folder, and the images beside it, when:
+To separate a movie from a wrong match:
 
-- no other movie's files are in that folder, and
-- the NFO has no provider ID and gives at least one detail, such as a title or plot.
+1. Open the movie and choose **Split Versions** from its **More** menu (⋮).
+2. Under **Files to move**, select the files that belong to a different movie.
+3. Choose **Detach as unmatched (identify later)**, then select **Split**.
+
+The files become a separate movie. If you moved every file in their folder, Silo scans the folder again and gives the new movie the details from its NFO, and the images beside it. The NFO must have no provider ID and give at least one detail, such as a title or plot. Images aren't used without such an NFO.
 
 If the NFO has no title or year, the movie keeps the title or year it had after the split. Later edits to the NFO apply as they do for any movie, and **Reset to Provider** replaces your edits with the NFO's values.
 
-A provider ID in the NFO can't change which movie it is, so a scan never merges it back into the title you split it from. Silo skips an NFO that has a `<uniqueid>` or a provider link, including one you add later, and the movie keeps its current details. To link the movie to an online title, use [**Match Item**](/docs/metadata#correct-a-wrong-match).
+Silo skips an NFO that has a `<uniqueid>` or a provider link, even one you add later, so the movie keeps its current details and is never merged back into the title you split it from. To link it to an online title, use [**Match Item**](/docs/metadata#correct-a-wrong-match).
 
-If another movie's files share the folder, for example after you split one of this movie's versions off, the movie keeps its title and stays separate, but Silo stops updating it from that folder.
+If you later split one of its versions off, or another movie's files end up in its folder, the movie keeps its title and stays separate, but Silo stops updating it from that folder.
 
-Older versions of Silo don't keep a split movie separate after it takes its NFO details. An older server that finds a provider ID for it can merge it back into the title you split it from, and updating that server afterwards doesn't undo the merge. If you run more than one API server, stop the ones on the older version before you update the first server. Once a split movie has its NFO details, don't run an older version of Silo on that database again, even to roll back.
+Older versions of Silo can merge a split movie that has its NFO details back into the title you split it from, and updating afterwards doesn't undo it. If you run more than one API server, stop the older ones before you update the first, and don't run an older version on that database again, even to roll back.

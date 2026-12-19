@@ -92,7 +92,7 @@ Set the type and title of a folder Silo can't classify on its own under **Ambigu
 
 **Remove Override** in the same dialog returns the folder to automatic detection.
 
-A movie you split off with **Detach as unmatched (identify later)** uses the NFO and images in its folder only while it's the only movie there. If another movie's files share the folder, for example after you split one of its versions off, it keeps its title and stays separate, but Silo stops updating it from the folder. See [After you detach a movie as unmatched](/docs/local-metadata#after-you-detach-a-movie-as-unmatched).
+A movie you split off with **Detach as unmatched (identify later)** takes details from its folder's NFO and images only while no other movie's files are there, so splitting one of its versions off later stops those updates. See [After you detach a movie as unmatched](/docs/local-metadata#after-you-detach-a-movie-as-unmatched).
 
 ## Scan or refresh
 
