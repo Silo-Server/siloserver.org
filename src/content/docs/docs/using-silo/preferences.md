@@ -65,17 +65,17 @@ Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish,
 Ukrainian, and Vietnamese. The list shows each one in its own language, such
 as **Deutsch** or **日本語**.
 
-Roku offers 16 of them: Croatian, Czech, Danish, Dutch, Finnish, French,
+In these apps, **Match device** reads Norwegian as Norwegian Bokmål,
+Portuguese for Portugal as Portuguese (Portugal), and Chinese for Taiwan, Hong
+Kong, or Macau as Traditional Chinese. Apple devices also read Nynorsk as
+Norwegian Bokmål; the web and Android apps skip it and try your next language.
+
+Roku offers 16 of the 38: Croatian, Czech, Danish, Dutch, Finnish, French,
 German, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Russian,
 Spanish, Swedish, Turkish, and Ukrainian. If your profile is set to
 Portuguese (Portugal), Roku shows Portuguese (Brazil). If your profile is set
 to another language Roku doesn't have, it uses your TV's language, or English
 if it doesn't have that either.
-
-**Match device** reads Norwegian as Norwegian Bokmål, Portuguese for Portugal
-as Portuguese (Portugal), and Chinese for Taiwan, Hong Kong, or Macau as
-Traditional Chinese. Apple devices also read Nynorsk as Norwegian Bokmål; the
-other apps skip it and try your next language.
 
 To use a different language on one device, choose it for Silo in the
 device's own settings. It applies to the profile you're using, on that
