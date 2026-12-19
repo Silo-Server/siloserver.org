@@ -234,7 +234,7 @@ If a folder is sorted as the wrong type, fixing the NFO won't move it:
 
 ## When changes don't appear
 
-Silo applies an edited NFO, or a new image beside the media, the next time it scans that folder. With [real-time monitoring](/docs/autoscan#real-time-monitoring), that's within seconds of saving the file; otherwise the daily library scan picks it up. A field you locked keeps its value. If the NFO's `<uniqueid>` changed, Silo refreshes the item and links it to that title, as a refresh you start does. It keeps a match you chose with **Match Item**.
+Silo applies an edited NFO, or a new image beside the media, the next time it scans that folder. With [real-time monitoring](/docs/autoscan#real-time-monitoring), that's within seconds of saving the file; otherwise the daily library scan picks it up. A field you locked keeps its value. If the NFO's `<uniqueid>` changed, Silo refreshes the item and links it to that title, as a refresh you start does. It keeps a match you chose with **Match Item**, and doesn't relink a movie you [detached as unmatched](#after-you-detach-a-movie-as-unmatched).
 
 A value you delete from an NFO stays until you refresh the item and an online provider fills it. An image you delete stays until you refresh the item. An NFO or image directly in a library's top folder, beside loose movie files, waits for the daily library scan.
 
@@ -248,8 +248,26 @@ When a provider ID in an NFO and one in the folder or file name, such as `{tmdb-
 
 Folder names and `S01E01`-style filenames decide the series structure; NFO episode numbers can't move a video to another season. Fix the [naming](/docs/media-folders#series) instead.
 
-An NFO with a title and no `<uniqueid>` gives the item that title without asking an online provider. If you add a `<uniqueid>` later, the next scan or refresh links the item to that provider. If you only want a movie or series off the unmatched list and don't need your own title, description, or artwork, [**Ignore**](/docs/metadata#ignore-an-unmatched-item) does that without an `.nfo`.
+An NFO with a title and no `<uniqueid>` gives the item that title without asking an online provider. If you add a `<uniqueid>` later, the next scan or refresh links the item to that provider, except for a movie you [detached as unmatched](#after-you-detach-a-movie-as-unmatched). If you only want a movie or series off the unmatched list and don't need your own title, description, or artwork, [**Ignore**](/docs/metadata#ignore-an-unmatched-item) does that without an `.nfo`.
 
 If an NFO had the wrong `<uniqueid>`, correct it and refresh the item. A refresh you start follows the NFO's ID, even when the item is already linked to another one, unless you chose that match with **Match Item**. Until you edit the NFO or refresh the item yourself, scheduled refreshes keep the item's match and skip an NFO whose `<uniqueid>` names a different title.
 
 Later scans and refreshes keep a title you choose with [**Match Item**](/docs/metadata#correct-a-wrong-match), even when the NFO's `<uniqueid>` names another title, and skip that NFO and its images for the item. To change the match, use **Match Item** again.
+
+## After you detach a movie as unmatched
+
+To separate a movie from a wrong match:
+
+1. Open the movie and choose **Split Versions** from its **More** menu (⋮).
+2. **Files to move** groups the files by folder. Select the checkbox beside a folder that holds a different movie, so every file in it moves. The files you leave stay with the original movie.
+3. Choose **Detach as unmatched (identify later)**, then select **Split**.
+
+The files become a separate movie. If you moved every file in their folder and **Local metadata (NFO + artwork)** is on for the library, Silo scans the folder again and gives the new movie the details from its NFO, and the images beside it. The NFO must have no provider ID and give at least one detail, such as a title or plot. Images aren't used without such an NFO.
+
+If the NFO has no title or year, the movie keeps the title or year it had after the split. Later edits to the NFO apply as they do for any movie, and [**Reset to Provider**](/docs/metadata#change-a-description-or-title) replaces your edits with the NFO's values.
+
+Silo skips an NFO that has any provider ID, such as a `<uniqueid>` or a link, even one you add later, so the movie keeps its current details and is never merged back into the title you split it from. To link it to an online title, use [**Match Item**](/docs/metadata#correct-a-wrong-match).
+
+If you later split one of its versions off, or another movie's files end up in its folder, the movie keeps its title and stays separate, but Silo stops updating it from that folder.
+
+Once a split movie has its NFO details, don't run an older version of Silo on that database, even to roll back. If you run more than one API server, stop the ones on an older version before you update the first. An older version can merge such a movie back into the title you split it from, and updating afterwards doesn't undo it.
