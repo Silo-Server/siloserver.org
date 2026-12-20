@@ -110,7 +110,9 @@ other profiles. Profile restrictions cannot grant access to libraries the
 account cannot use.
 
 The household's primary profile can configure **Maximum content rating**,
-**Maximum advisory age**, and **Restrict libraries** in the web profile editor.
+**Maximum advisory age**, **Restrict libraries**, and
+[**Hide titles with tags**](/docs/profiles#hide-titles-with-tags) in the web
+profile editor.
 See [Set parental controls](/docs/profiles#set-parental-controls) for the steps.
 When both rating limits are set, titles must pass both.
 
@@ -127,7 +129,8 @@ is set.
 A profile's rating and advisory-age limits don't apply to the titles in a
 server collection the primary profile has
 [allowed for it](/docs/profiles#allow-a-server-collection-above-a-profiles-limit).
-The profile's library limits still apply.
+The profile's library limits and
+[hidden tags](/docs/profiles#hide-titles-with-tags) still apply.
 
 Check the active profile when testing access. Use a regular household account
 and its restricted profile: administrator accounts have broader authority.
