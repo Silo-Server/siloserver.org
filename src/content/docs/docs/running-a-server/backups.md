@@ -33,6 +33,7 @@ These settings are on the same page:
 | **Nightly backups** | On | Turning it off stops nightly backups and the one Silo takes [before an update](/docs/updates#the-backup-before-an-update). **Back up now** and the backup before a partial restore still work. Saved copies stay. |
 | **Start time** | 04:00 | In the server's time zone |
 | **Copies to keep** | 7 | From 1 to 60. Nightly and manual backups count toward it. |
+| **Back up before upgrades** | On | Backs up the database before a new version changes it. Turning it off skips only that backup; see [Update Silo safely](/docs/updates#the-backup-before-an-update). |
 | **Intro detection data** | Off | Makes each backup larger. Without it, Silo analyzes a season again when its next episode arrives. |
 | **Downloaded subtitles** | On | Saves fetching them again from subtitle sites, which limit downloads per day. Subtitles people uploaded are always backed up. |
 
