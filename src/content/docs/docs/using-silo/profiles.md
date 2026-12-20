@@ -1,6 +1,6 @@
 ---
 slug: docs/profiles
-keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "rating exception"]
+keywords: ["kids profile", "child profile", "parental controls", "PIN lock", "family members", "rating exception", "profile icon", "profile photo"]
 questions: ["How do I stop my kids watching R-rated movies?", "What do I do if I forgot my profile PIN?", "How do I make the app ask who's watching every time?", "Why can't I add a new profile?", "Can my kid watch one collection above their age limit?"]
 title: Profiles, PINs, and shared devices
 description: Set parental controls, protect profiles with PINs, and choose how a shared device opens Silo.
@@ -88,6 +88,34 @@ afterwards. Use the web app for that.
    on **Child Profile** first: it fills in PG and **Choose libraries** for the
    limits you haven't set yet. Turning it off clears both limits.
 5. Select **Create Profile** or **Save Changes**.
+
+### Choose a profile picture
+
+A profile shows its initials until you pick a picture. Your server
+supplies farm pictures in five groups: **Animals**, **Farmers**, **Harvest**,
+**Buildings**, and **Machines**. Choose a group, then a picture. To go back to
+initials, select the chosen picture again.
+
+- In the web app, the pictures are under **Preset avatars** on
+  **New profile** and **Edit profile**.
+- On iPhone and iPad, on **New Profile**, tap the picture at the top and
+  choose a group from **Style**. To go back to initials, tap
+  **Use Initials**.
+- On Apple TV and in the [Mac app](/docs/native-macos), they're under
+  **Avatar** on **New Profile**.
+- On Android phones, tablets, and TVs, they're under **Avatar** when you add
+  or edit a profile.
+- On Roku, on **New Profile**, press OK on a group under **Avatar**, move down
+  to a picture, and press OK.
+
+In the web app, you can upload your own image under **Custom upload**
+instead. If the form says `Custom uploads are unavailable`, the server stores
+artwork in S3 and has no
+[private bucket](/docs/s3-storage#public-and-private-storage) for uploads.
+
+Once your server is updated, a profile that had a picture from an earlier
+version of Silo shows one of the farm animals, the same one on every device.
+Uploaded images stay as they are.
 
 ### Forgotten PIN
 
