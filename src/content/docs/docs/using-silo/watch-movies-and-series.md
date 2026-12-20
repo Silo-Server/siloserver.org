@@ -25,7 +25,8 @@ episode for you.
   begin again.
 
 You can also choose the audio and subtitle tracks on the title's page before
-you start.
+you start. To choose which language titles start in, set your
+[spoken language](/docs/preferences#choose-the-spoken-language).
 
 ## Choose a version before playback
 
