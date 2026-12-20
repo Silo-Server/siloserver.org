@@ -111,6 +111,7 @@
   {"query": "opentelemetry", "expect": ["docs/logging"]},
   {"query": "api key", "expect": ["docs/api-keys", "docs/api"]},
   {"query": "subtitles show up before the actors say anything", "expect": ["docs/subtitles"]},
+  {"query": "which devices fail to play or buffer the most", "expect": ["docs/active-playback"]},
   {"query": "movie keeps stopping to load every few minutes", "expect": ["docs/watch-movies-and-series", "docs/playback-problems"], "knownMiss": "Paraphrase with no words in common with the expected page (describes buffering)"},
   {"query": "want to get rid of the trending row for everyone on my server", "expect": ["docs/home-sections"]},
   {"query": "my phone can't see the tv", "expect": ["docs/tv-remote", "docs/help"]},
@@ -181,5 +182,7 @@
   {"query": "how many tokens is silo using", "expect": ["docs/ai-services"]},
   {"query": "how do I get silo on roku", "expect": ["docs/choose-an-app"]},
   {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]},
-  {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]}
+  {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]},
+  {"query": "change my profile icon", "expect": ["docs/profiles"]},
+  {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]}
 ]

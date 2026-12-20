@@ -19,7 +19,7 @@ Set these in `.env` beside the Compose file:
 | `SILO_DATA_ROOT` | Host directory for Silo's data (see [Docker reference](/docs/docker#data-directories)) |
 | `SILO_OMNIBUS_IMAGE` | Server image tag or digest; `SILO_IMAGE` with [separate containers](/docs/docker#run-the-services-in-separate-containers) |
 | `PUID`, `PGID` | The account Silo runs as; it needs read access to your media |
-| `POSTGRES_PASSWORD` | Password for the PostgreSQL container with separate containers, or for proxy nodes with [node access](/docs/docker#nodes-and-stop-timeouts) |
+| `POSTGRES_PASSWORD` | Password for the PostgreSQL container with separate containers, or for another Silo server with [node access](/docs/docker#nodes-and-stop-timeouts) |
 | `SECRET_KEY` | Key that encrypts stored credentials. Keep a copy: Silo can't start without it. |
 | `POSTGRES_TUNE` | Automatic PostgreSQL tuning, `auto` by default |
 
@@ -126,7 +126,7 @@ DATABASE_URL=postgres://silo:your-password@db.example.com:5432/silo?sslmode=requ
 REDIS_URL=redis://cache.example.com:6379
 ```
 
-Use the same `SECRET_KEY` for every Silo server and node. [Automatic tuning](#postgresql-tuning) stays off for a database of your own unless you set `POSTGRES_TUNE`.
+Use the same `SECRET_KEY` for every Silo server. [Automatic tuning](#postgresql-tuning) stays off for a database of your own unless you set `POSTGRES_TUNE`.
 
 The [advanced Compose file](/docs/docker#run-the-services-in-separate-containers) sets `DATABASE_URL` and `REDIS_URL` for the `silo` service directly and waits for both bundled services to be healthy, so adding different values to `.env` changes nothing there. To use existing servers with it, write a Compose file or override that:
 
@@ -134,7 +134,7 @@ The [advanced Compose file](/docs/docker#run-the-services-in-separate-containers
 - removes the `depends_on` entries for the bundled services
 - leaves out the bundled `postgres` and `redis` services
 - keeps the media, plugin, artwork, compatibility, transcode, and catalog seed mounts
-- uses the same `SECRET_KEY` for every Silo server and node
+- uses the same `SECRET_KEY` for every Silo server
 
 For example, this override replaces both bundled services and turns off automatic tuning. Set `EXTERNAL_DB_PASSWORD` in `.env`, and percent-encode any reserved characters in it:
 
@@ -158,9 +158,9 @@ docker compose -f docker-compose.advanced.yml -f your-override.yml config --quie
 
 PostgreSQL is required. Redis is optional for a single `integrated` or `api` server and required once you add proxy or transcode nodes.
 
-If several Silo installs share one Redis server, give each install its own database number in `REDIS_URL`. The number is the URL's path, such as `1` in `redis://redis.example.com:6379/1`, and a URL without one uses database 0. The main server and every node of one install use the same number. Installs on the same number mix their cached data and events, such as settings changes and live log rows.
+If several Silo installs share one Redis server, give each install its own database number in `REDIS_URL`. The number is the URL's path, such as `1` in `redis://redis.example.com:6379/1`, and a URL without one uses database 0. The main server and every other API server of one install use the same number. Installs on the same number mix their cached data and events, such as settings changes and live log rows.
 
-If you set up Redis in **Admin > Server > General** or the setup wizard instead of with `REDIS_URL`, the **Database number** field below **Connection URL** replaces the number in the URL. It shows the number in use, so give each node's `REDIS_URL` that number. Changing it requires a restart and switches Silo to another database without moving existing data.
+If you set up Redis in **Admin > Server > General** or the setup wizard instead of with `REDIS_URL`, the **Database number** field below **Connection URL** replaces the number in the URL. It shows the number in use, so give each other API server's `REDIS_URL` that number. Changing it requires a restart and switches Silo to another database without moving existing data.
 
 Start Redis before you set it up in either place. When you save a new **Connection URL** or **Database number**, Silo first connects with the new value. If it can't, Silo refuses the save and stores nothing, so it isn't left with a setting it can't start with. A number your Redis server doesn't have, such as 16 on a Redis with the default 16 databases, is refused too. Check these for each error:
 
@@ -230,7 +230,7 @@ These `.env` values adjust automatic tuning:
 
 With `POSTGRES_TUNE_MEMORY=auto`, Silo uses the container's memory limit if it has one, and the host's memory otherwise. By default, Silo tunes PostgreSQL for half of it, leaving the rest for Silo, Redis, plugins, transcodes, and the operating system. The bundled PostgreSQL shares its container with Silo, so Silo tunes it for a quarter. If Silo runs in a container with no memory limit and can only see a figure above 128 GB, it skips tuning and logs `postgres auto-tuning disabled`. Set `POSTGRES_TUNE_MEMORY`, or mount `/proc/meminfo:/host/proc/meminfo:ro` on the `silo` service as the repository's Compose files do.
 
-The main server and each proxy node open their own pool of up to **Maximum Postgres connections**, set under **Database** in **Admin > Server > General** (`20` by default). Transcode nodes don't connect to PostgreSQL. Silo raises `POSTGRES_TUNE_CONNECTIONS` to cover its own pool, but it doesn't count proxy nodes. With proxy nodes, set it to at least that number times the number of main servers and proxy nodes, plus a few for admin sessions.
+Each Silo server opens its own pool of up to **Maximum Postgres connections**, set under **Database** in **Admin > Server > General** (`20` by default). Proxy and transcode nodes don't connect to PostgreSQL. Silo raises `POSTGRES_TUNE_CONNECTIONS` to cover its own pool, but it doesn't count other servers. With more than one API server, set it to at least that number times the number of servers, plus a few for admin sessions.
 
 Silo tunes with the same `DATABASE_URL` user it runs with. The bundled database user is a superuser, so tuning works there. On an external database, that user needs superuser rights, or on PostgreSQL 15 and later `ALTER SYSTEM` on each setting Silo tunes plus `EXECUTE` on `pg_reload_conf()`. Either lets anyone holding Silo's database credential change server-wide PostgreSQL settings. If you accept that, set `POSTGRES_TUNE_MEMORY` to the memory PostgreSQL may use on the database host, and `POSTGRES_TUNE_CPUS` to that host's CPU count.
 
@@ -245,7 +245,7 @@ Plan PostgreSQL major-version upgrades separately from Silo updates.
 | `proxy` | Remote streaming node |
 | `transcode` | Remote conversion worker |
 
-A proxy node needs the shared database, Redis, and encryption key. A transcode node needs only the main server's address and a key you issue for it. See [Transcode nodes](/docs/transcode-nodes).
+A proxy or transcode node connects to the main server with the server's address and a key you issue for the node. See [Transcode nodes](/docs/transcode-nodes).
 
 ## Rate limiting
 
@@ -257,13 +257,17 @@ The account allowance covers all of the account's household profiles, sessions, 
 
 The limits also cover [Jellyfin-compatible apps](/docs/jellyfin-apps). A sign-in from one of these apps counts against the same sign-in limit as Silo's own apps and web, per client address, so switching apps doesn't reset the count. Browsing and playback in them count against the same per-address, account and server-wide limits, and images and artwork aren't limited.
 
+Some Jellyfin-compatible apps sign in again every few minutes, and a household's devices often share one address. So the sign-in limit doesn't hold back a Jellyfin-compatible sign-in from a device that signed in to the same account with its password from the same address in the last 30 days. The other limits still apply, and wrong passwords from that device still count toward [Failed sign-ins per name](#failed-sign-ins-per-name).
+
 Per-address limits count a public IPv6 address by its /64 network, so every device on one IPv6 home connection shares a limit, as devices behind one IPv4 address do. Unique local and link-local IPv6 addresses, which come only from your local network, each count on their own.
 
 If you run more than one API server, configure Redis, then set **Where counters are kept** to **Shared via Redis** so every server counts against the same limits. With **This server only**, each server keeps its own count. The change applies after a restart.
 
 ### Failed sign-ins per name
 
-Silo also counts failed password sign-ins for each username or email address, wherever they come from. After 10 failed attempts within 15 minutes, Silo locks the name for 15 minutes. Until the lock ends, every sign-in with that name gets HTTP `429` and a `Retry-After` delay, even with the right password. The web app shows `Too many failed sign-ins for this name. Try again later.` A successful sign-in clears the count.
+Silo also counts failed password sign-ins for each username or email address, wherever they come from. After 10 different wrong passwords within 15 minutes, Silo locks the name for 15 minutes. Until the lock ends, every sign-in with that name gets HTTP `429` and a `Retry-After` delay, even with the right password. The web app shows `Too many failed sign-ins for this name. Try again later.` A successful sign-in clears the count.
+
+A repeated wrong password still gets a wrong-password answer but counts only once. Each name gets up to 100 of these uncounted repeats within the 15 minutes, across all its passwords. Later repeats count as new attempts, so an app that retries an old password very often can still lock the name.
 
 The count covers every password sign-in: the web app, the Silo apps, [Jellyfin-compatible](/docs/jellyfin-apps) and [Audiobookshelf-compatible](/docs/audiobookshelf) apps, and connecting an account to an [LDAP directory](/docs/single-sign-on#connect-an-ldap-directory), which counts the directory username. A name without an account is counted and locked the same way, so the lock doesn't show which names exist.
 

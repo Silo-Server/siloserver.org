@@ -51,7 +51,7 @@ In the iPhone, iPad, Mac, and Android apps, signing in with the provider opens t
 
 People then sign in with their directory username and password in the usual sign-in form. An account that still has its own Silo password keeps signing in with that password until it's [connected to the directory](#choose-who-gets-an-account).
 
-Silo counts failed sign-ins for each directory username too. After 10 within 15 minutes, Silo [locks the name](/docs/configuration#failed-sign-ins-per-name) and stops sending its passwords to the directory for 15 minutes. If your directory locks an account after fewer wrong passwords, it can still lock the account first.
+Silo counts failed sign-ins for each directory username too. After 10 different wrong passwords within 15 minutes, Silo [locks the name](/docs/configuration#failed-sign-ins-per-name) and stops sending its passwords to the directory for 15 minutes. A repeated wrong password, such as an app retrying an old one, counts once toward Silo's limit for up to 100 repeats in 15 minutes. Silo still sends each retry to the directory, so a directory that locks accounts after a few failed attempts can lock the account before Silo does.
 
 ## Choose who gets an account
 
@@ -63,7 +63,7 @@ Connect existing Silo accounts before their owners sign in with the provider. If
 - An admin connects it on the account's **Sign-in** tab with **Connect identity**. See [Sign-in and break-glass accounts](/docs/manage-accounts#sign-in-and-break-glass-accounts).
 - **Match existing accounts by email**, under **Single sign-on**, connects a first sign-in to the regular account with the same email, when the provider says the address is verified. It's off by default. Whoever controls that address at the provider takes over the Silo account, and matching signs the account out everywhere and deletes its API keys. Turn it on only if the provider verifies every email and people can't change their own. Admin, owner, and break-glass accounts are never matched.
 
-Connecting a provider turns off the account's Silo password, unless it's a break-glass account. The person signs in with the provider from then on.
+Connecting OpenID Connect or LDAP turns off the account's Silo password unless it's a break-glass account. A break-glass account keeps it, but turning off [**Break-glass account**](/docs/manage-accounts#sign-in-and-break-glass-accounts) later can turn it off. Before the owner does that, have the person sign in through the provider in a private window and check that it opens the same Silo account. With LDAP, they choose the directory under **Sign in with** on the sign-in page, because **Automatic** uses their Silo password.
 
 ## Re-check access at the provider
 

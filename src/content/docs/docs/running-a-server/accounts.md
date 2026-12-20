@@ -68,7 +68,7 @@ Emailing the link needs [email set up](/docs/notification-delivery#set-up-email)
 
 To hand over a temporary password instead, choose **Reset password**, then **Set a temporary password**. Enter the password, keep **They must choose a new one at next sign-in** selected, and choose **Set password**. The person then signs in through the web app to replace it before using their other apps.
 
-Completing a reset link or setting a temporary password signs the account out on its devices. API keys remain active; [revoke those separately](/docs/api-keys#replace-a-key) if the account was compromised. For accounts connected to a [sign-in provider](/docs/single-sign-on), reset the password with that provider.
+Completing a reset link or setting a temporary password signs the account out on its devices. API keys remain active; [revoke those separately](/docs/api-keys#replace-a-key) if the account was compromised. For an account connected to a [sign-in provider](/docs/single-sign-on), reset the provider password with the provider. To give the account a Silo password instead, see [Sign-in and break-glass accounts](#sign-in-and-break-glass-accounts).
 
 ### Let people reset their own passwords
 
@@ -94,9 +94,19 @@ Passwords that are already set keep working, even if they don't meet the new rul
 
 When the server uses [single sign-on](/docs/single-sign-on), open the person's name in **Admin > Users** and choose the **Sign-in** tab to see how the account signs in.
 
-**Password sign-in** says whether the account can sign in with a Silo password. Connecting a sign-in provider turns it off, unless the account is break-glass. To turn it back on, for example when the account's provider is gone, choose **Set a password**. While it's off, the page header shows **Set password** where other accounts show **Reset password**.
+**Password sign-in** says whether the account can sign in with a Silo password. Connecting an OpenID Connect or LDAP provider turns it off unless the account is a break-glass account.
+
+To turn it back on for an enabled account, choose **Set a password** on the **Sign-in** tab or **Set password** where you'd usually see **Reset password** at the top of the page. Enter the **New password** and leave **Require change at next sign-in** on if the person should choose their own password. Choose **Set password**, then share the password with them.
+
+Only the server owner can turn password sign-in back on for an admin account. If you're an admin and **Password sign-in** says **Off** for your own account, ask the owner to set a Silo password for you.
+
+If **Allow password sign-in** is off for the server, only break-glass accounts can use a Silo password. A password you set for another account starts working once the setting is back on.
 
 **Break-glass account**, on admin accounts, keeps password sign-in when it's turned off for the server, so the admin can still get in if the provider is down. The server owner is break-glass by default, and only the owner can change this switch. Make sure at least one break-glass admin knows their Silo password. To sign in with it, see [If you're locked out](/docs/single-sign-on#if-youre-locked-out).
+
+Turning off **Break-glass account** also turns off **Password sign-in** if the account is connected to an OpenID Connect or LDAP provider that's on and hasn't refused the person access. Changing a break-glass admin's role to **User** does the same. The switch appears only on admin accounts, so before you change the role, turn off **Break-glass account** and check the result. While **Allow password sign-in** is off for the server, Silo blocks either change if it would leave no enabled break-glass admin who can sign in with a Silo password.
+
+If the person has a temporary Silo password, have them replace it first, or **Password sign-in** stays on. After the change, check that **Password sign-in** says **Off**. If it still says **On**, check that the provider is on and still lets the person sign in, that the **Silo public URL** is set if it's OpenID Connect, and that the person has replaced their temporary password. Once those are right, turn **Break-glass account** back on, then off again.
 
 **Sign-in provider identities** lists the provider accounts this account signs in with. Choose **Unlink** to remove one. **Connect identity** connects one by hand, but it needs the provider's exact ID for the person, which the dialog explains. It's usually easier to have the person [connect it themselves](/docs/accounts#connect-a-sign-in-provider) while they still have a Silo password.
 

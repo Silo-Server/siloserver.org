@@ -33,6 +33,11 @@ whether the stream is being converted, and [server health](/docs/server-health)
 for errors at that time. Otherwise, share the details below with the person who
 runs it.
 
+If you run the server and several people have trouble, the
+[**Problems** tab](/docs/active-playback#find-failed-starts-and-heavy-buffering)
+of **Admin > Insights** shows whether failed starts and heavy buffering cluster
+on one app, device, or play method.
+
 If Silo converts a title your device should play as it is, check the
 viewer's [quality settings](/docs/preferences#set-playback-quality) first. A
 **Resolution** below the file's size or a **Maximum bitrate** below its

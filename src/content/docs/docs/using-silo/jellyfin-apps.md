@@ -105,11 +105,14 @@ that works, the problem is in the Jellyfin-compatible sign-in; share the
 error with the person who runs your server.
 
 Silo limits repeated sign-in attempts. If the app says there were too many
-requests, wait and sign in again. After 10 failed sign-ins with the same
-username within 15 minutes, Silo locks the username for 15 minutes in every
-app, and even the right password fails until then. See
+requests, wait and sign in again. After 10 different wrong passwords for the
+same username within 15 minutes, Silo locks the username for 15 minutes in
+every app, and even the right password fails until then. See
 [After too many failed sign-ins](/docs/accounts#after-too-many-failed-sign-ins).
 A password with `#` in it, such as one with a PIN added, counts as two tries.
+If you changed your password, update it in the app. Until you do, every
+sign-in it tries with the old password fails. Silo counts those repeats only
+once, but an app that retries very often can still lock your username.
 
 If the app reports that local password sign-in is turned off on this server,
 your Silo password no longer works there. See
@@ -152,6 +155,13 @@ Some things work differently from a Jellyfin server:
 - Subtitles that are pictures, such as PGS and VobSub tracks from Blu-ray
   and DVD rips, are drawn into the video when you turn them on, so Silo
   converts the video instead of playing the file as it is.
+- People search results come up to 20 at a time. Each batch is in
+  alphabetical order, but together they aren't one alphabetical list, so the
+  person you want may not be in the first batch. Type more of their name to
+  narrow the results. If the app shows how many people matched, the number
+  can be lower than the real count until the last batch loads. One or two
+  letters match only at the start of the name or of a word after a space:
+  `an` finds Anna and Tom Anderson, but not Ryan.
 - Posters and backdrops load without signing in, as on a Jellyfin server.
   Anyone who has a title's ID can view its artwork, including titles your
   profile can't see. Titles, details, video, and subtitles still need a

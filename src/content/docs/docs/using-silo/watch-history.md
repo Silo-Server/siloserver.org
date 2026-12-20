@@ -1,7 +1,7 @@
 ---
 slug: docs/watch-history
-keywords: ["mark as seen", "already seen", "clear history", "lost my place", "jumps back", "sync between devices", "hide from continue watching", "marked watched automatically", "watched before the end"]
-questions: ["How do I mark an episode as watched?", "How do I get rid of something stuck in Continue Watching?", "Why does my spot in a movie keep jumping back?", "How do I pick up on my phone where I stopped on the TV?", "Why did an episode count as watched before it finished?"]
+keywords: ["mark as seen", "already seen", "clear history", "lost my place", "jumps back", "sync between devices", "hide from continue watching", "marked watched automatically", "watched before the end", "not in continue watching", "no resume point"]
+questions: ["How do I mark an episode as watched?", "How do I get rid of something stuck in Continue Watching?", "Why does my spot in a movie keep jumping back?", "How do I pick up on my phone where I stopped on the TV?", "Why did an episode count as watched before it finished?", "Why isn't a title I just started in Continue Watching?"]
 title: Watched status and resume progress
 description: Resume a title, correct watched status, or continue on another device.
 ---
@@ -13,8 +13,12 @@ keep their own progress.
 ## Continue or start over
 
 Open an unfinished item from **Continue Watching**, or open its page and
-select **Play** or **Resume**. **Continue Watching** also shows the next
-episode of each series you're watching. To give those episodes their own
+select **Play** or **Resume**. Silo saves your place and adds the title to
+**Continue Watching** once you've played 5% of it. The person who runs your
+server can change the 5%, or set a time into playback instead, such as
+1 minute.
+**Continue Watching** also shows the next episode of each series you're
+watching. To give those episodes their own
 **Next Up** row, open **Settings > Home Screen** in the web app and set
 **Next up episodes** to **Separate row**. On the same page,
 **Show new episodes first** moves a show you've caught up on to the front
