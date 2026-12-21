@@ -74,6 +74,18 @@ See the [privacy policy for hosted Sync](https://siloserver.org/privacy#sync) fo
 app verification and the information Cloudflare can see. If you choose
 another provider, ask its operator what it keeps.
 
+## Setup links
+
+On a server that supports setup links, a link to `connect.siloserver.org` can
+set up Silo on your phone. The site doesn't receive your server's address or
+the setup code. Cloudflare hosts it and sees standard details of each visit,
+such as your IP address. On Android, if you don't have Silo yet, Google Play
+receives the address and code so it can pass them to the app.
+
+Keep a setup link private. The code works once and expires after ten minutes.
+The [privacy policy for setup links](https://siloserver.org/privacy#setup-links) has the
+details.
+
 ## Where diagnostic reports go
 
 In the Apple and Android apps, **Settings > Diagnostics** chooses where reports

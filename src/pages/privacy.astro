@@ -3,7 +3,7 @@
 import PolicyPage from "../components/PolicyPage.astro";
 import { SITE } from "../data/siteConfig";
 
-const EFFECTIVE = "December 19, 2026";
+const EFFECTIVE = "December 21, 2026";
 const CONTACT_EMAIL = "feedback@siloserver.org";
 ---
 
@@ -369,6 +369,30 @@ const CONTACT_EMAIL = "feedback@siloserver.org";
     lose control of your keys, revoke access on each server and consider
     starting a fresh record. An operator with an older copy could share it
     with someone who still holds the old keys.
+  </p>
+
+  <h2 id="setup-links">6b. Setup links</h2>
+  <p>
+    A server that supports setup links can create one to help you set up Silo
+    on a phone or tablet. The link opens connect.siloserver.org and holds your
+    server's address and a one-time setup code after the #. The browser omits
+    this part from its web request, so the site does not receive either one.
+    If the Silo app opens the link directly, the page normally does not load.
+  </p>
+  <p>
+    The page reads the link in your browser. It uses no cookies or analytics,
+    loads nothing from other sites, and we keep no visit logs of our own.
+    Cloudflare hosts the page and processes standard access data, such as your
+    IP address, the time of your visit and your browser type. It keeps some of
+    this data under its own policies.
+  </p>
+  <p>
+    On Android, if Silo is not installed, the page sends you to Google Play.
+    Google receives your server's address and the setup code so it can pass
+    them to Silo after installation. This includes private home network
+    addresses. Setup codes work once and expire after ten minutes. Anyone with
+    the complete link may be able to use the code before then, so keep it
+    private.
   </p>
 
   <h2>7. Analytics, advertising, and sale of data</h2>
