@@ -69,6 +69,7 @@ export const sidebar = [
         "docs/manage-access",
         "docs/single-sign-on",
         "docs/reverse-proxy",
+        "docs/direct-connections",
         "docs/third-party-access",
         "docs/help-a-user",
         "docs/active-playback",
