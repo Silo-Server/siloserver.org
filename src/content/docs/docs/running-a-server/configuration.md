@@ -302,7 +302,7 @@ Silo can tune only connections that end at Silo. Behind a [reverse proxy](/docs/
 
 ## Direct connection settings
 
-These set the UDP port for direct connections and how Silo and devices send over them. Silo uses them only after an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**. Set them in `.env`, then recreate the container with `docker compose up -d`. Silo reads them only when it starts.
+These set the UDP port for direct connections and how Silo and devices send over them. Direct connections are on unless an administrator turns off **Enable direct connections** in **Admin > Server > Network Access**, and Silo uses these settings only while they're on. Set them in `.env`, then recreate the container with `docker compose up -d`. Silo reads them only when it starts.
 
 | Variable | Default | Values |
 | --- | --- | --- |
