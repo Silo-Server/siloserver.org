@@ -216,7 +216,7 @@ speed for the device and network. A speed that starts with "Faster than" is the
 least the connection has managed, from a short test or from playback, rather
 than a full measurement.
 
-On Apple and Android devices, **Test speed** also measures the
+Outside your home network, **Test speed** on Apple and Android devices also measures the
 [direct connection](/docs/direct-connections) to your server, if it offers
 one, and shows it as **Direct connection speed**. The test then takes a little
 longer. **Direct unavailable** means the app couldn't connect directly during

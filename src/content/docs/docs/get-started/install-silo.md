@@ -54,6 +54,7 @@ services:
       PORT: "8080"
       JF_PORT: "8096"
       ABS_PORT: "13378"
+      SILO_NET_DIRECT_UDP_PORT: ${SILO_NET_DIRECT_UDP_PORT:-8094}
       ENABLE_REDIS: ${ENABLE_REDIS:-true}
     ports:
       - "${PORT:-8090}:8080"
