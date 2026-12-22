@@ -26,19 +26,19 @@ At home, the apps use your server's [local address](/docs/reverse-proxy#other-ad
 ## Let devices connect
 
 1. Give your server an [HTTPS address](/docs/reverse-proxy) with a certificate devices trust, through a reverse proxy or a tunnel, and have people sign in to the app with it. The app sets up each direct connection through that address, so keep the proxy or tunnel running.
-2. Publish UDP port `8094` from the container. If your Compose file doesn't have this line under `ports` in the `silo` service, add it and run `docker compose up -d`:
+2. Publish UDP port `8094` from the container. To use another port, first set it in `.env`, as in [Direct connection port](/docs/docker#direct-connection-port), and use it in the next two steps. If your Compose file doesn't have this line under `ports` in the `silo` service, add it:
 
    ```yaml
    - "${SILO_NET_DIRECT_UDP_PORT:-8094}:${SILO_NET_DIRECT_UDP_PORT:-8094}/udp"
    ```
 
-   To use another port, see [Direct connection port](/docs/docker#direct-connection-port), and use that port in the next two steps.
+   After changing either file, run `docker compose up -d`.
 3. Allow UDP port `8094` through the host's firewall, if it has one.
 4. On your router, forward UDP port `8094` to the same port on the Silo host. Silo also asks the router to do this by itself, but from Docker's default network the request usually doesn't reach it. If you can't forward ports, skip this step: some devices can still connect directly.
 
 ## Check that it works
 
-1. In the web app, open **Admin > Server > Network Access**. At the top of the **Direct connections** section, wait until **Direct connections** shows **On**. For about 90 seconds after Silo starts, it can show **Waiting to become the direct connection host**.
+1. In the web app, open **Admin > Server > Network Access**. Under **Direct connections**, if **Enable direct connections** is off, turn it on and save. Then wait until **Direct connections** at the top of the section shows **On**. For about 90 seconds after Silo starts, it can show **Waiting to become the direct connection host**.
 2. On a phone, turn Wi-Fi off and play a video in the Silo app.
 3. Back in the web app, look for the phone under **Connected devices**, with its account and address.
 
@@ -74,7 +74,7 @@ Two rows under **Network** describe your router. Neither one tests a forward you
 - **Port mapping** shows **No router found** or **Router does not support port mapping** when Silo couldn't ask your router to forward the port. This is normal with Docker's default network. Forward the port yourself.
 - **NAT mapping** shows **Public address varies by destination** when your router or internet provider makes direct connections harder. Forward the port yourself. Behind carrier-grade NAT, where you can't, some devices may never connect directly.
 
-If all of that is right, the app may have chosen the usual route. On Wi-Fi or a wired network outside your home, unless it's metered, the app compares the two with a short speed test. When the direct connection is slow and the usual route is much faster, the app uses the usual route on that network for up to a day. To compare them again, stop playback and select [**Test speed**](/docs/preferences#test-your-connection-speed) in the app's **Settings > Playback**. Speed tests aren't available on mobile data.
+If all of that is right, the app may have chosen the usual route. With [**Automatic speed tests**](/docs/playback#limit-connection-speed-tests) on, the app compares the two on Wi-Fi or a wired network outside your home, unless it's metered. When the direct connection is slow and the usual route is much faster, the app uses the usual route on that network for up to a day. To compare them again, stop playback and select [**Test speed**](/docs/preferences#test-your-connection-speed) in the app's **Settings > Playback**. Speed tests aren't available on mobile data.
 
 When a device can't connect directly, a video can take several seconds longer to start after you open the app or change networks. If none of your devices can connect this way, [turn direct connections off](#turn-direct-connections-off).
 
