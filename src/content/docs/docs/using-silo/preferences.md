@@ -216,6 +216,11 @@ speed for the device and network. A speed that starts with "Faster than" is the
 least the connection has managed, from a short test or from playback, rather
 than a full measurement.
 
+On Apple and Android devices, **Test speed** also measures the
+[direct connection](/docs/direct-connections) to your server, if it offers
+one, and shows it as **Direct connection speed**. **Direct unavailable** means
+the device couldn't connect that way, so video uses the server's usual address.
+
 Speed tests don't run on mobile data or a metered network. There the group
 says that tests are skipped, and **Test speed** is hidden.
 

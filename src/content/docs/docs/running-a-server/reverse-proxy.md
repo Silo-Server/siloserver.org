@@ -13,7 +13,7 @@ If your connection is behind carrier-grade NAT or you cannot change router rules
 ## Set up HTTPS with Caddy
 
 1. Point your chosen hostname, for example `silo.example.com`, at your public address.
-2. Forward inbound TCP ports 80 and 443 to Caddy. Keep PostgreSQL, Redis, metrics, and Silo's own ports off the public internet.
+2. Forward inbound TCP ports 80 and 443 to Caddy. Keep PostgreSQL, Redis, metrics, and Silo's own TCP ports off the public internet.
 3. Add this site to your existing Caddyfile, replacing the hostname:
 
 ```text
@@ -92,6 +92,8 @@ You can also set `SILO_WEB_MEDIA_URL` in `.env` and recreate the container; whil
 If your proxy already serves Silo over HTTP/1.1 only, as the nginx site in [Reverse proxy examples](/docs/proxy-examples) does, you don't need a media address: the web app reads over several connections on the main address. Files a [proxy node](/docs/transcode-nodes) sends don't use the media address; the web app reads them from the node itself, over several connections when the node answers over HTTP/1.1.
 
 ## Other addresses clients use
+
+Away from home, the Silo apps on Apple and Android devices can stream video straight from your server over UDP instead of through your proxy. This is on by default and gives signed-in devices your server's public address. See [Direct connections](/docs/direct-connections).
 
 Remote proxy nodes, S3 storage, and the [media address](#speed-up-web-playback-away-from-home) each use their own address, not your main Silo address. Make sure each one you use is reachable from viewers' devices over HTTPS.
 
