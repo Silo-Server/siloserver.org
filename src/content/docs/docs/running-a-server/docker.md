@@ -157,7 +157,9 @@ If you've changed `ABS_PORT`, check that the `silo` service in your `docker-comp
 
 ### Direct connection port
 
-The current Compose files publish UDP port `8094` for direct connections. Nothing listens on it until an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**.
+The current Compose files publish UDP port `8094` for direct connections. Silo listens on it from the first start so the Silo apps on Apple and Android devices can stream straight from your server instead of through your reverse proxy. If a device can't connect that way, it uses your server's usual address.
+
+While direct connections are on, Silo asks your router to forward the port automatically and asks public STUN servers for your server's public address. It gives that address to signed-in devices, even if your reverse proxy or tunnel normally hides it. To stop only the router request, turn off **Port mapping** under **Advanced**. To stop all of it, turn off **Enable direct connections** in **Admin > Server > Network Access**.
 
 If another service on the host already uses UDP port `8094`, the container doesn't start. Set `SILO_NET_DIRECT_UDP_PORT` to a free port in `.env`. Silo tells devices the port it listens on, so the Compose files publish the same number on the host and in the container, and this one variable sets both.
 
