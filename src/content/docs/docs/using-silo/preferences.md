@@ -218,8 +218,11 @@ than a full measurement.
 
 On Apple and Android devices, **Test speed** also measures the
 [direct connection](/docs/direct-connections) to your server, if it offers
-one, and shows it as **Direct connection speed**. **Direct unavailable** means
-the device couldn't connect that way, so video uses the server's usual address.
+one, and shows it as **Direct connection speed**. The test then takes a little
+longer. **Direct unavailable** means the app couldn't connect directly during
+the test. To see how a video is streaming, check
+[**Connection path**](/docs/direct-connections#check-that-it-works) in the
+player.
 
 Speed tests don't run on mobile data or a metered network. There the group
 says that tests are skipped, and **Test speed** is hidden.

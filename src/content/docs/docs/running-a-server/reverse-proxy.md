@@ -93,7 +93,7 @@ If your proxy already serves Silo over HTTP/1.1 only, as the nginx site in [Reve
 
 ## Other addresses clients use
 
-Away from home, the Silo apps on Apple and Android devices can stream video straight from your server over UDP instead of through your proxy. This is on by default and gives signed-in devices your server's public address. See [Direct connections](/docs/direct-connections).
+Away from home, the Silo apps on Apple and Android devices can stream video straight from your server over UDP instead of through your proxy. This is on by default and gives those apps your server's public address once someone is signed in. See [Direct connections](/docs/direct-connections).
 
 Remote proxy nodes, S3 storage, and the [media address](#speed-up-web-playback-away-from-home) each use their own address, not your main Silo address. Make sure each one you use is reachable from viewers' devices over HTTPS.
 

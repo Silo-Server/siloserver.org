@@ -1,7 +1,7 @@
 ---
 slug: docs/direct-connections
-keywords: ["UDP 8094", "port 8094", "peer to peer", "P2P", "NAT traversal", "UPnP", "bypass reverse proxy", "hide my home IP"]
-questions: ["Why is Silo listening on UDP port 8094?", "Can video skip my reverse proxy?", "How do I know if my phone is streaming straight from the server?", "How do I stop Silo sharing my public IP address?", "Do I need to forward a port for the apps?"]
+keywords: ["UDP 8094", "port 8094", "peer to peer", "P2P", "NAT traversal", "bypass reverse proxy", "hide my home IP"]
+questions: ["Why is Silo listening on UDP port 8094?", "Can video skip my reverse proxy?", "Is my phone streaming straight from my server?", "How do I stop Silo sharing my public IP address?", "Do I need to forward a port for the apps?"]
 title: Direct connections
 description: Let the Silo apps stream video straight from your server without going through your reverse proxy, check that it works, or turn it off.
 ---
@@ -12,7 +12,7 @@ Direct connections are on by default, and viewers have nothing to set up. When a
 
 ## What uses a direct connection
 
-Movies and episodes that your main server sends to the Silo apps can use a direct connection, including video the server converts. Everything else uses your server's usual address:
+Movies and episodes that your main server sends to the Silo apps can use a direct connection, including video the server converts. These don't use one:
 
 - Signing in, browsing, artwork, and downloads.
 - Audiobooks, [Watch Party](/docs/watch-together), and video sent to another screen with AirPlay or casting.
@@ -52,7 +52,7 @@ To see which way a video is playing, look for **Connection path** in the app's p
 | Android phone and tablet | Player settings, then **Playback stats** under **Advanced** |
 | Android TV | **Stats** under **Playback** in the player's panel |
 
-**Direct** is a direct connection, **Local** is your home network, and **Regular** is your server's usual address.
+**Direct** is a direct connection, **Local** is your home network, and **Regular** is the usual route, through your server's address or a proxy node.
 
 ## If devices don't connect directly
 
@@ -64,7 +64,7 @@ Select **Run check** under **Direct connections**, then look for these:
 - **No router found** or **Router does not support port mapping**, beside **Port mapping**, means Silo couldn't ask your router to forward the port. Forward it yourself.
 - **Public address varies by destination**, beside **NAT mapping**, means your router or internet provider makes direct connections harder. Forward the port yourself. Behind carrier-grade NAT, where you can't, some devices may never connect directly.
 
-If the server looks ready but **Connection path** still shows **Regular**, the app may have chosen it. On Wi-Fi or a wired network, the app compares the two with a short speed test. When the direct connection is slow and the usual address is much faster, the app uses the usual address on that network for up to a day. To compare them again, select [**Test speed**](/docs/preferences#test-your-connection-speed) in the app's **Settings > Playback**.
+If the server looks ready but **Connection path** still shows **Regular**, the app may have chosen it. Away from home, on Wi-Fi or a wired network that isn't metered, the app compares the two with a short speed test. When the direct connection is slow and the usual route is much faster, the app uses the usual route on that network for up to a day. To compare them again, stop playback and select [**Test speed**](/docs/preferences#test-your-connection-speed) in the app's **Settings > Playback**. Speed tests aren't available on mobile data.
 
 When a device can't connect directly, the first video after opening the app can take a few seconds longer to start. If none of your devices can connect this way, [turn direct connections off](#turn-direct-connections-off).
 
@@ -82,7 +82,7 @@ A DNS name must point to your router or server itself. A name that goes through 
 
 Video is encrypted, and it goes only between the device and your server, never through a relay. To make that possible:
 
-- Devices signed in to your server get its public and local IP addresses, even if a reverse proxy or tunnel normally hides them.
+- Apple and Android apps signed in to your server get its public and local IP addresses, even if a reverse proxy or tunnel normally hides them.
 - Silo and the apps ask [public STUN servers](/docs/privacy#services-the-server-contacts) for their own public addresses. To use others, change **STUN servers** under **Advanced**.
 - Silo asks your router to forward the port using UPnP, NAT-PMP, or PCP. To stop only this, turn off **Port mapping** under **Advanced**.
 
