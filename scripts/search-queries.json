@@ -184,5 +184,8 @@
   {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]},
   {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]},
   {"query": "change my profile icon", "expect": ["docs/profiles"]},
-  {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]}
+  {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]},
+  {"query": "udp 8094", "expect": ["docs/direct-connections", "docs/docker"]},
+  {"query": "stream without going through my proxy", "expect": ["docs/direct-connections"]},
+  {"query": "hide my home ip", "expect": ["docs/direct-connections"]}
 ]

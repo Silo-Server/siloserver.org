@@ -30,6 +30,7 @@ outside provider have their own policies.
 | [AI text model](/docs/ai-services) | When subtitle or description translation runs | Subtitle text, or descriptions and taglines | No |
 | AI speech-to-text model | When Silo creates subtitles from audio | The audio track, in chunks | No |
 | Embedding model for recommendations | During scheduled recommendation jobs | Catalog text | No |
+| STUN servers run by Cloudflare and Google, for [direct connections](/docs/direct-connections) | While direct connections are on. The Apple and Android apps contact them too | A request that returns the sender's public IP address | Yes. An administrator can choose other servers or turn direct connections off |
 | Silo Push Relay (`push.siloserver.org`) | When a notification needs to reach a phone or tablet that allowed notifications | A content-free wake-up: the device's push token and delivery IDs, with no titles, message text, or server address | Yes on new servers. See [mobile push](/docs/notification-delivery#mobile-push) |
 | The browser's push service | When a browser that allowed notifications needs one | The encrypted notification, including its title and text | Yes |
 | Email (SMTP), Discord, and webhooks | When a [notification](/docs/notification-delivery) or email is sent through that channel | The notification or email content | No. Each needs setup |

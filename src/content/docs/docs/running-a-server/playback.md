@@ -130,7 +130,7 @@ It applies when Silo copies the video of an MKV or WebM file for most devices. O
 
 The Silo apps test each device's connection so that **Auto** can choose a quality that fits before playback starts. Both settings are under **Connection speed tests** on **Admin > Playback > Settings**:
 
-- **Automatic speed tests**, on by default, lets apps run a short test when the server has no current reading for a device on its network. Each automatic test downloads up to 100 MB. Turn it off to save bandwidth. Viewers can still run **Test speed** in their [settings](/docs/preferences#test-your-connection-speed), which downloads up to 1 GB.
+- **Automatic speed tests**, on by default, lets apps run a short test when they need a new reading for a device on its network, or need to compare a [direct connection](/docs/direct-connections) with the usual route. Each automatic test downloads up to 100 MB, or up to 200 MB when it compares the two. Turn it off to save bandwidth. Viewers can still run **Test speed** in their [settings](/docs/preferences#test-your-connection-speed). It downloads up to 1 GB, or up to 1.5 GB on Android when it also tests a direct connection.
 - **Keep a reading for** sets how long a reading lasts, from 1 to 30 days, 7 by default. Apps test again once their reading is older.
 
 Silo limits how many tests run at once and how much each account downloads in tests, and asks apps to try again later beyond that. Apps don't test on mobile data or metered networks, or while something plays.

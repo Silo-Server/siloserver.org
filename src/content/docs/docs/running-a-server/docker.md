@@ -53,7 +53,7 @@ docker run -d --name silo \
   -e SECRET_KEY='replace-with-the-generated-key' \
   -e PUID=1000 -e PGID=1000 \
   -e ENABLE_REDIS=true \
-  -p 8090:8080 -p 8096:8096 -p 13378:13378 \
+  -p 8090:8080 -p 8096:8096 -p 13378:13378 -p 8094:8094/udp \
   -v /opt/silo/config:/config \
   -v /srv/media:/mnt/media:ro \
   -v /opt/silo/transcode:/tmp/silo-transcode \
@@ -157,7 +157,7 @@ If you've changed `ABS_PORT`, check that the `silo` service in your `docker-comp
 
 ### Direct connection port
 
-The current Compose files publish UDP port `8094` for direct connections. Nothing listens on it until an administrator turns on **Enable direct connections** in **Admin > Server > Network Access**.
+The current Compose files publish UDP port `8094` for [direct connections](/docs/direct-connections), which let the Silo apps on Apple and Android devices stream video straight from your server. Silo listens on it from the first start unless an administrator turns off **Enable direct connections** in **Admin > Server > Network Access**.
 
 If another service on the host already uses UDP port `8094`, the container doesn't start. Set `SILO_NET_DIRECT_UDP_PORT` to a free port in `.env`. Silo tells devices the port it listens on, so the Compose files publish the same number on the host and in the container, and this one variable sets both.
 
