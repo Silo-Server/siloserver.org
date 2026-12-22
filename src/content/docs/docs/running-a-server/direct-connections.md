@@ -32,7 +32,7 @@ At home, the apps use your server's [local address](/docs/reverse-proxy#other-ad
    - "${SILO_NET_DIRECT_UDP_PORT:-8094}:${SILO_NET_DIRECT_UDP_PORT:-8094}/udp"
    ```
 
-   To use another port, see [Direct connection port](/docs/docker#direct-connection-port).
+   To use another port, see [Direct connection port](/docs/docker#direct-connection-port), and use that port in the next two steps.
 3. Allow UDP port `8094` through the host's firewall, if it has one.
 4. On your router, forward UDP port `8094` to the same port on the Silo host. Silo also asks the router to do this by itself, but from Docker's default network the request usually doesn't reach it. If you can't forward ports, skip this step: some devices can still connect directly.
 
