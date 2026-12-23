@@ -1,7 +1,7 @@
 ---
 slug: docs/updates
-keywords: ["upgrade", "new version", "update Silo", "latest version", "pull image"]
-questions: ["How do I roll back after a bad upgrade?", "Why is Silo stuck unhealthy after updating?", "How do I switch from separate postgres containers to one?", "Why won't Meilisearch start after updating?", "Why did my proxy node stop working after an update?"]
+keywords: ["upgrade", "new version", "update Silo", "latest version", "pull image", "disable backup before upgrade"]
+questions: ["How do I roll back after a bad upgrade?", "Why is Silo stuck unhealthy after updating?", "How do I switch from separate postgres containers to one?", "Why won't Meilisearch start after updating?", "Why did my proxy node stop working after an update?", "Can I skip the backup before an upgrade?"]
 title: Update Silo safely
 description: Back up, pull the new image, and check the server after an update.
 ---
@@ -55,7 +55,9 @@ It holds the database only, not uploaded files, so it can't be opened for restor
 
 The backup adds to the time Silo takes to start. If it fails, Silo doesn't migrate or start, and the log gives the reason. To start once without it, set `SILO_SKIP_BACKUP_BEFORE_MIGRATE=true` in `.env`, recreate the container, and remove the line after that start. If the migrations fail and Silo starts again, it reuses the same backup for up to 6 hours instead of taking another each time.
 
-If your database is already protected another way, such as filesystem snapshots or a managed PostgreSQL service with point-in-time recovery, turn off **Back up before upgrades** in **Admin > Server > Backups**, or set `SILO_BACKUP_BEFORE_UPGRADE=false` in `.env`. Nightly and manual backups keep running. Without this backup, the way back from a failed update is your own copy or the last nightly or manual backup, which lacks anything changed since.
+If your database is already protected another way, such as filesystem snapshots or a managed PostgreSQL service with point-in-time recovery, you can turn this backup off for every update. In **Admin > Server > Backups**, turn off **Back up before upgrades** and choose **Save**. Nightly and manual backups keep running. Without this backup, the way back from a failed update is your own copy or the last nightly or manual backup, which lacks anything changed since.
+
+To turn it off from the environment instead, set `SILO_BACKUP_BEFORE_UPGRADE=false` in `.env` before you recreate the container for the update. Silo [saves the value](/docs/configuration#server-settings-from-the-environment), so removing the line later doesn't turn the backup back on. Turn it on again on the Backups page.
 
 Silo skips the backup, and logs the reason, on a new install, when per-user data is in SQLite, when it has nowhere to keep backups, and when backups go to a bucket whose [`SECRET_KEY` you haven't confirmed](/docs/backups#keep-a-copy-of-secret_key).
 
