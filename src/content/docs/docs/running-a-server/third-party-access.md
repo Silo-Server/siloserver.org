@@ -54,4 +54,4 @@ Seerr (formerly Jellyseerr) connects to Silo as a Jellyfin server, but its setup
 
 ## External Autoscan
 
-If you run external [Autoscan](https://github.com/l3uddz/autoscan#silo) (`l3uddz/autoscan` 1.8.0 or later), use its `silo` target with Silo's web address; it doesn't need Jellyfin compatibility. Older Autoscan releases and forks using the `jellyfin` target still connect through the Jellyfin port. See [External Autoscan](/docs/autoscan#external-autoscan), or use Silo's built-in [Autoscan sources](/docs/autoscan#autoscan-sources) for a new setup.
+[External Autoscan](/docs/autoscan#external-autoscan) needs Jellyfin compatibility only when it uses the `jellyfin` target. Autoscan 1.8.0 and later (`l3uddz/autoscan`) has a `silo` target that connects to Silo's web address directly. For a new setup, use Silo's built-in [Autoscan sources](/docs/autoscan#autoscan-sources).
