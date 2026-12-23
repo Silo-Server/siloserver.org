@@ -1,7 +1,7 @@
 ---
 slug: docs/updates
-keywords: ["upgrade", "new version", "update Silo", "latest version", "pull image"]
-questions: ["How do I roll back after a bad upgrade?", "Why is Silo stuck unhealthy after updating?", "How do I switch from separate postgres containers to one?", "Why won't Meilisearch start after updating?", "Why did my proxy node stop working after an update?"]
+keywords: ["upgrade", "new version", "update Silo", "latest version", "pull image", "disable backup before upgrade"]
+questions: ["How do I roll back after a bad upgrade?", "Why is Silo stuck unhealthy after updating?", "How do I switch from separate postgres containers to one?", "Why won't Meilisearch start after updating?", "Why did my proxy node stop working after an update?", "Can I skip the backup before an upgrade?"]
 title: Update Silo safely
 description: Back up, pull the new image, and check the server after an update.
 ---
@@ -49,11 +49,15 @@ Migrations stop after 20 minutes by default. For a very large library, or when t
 
 ## The backup before an update
 
-When a new version has database migrations to apply, Silo backs up the database first, unless [**Nightly backups**](/docs/backups#change-the-schedule-and-whats-included) is off. The copy goes where your other backups go and shows as **Taken before an upgrade** in **Admin > Server > Backups**. Silo keeps it until the update has finished, and keeps the 2 newest.
+When a new version has database migrations to apply, Silo backs up the database first, unless [**Nightly backups** or **Back up before upgrades**](/docs/backups#change-the-schedule-and-whats-included) is off. The copy goes where your other backups go and shows as **Taken before an upgrade** in **Admin > Server > Backups**. Silo keeps it until the update has finished, and keeps the 2 newest.
 
 It holds the database only, not uploaded files, so it can't be opened for restoring parts. Use it to [restore the whole server](/docs/restore#restore-the-whole-server) if the update goes wrong. It doesn't replace your own copy of `.env`, `SECRET_KEY`, and the data directories from [Before you update](#before-you-update).
 
 The backup adds to the time Silo takes to start. If it fails, Silo doesn't migrate or start, and the log gives the reason. To start once without it, set `SILO_SKIP_BACKUP_BEFORE_MIGRATE=true` in `.env`, recreate the container, and remove the line after that start. If the migrations fail and Silo starts again, it reuses the same backup for up to 6 hours instead of taking another each time.
+
+If your database is already protected another way, such as filesystem snapshots or a managed PostgreSQL service with point-in-time recovery, you can turn this backup off for every update. In **Admin > Server > Backups**, turn off **Back up before upgrades** and choose **Save**. Nightly and manual backups keep running. Without this backup, the way back from a failed update is your own copy or the last nightly or manual backup, which lacks anything changed since.
+
+To turn it off from the environment instead, set `SILO_BACKUP_BEFORE_UPGRADE=false` in `.env` before you recreate the container for the update. Silo [saves the value](/docs/configuration#server-settings-from-the-environment), so removing the line later doesn't turn the backup back on. Turn it on again on the Backups page.
 
 Silo skips the backup, and logs the reason, on a new install, when per-user data is in SQLite, when it has nowhere to keep backups, and when backups go to a bucket whose [`SECRET_KEY` you haven't confirmed](/docs/backups#keep-a-copy-of-secret_key).
 
