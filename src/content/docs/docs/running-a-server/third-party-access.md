@@ -52,6 +52,6 @@ Jellyfin for Android TV 0.19 and later plays with this off. Silo's own apps, the
 
 Seerr (formerly Jellyseerr) connects to Silo as a Jellyfin server, but its setup can't finish with a Silo account, because Silo doesn't report any account as a Jellyfin administrator. If your Seerr already connects to Silo, people sign in to it with their Silo accounts, the same way they [sign in to Jellyfin apps with a profile](/docs/jellyfin-apps#sign-in-with-your-profile).
 
-## Legacy Autoscan
+## External Autoscan
 
-An external Autoscan service connects through the Jellyfin port. New setups should use Silo's built-in [Autoscan sources](/docs/autoscan) instead.
+[External Autoscan](/docs/autoscan#external-autoscan) needs Jellyfin compatibility only when it uses the `jellyfin` target. Autoscan 1.8.0 and later (`l3uddz/autoscan`) has a `silo` target that connects to Silo's web address directly. For a new setup, use Silo's built-in [Autoscan sources](/docs/autoscan#autoscan-sources).

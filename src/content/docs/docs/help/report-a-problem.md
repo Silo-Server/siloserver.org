@@ -101,8 +101,11 @@ send it the private way they ask for.
 Say whether the server can read the file, not just whether you can see it on
 your computer. For Docker, include the host-to-container path mapping.
 
-For [Autoscan](/docs/autoscan), include the source type, the reported file
-path, the path after rewrites, the Silo library root, and the error from
-**Admin > Autoscan > Activity**. For the legacy external Autoscan target, add its protocol and
-configuration. Replace private folder names the same way everywhere, so the
-paths still line up.
+For built-in [Autoscan sources](/docs/autoscan#autoscan-sources), include the
+source type, the reported file path, the path after rewrites, the Silo library
+root, and the error from **Admin > Autoscan > Activity**. For
+[external Autoscan](/docs/autoscan#external-autoscan), include its version,
+target type (`silo` or `jellyfin`), rewrite rules, the Silo library root, and
+the error from Autoscan's log; remove API keys, passwords, and private
+addresses before sharing any configuration. Replace private folder names the
+same way everywhere, so the paths still line up.
