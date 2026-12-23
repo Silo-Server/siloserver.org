@@ -53,9 +53,9 @@ When a new version has database migrations to apply, Silo backs up the database 
 
 It holds the database only, not uploaded files, so it can't be opened for restoring parts. Use it to [restore the whole server](/docs/restore#restore-the-whole-server) if the update goes wrong. It doesn't replace your own copy of `.env`, `SECRET_KEY`, and the data directories from [Before you update](#before-you-update).
 
-The backup adds to the time Silo takes to start. If it fails, Silo doesn't migrate or start, and the log gives the reason. To start once without it, set `SILO_SKIP_BACKUP_BEFORE_MIGRATE=true` in `.env`, recreate the container, and remove the line after that start.
+The backup adds to the time Silo takes to start. If it fails, Silo doesn't migrate or start, and the log gives the reason. To start once without it, set `SILO_SKIP_BACKUP_BEFORE_MIGRATE=true` in `.env`, recreate the container, and remove the line after that start. If the migrations fail and Silo starts again, it reuses the same backup for up to 6 hours instead of taking another each time.
 
-If your database is already protected another way, such as filesystem snapshots or a managed PostgreSQL service with point-in-time recovery, turn off **Back up before upgrades** in **Admin > Server > Backups**, or set `SILO_BACKUP_BEFORE_UPGRADE=false` in `.env`. Nightly and manual backups keep running. Without this backup, the way back from a failed update is your own copy or the last nightly or manual backup, which lacks anything changed since. If the migrations fail and Silo starts again, it reuses the same backup for up to 6 hours instead of taking another each time.
+If your database is already protected another way, such as filesystem snapshots or a managed PostgreSQL service with point-in-time recovery, turn off **Back up before upgrades** in **Admin > Server > Backups**, or set `SILO_BACKUP_BEFORE_UPGRADE=false` in `.env`. Nightly and manual backups keep running. Without this backup, the way back from a failed update is your own copy or the last nightly or manual backup, which lacks anything changed since.
 
 Silo skips the backup, and logs the reason, on a new install, when per-user data is in SQLite, when it has nowhere to keep backups, and when backups go to a bucket whose [`SECRET_KEY` you haven't confirmed](/docs/backups#keep-a-copy-of-secret_key).
 
