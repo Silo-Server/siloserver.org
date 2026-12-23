@@ -103,6 +103,6 @@ your computer. For Docker, include the host-to-container path mapping.
 
 For [Autoscan](/docs/autoscan), include the source type, the reported file
 path, the path after rewrites, the Silo library root, and the error from
-**Admin > Autoscan > Activity**. For the legacy external Autoscan target, add its protocol and
-configuration. Replace private folder names the same way everywhere, so the
-paths still line up.
+**Admin > Autoscan > Activity**. For an [external Autoscan](/docs/autoscan#external-autoscan)
+service, add its target type (`silo` or `jellyfin`) and configuration. Replace
+private folder names the same way everywhere, so the paths still line up.

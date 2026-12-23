@@ -135,8 +135,10 @@ Old titles stay until the next full library scan when:
 - Nothing reported the change, for example in a library on a network share with no autoscan source. Sonarr and Radarr polling sources don't report deletes either.
 - The folder is in an ebook or comic library. **Admin > Libraries** shows **Partial scan** for the library until that scan runs.
 
-## Legacy external Autoscan
+## External Autoscan
 
-An existing external Autoscan service can connect through Silo's Jellyfin-compatible port. It needs an admin API key, and its own regular-expression rewrites must produce paths inside Silo's libraries. It doesn't use Silo's source settings.
+If you already run [Autoscan](https://github.com/l3uddz/autoscan#silo) (`l3uddz/autoscan` 1.8.0 or later), configure its `silo` target with Silo's web address and an unscoped admin [API key](/docs/api-keys#create-a-key-in-the-admin-interface). It connects to Silo's API directly and doesn't need [Jellyfin compatibility](/docs/third-party-access).
 
-If an existing external Autoscan stops working, make sure [Jellyfin compatibility](/docs/third-party-access) is on. For a new setup, use the built-in sources above.
+Older Autoscan releases and forks without a `silo` target connect through Silo's Jellyfin-compatible port instead, using Autoscan's `jellyfin` target and an unscoped admin API key. If one stops working, make sure [Jellyfin compatibility](/docs/third-party-access) is on.
+
+With either target, Autoscan uses its own regular-expression rewrites, which must produce paths inside Silo's libraries. It doesn't use Silo's source settings, and its requests don't appear in **Admin > Autoscan > Activity**; running and queued scans appear on the **Scan Activity** tab in **Admin > Libraries**. For a new setup, use the built-in sources above.
