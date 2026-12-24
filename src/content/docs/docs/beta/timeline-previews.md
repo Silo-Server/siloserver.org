@@ -24,11 +24,17 @@ previews for the libraries an administrator turns them on for.
    shows a badge such as **Previews 84%** while it works, and
    **Previews ready** when it's done.
 
-If a `.trickplay` folder or `.bif` file made by another tool sits beside the
-video, Silo uses it instead of making its own. To stop Silo making previews for
-videos without one, leave **Generate seek previews** on and turn off **Generate
-missing previews with FFmpeg**, which appears below it in the library's
-settings. Previews Silo already made stay.
+If another tool already made previews for a video, Silo uses those instead of
+making its own. They have to sit beside the video and share its file name, such
+as `Movie Name (2024).trickplay` or `Movie Name (2024).bif` for
+`Movie Name (2024).mkv`. A `.trickplay` folder usually doesn't record the time
+between its images, so set the other tool to the same interval as Silo's
+[**Seek preview interval**](#change-the-size-and-spacing-of-previews).
+Otherwise the images can show the wrong moment.
+
+To stop Silo making previews for videos without them, leave **Generate seek
+previews** on and turn off **Generate missing previews with FFmpeg**, which
+appears below it in the library's settings. Previews Silo already made stay.
 
 Silo stores the previews in [artwork storage](/docs/s3-storage#choose-artwork-storage).
 Turning **Generate seek previews** off deletes the library's previews. Until a file has
@@ -39,7 +45,8 @@ previews, each app falls back as described below.
 These settings are in **Admin > Playback > Settings**, under **Preview images**.
 Select **Save** after a change. Silo then regenerates the previews it made and
 checks imported ones again in the background, which can take a long time on a
-large library.
+large library. In a library with **Generate missing previews with FFmpeg**
+turned off, the previews Silo already made stay as they are.
 
 - **Seek preview interval** is the time between previews, 10 seconds by default.
   A longer interval makes fewer images and uses less storage.
