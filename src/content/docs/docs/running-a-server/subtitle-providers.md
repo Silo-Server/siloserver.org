@@ -8,13 +8,13 @@ description: Connect subtitle search providers, sync subtitles to the audio, and
 
 Configure a subtitle provider when viewers need to search for tracks that are missing from a media file. AI translation and transcription have [separate settings](/docs/ai-services).
 
-Silo doesn't download subtitles on its own. Once a provider is connected, people search for a track and choose one while watching.
+Silo doesn't download subtitles on its own. Once a provider is connected, people search for a track in the player, or from a title's page in the web app.
 
 ## Connect a provider
 
 1. Open **Admin > Integrations > Providers**.
 2. Open a provider under **Subtitle providers**.
-3. Enter its required credentials. OpenSubtitles needs the username and password of an account on opensubtitles.com; an account on opensubtitles.org doesn't work. Other providers may need an API key instead.
+3. Enter its required credentials. OpenSubtitles needs the username and password of your opensubtitles.com account. Other providers may need an API key instead.
 4. Turn the provider on and choose **Save**. Read the result, including any warning that the saved settings have not been applied yet.
 5. Run the provider's connection test, then search for and download a subtitle for a known movie or episode in the web player.
 

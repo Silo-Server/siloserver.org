@@ -19,9 +19,9 @@ Select **Export my data**. Silo downloads a `.json` file with this profile's:
 - dismissed and "not interested" titles
 - playback and display preferences, and notification preferences
 
-Keep the file to yourself: it covers everything above, so it isn't a way to share a single collection. To share one with the other profiles on your account, see [Share a collection](/docs/collections#share-a-collection-with-your-other-profiles).
-
 The file holds no password, PIN, or account details. It includes only what the profile can see now, so titles in libraries it can't open, or above its [content rating limit](/docs/profiles), are left out.
+
+The file always holds the whole profile, so don't use it to share one collection. To share a collection with the other profiles on your account, see [Share a collection](/docs/collections#share-a-collection-with-your-other-profiles).
 
 ## Import a file
 

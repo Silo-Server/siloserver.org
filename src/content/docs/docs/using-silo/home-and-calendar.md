@@ -77,8 +77,9 @@ country, that it can be streamed or bought digitally or comes out on disc.
 Calendar doesn't use cinema release dates. It covers only movies and series that
 are already in your server's libraries, including episodes that haven't arrived
 yet. Open the title to see whether you can watch it. To keep track of a title
-that isn't in your library,
-[add it to your watchlist](/docs/saved-titles).
+that isn't in your library, you can
+[watchlist it in the web app](/docs/saved-titles#watchlist-titles-you-dont-have-yet)
+if your server has requests turned on.
 
 ### Open Calendar
 

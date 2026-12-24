@@ -39,7 +39,7 @@ While it's on, adding such a title to a watchlist requests it for that person, o
 
 ## Connect an acquisition service
 
-External services are optional. Install the service's [plugin](/docs/plugins) first. The Sonarr, Radarr, and Seerr request plugins are community plugins, so turn on **Include approved community plugins** in **Admin > Integrations > Plugins** to see them. **Sonarr & Radarr Autoscan** is a different plugin: it scans your library after an import and doesn't send requests.
+External services are optional. Install the service's [plugin](/docs/plugins) first. The Sonarr, Radarr, and Seerr request plugins are community plugins, so turn on **Include approved community plugins** on the **Catalog** tab in **Admin > Integrations > Plugins** to see them. **Sonarr & Radarr Autoscan** is a different plugin: it scans your library after an import and doesn't send requests.
 
 In **Admin > Requests > Settings**, under **Servers**, choose **Add server**, pick the plugin under **Server type**, and enter the service's **URL** and **API key**. Some plugins don't need one or both; the form marks those fields optional. Choose the destination and quality options, then save.
 
@@ -47,6 +47,6 @@ Test with one approved request, and look for it in both Silo and the external se
 
 ## Get notified about new requests
 
-Add a [server channel](/docs/notification-delivery#server-channels) and choose its **Request submitted** event. Silo then posts each new request to your Discord channel or webhook. A personal webhook reports only your own requests.
+Add a [server channel](/docs/notification-delivery#server-channels) and choose its **Request submitted** event. Silo then posts each new request to your Discord channel or webhook. Personal webhooks can report changes to your own requests, but not new requests from other people.
 
 To let users know when their requests change, set up [notification delivery](/docs/notification-delivery).

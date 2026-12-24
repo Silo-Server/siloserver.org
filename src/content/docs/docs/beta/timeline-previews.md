@@ -25,9 +25,10 @@ previews for the libraries an administrator turns them on for.
    **Previews ready** when it's done.
 
 If a `.trickplay` folder or `.bif` file made by another tool sits beside the
-video, Silo uses it instead of making its own. To use only those files, leave
-**Generate seek previews** on and turn off **Generate missing previews with
-FFmpeg**, which appears below it in the library's settings.
+video, Silo uses it instead of making its own. To stop Silo making previews for
+videos without one, leave **Generate seek previews** on and turn off **Generate
+missing previews with FFmpeg**, which appears below it in the library's
+settings. Previews Silo already made stay.
 
 Silo stores the previews in [artwork storage](/docs/s3-storage#choose-artwork-storage).
 Turning **Generate seek previews** off deletes the library's previews. Until a file has
@@ -36,18 +37,19 @@ previews, each app falls back as described below.
 ## Change the size and spacing of previews
 
 These settings are in **Admin > Playback > Settings**, under **Preview images**.
-Changing either one regenerates existing previews in the background, which can
-take a long time on a large library.
+Select **Save** after a change. Silo then regenerates the previews it made and
+checks imported ones again in the background, which can take a long time on a
+large library.
 
 - **Seek preview interval** is the time between previews, 10 seconds by default.
   A longer interval makes fewer images and uses less storage.
-- **Preview image width** sets the width of each preview image and applies to
-  chapter images too. It's 300 pixels by default. A smaller width uses less
+- **Preview image width** sets the width of the images Silo makes, chapter images
+  included. It's 300 pixels by default. A smaller width uses less
   storage.
 
 ## Make previews faster
 
-These settings are in **Admin > Playback > Settings**, under **Preview images**.
+These settings are in the same place, under **Preview images**.
 
 1. Under **Advanced**, raise **Seek preview workers**, the number of files
    Silo makes previews for at once. The default is 1.

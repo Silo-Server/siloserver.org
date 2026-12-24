@@ -86,8 +86,8 @@ Downloader to install apps when asked.
 | Silo for Android phone or tablet | `2988950` |
 | Silo for Android TV | `6033910` |
 
-Download Silo only from the links on this page; other apps with similar names
-aren't part of this project.
+Download Silo only from your device's app store or the links on this page; other
+apps with similar names aren't part of this project.
 
 ### Keep Silo updated with Obtainium
 
