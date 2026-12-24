@@ -1,7 +1,7 @@
 ---
 slug: docs/choose-an-app
-keywords: ["download app", "iPhone app", "Android app", "Apple TV app", "Google TV", "Roku TV", "Roku Streaming Stick", "sideload Roku", "TestFlight", "APK"]
-questions: ["My friend invited me to their server, what do I download?", "How do I get Silo on my Apple TV?", "Will Silo work on an older Roku?", "How do I install it on Android without the Play Store?", "Why does Android say signing certificate mismatch?"]
+keywords: ["download app", "iPhone app", "Android app", "Apple TV app", "Google TV", "Roku TV", "Roku Streaming Stick", "sideload Roku", "TestFlight", "APK", "Fire Stick", "Firestick", "Vega OS"]
+questions: ["My friend invited me to their server, what do I download?", "How do I get Silo on my Apple TV?", "Will Silo work on an older Roku?", "How do I install it on Android without the Play Store?", "Why does Android say signing certificate mismatch?", "Can I install Silo on a Fire TV Stick?"]
 title: Choose an app
 description: Pick a Silo app for your screen, then connect to your server.
 ---
@@ -18,6 +18,7 @@ media; you don't install anything server-side.
 | Apple TV | The same App Store app, installed from the TV's App Store. |
 | Android phone or tablet | [Silo on Google Play](https://play.google.com/store/apps/details?id=org.siloserver.silo) (beta). |
 | Android TV | The same Google Play listing, installed from the TV's Play Store. |
+| Fire TV | Silo on the Amazon Appstore, for devices that run Fire OS. See [Install on Fire TV](#install-on-fire-tv). |
 | Roku | [Silo on the Roku Channel Store](https://channelstore.roku.com/details/3870f32c3519de21064dfb40bd9c5e4d:290595e8fc2f8a2e115eb24059e53eee/silo-media-player). |
 
 The guides call the app on iPhone, iPad, and Android phones and tablets the
@@ -121,6 +122,19 @@ already installed, from Google Play or from a different build. Tap **Don't
 install**, uninstall that copy, then tap **Install** again. Uninstalling signs
 that copy out and removes its downloads. If Android still won't install Silo,
 uninstall any copy in a work profile or Island too.
+
+## Install on Fire TV
+
+Search for Silo in the Appstore on your Fire TV and install it. The app needs a
+Fire TV that runs Fire OS.
+
+Newer Fire TV devices that run Vega OS, such as the Fire TV Stick 4K Select,
+can't run Android apps. Silo won't install on them from the Appstore or by
+sideloading.
+
+If the Appstore doesn't show Silo on a Fire OS device, or you want the beta,
+install the Android TV app with the **Downloader** code in
+[Without Google Play](#without-google-play).
 
 ## Install on Roku
 
