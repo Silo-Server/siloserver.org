@@ -1,7 +1,7 @@
 ---
 slug: docs/accounts
 keywords: ["forgot password", "reset password", "log out", "logged out", "signed-in devices", "change server"]
-questions: ["My phone was stolen, how do I log it out?", "How do I kick a device I don't recognize off my account?", "Why can't I log in even with the right password?", "Why didn't I get a password reset email?"]
+questions: ["My phone was stolen, how do I log it out?", "How do I kick a device I don't recognize off my account?", "Why can't I log in even with the right password?", "Why didn't I get a password reset email?", "How do I reset my password from the app?"]
 title: Accounts and signed-in devices
 description: Change your password, see where you're signed in, sign out, and get help with a lost device.
 ---
@@ -49,9 +49,10 @@ API keys aren't sessions.
 
 ## Switch to another server
 
-In the Apple and Android apps, choose **Switch Server** from the profile menu.
-On Roku, choose **Change Account** from the profile menu to switch to a saved
-server, or open **Settings > Accounts** and choose **Add a server**. On a
+In the Apple, Android, and Roku apps, choose **Change Account** from the profile
+menu, then pick a saved server or account. Older Apple and Android versions call
+it **Switch Server**. To add a server on Roku, open **Settings > Accounts** and
+choose **Add a server**. On a
 sign-in screen, **Use a different server**, **Change server**, or **Use another
 server** does the same. Each server has its own accounts and profiles, so sign
 in with the details for that server.
@@ -103,8 +104,9 @@ the server to set a Silo password for you first.
 ## Forgot your password?
 
 1. Open your server's sign-in page in a browser and choose
-   **Forgot password?**. If you don't see it, your server doesn't offer email
-   resets; ask the person who runs it.
+   **Forgot password?**. The iPhone, iPad, and Mac apps have it on their sign-in
+   screen too. If you don't see it in the browser, your server doesn't offer
+   email resets; ask the person who runs it.
 2. Enter your username or email address and request a reset link.
 3. Open the link in the email and choose a new password. The link works once
    and expires after one hour.
