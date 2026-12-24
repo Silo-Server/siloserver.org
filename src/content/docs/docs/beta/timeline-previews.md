@@ -1,7 +1,7 @@
 ---
 slug: docs/timeline-previews
-keywords: ["trickplay", "preview thumbnails", "scrubbing", "scrub bar", "seek bar thumbnails"]
-questions: ["How do I see thumbnails when scrubbing through a video?", "Why don't I see a picture when I drag the progress bar?", "How do I turn on preview images for skipping ahead?", "Why are seek previews taking so long to finish?"]
+keywords: ["trickplay", "preview thumbnails", "scrubbing", "scrub bar", "seek bar thumbnails", "bif files", "preview storage size"]
+questions: ["How do I see thumbnails when scrubbing through a video?", "Why don't I see a picture when I drag the progress bar?", "How do I turn on preview images for skipping ahead?", "Why are seek previews taking so long to finish?", "Can Silo use trickplay files I already have?"]
 beta: true
 title: Timeline previews (Beta)
 description: Preview a position while seeking, in the web app and on Apple, Android, and Roku devices.
@@ -24,9 +24,26 @@ previews for the libraries an administrator turns them on for.
    shows a badge such as **Previews 84%** while it works, and
    **Previews ready** when it's done.
 
+If a `.trickplay` folder or `.bif` file made by another tool sits beside the
+video, Silo uses it instead of making its own. To use only those files, leave
+**Generate seek previews** on and turn off **Generate missing previews with
+FFmpeg**, which appears below it in the library's settings.
+
 Silo stores the previews in [artwork storage](/docs/s3-storage#choose-artwork-storage).
-Turning the setting off deletes the library's previews. Until a file has
+Turning **Generate seek previews** off deletes the library's previews. Until a file has
 previews, each app falls back as described below.
+
+## Change the size and spacing of previews
+
+These settings are in **Admin > Playback > Settings**, under **Preview images**.
+Changing either one regenerates existing previews in the background, which can
+take a long time on a large library.
+
+- **Seek preview interval** is the time between previews, 10 seconds by default.
+  A longer interval makes fewer images and uses less storage.
+- **Preview image width** sets the width of each preview image and applies to
+  chapter images too. It's 300 pixels by default. A smaller width uses less
+  storage.
 
 ## Make previews faster
 

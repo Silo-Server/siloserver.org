@@ -208,6 +208,10 @@ speed**, the latest speed measured for this device on this network. A line
 under it, such as "Auto plays videos up to 35 Mbps without converting them",
 gives the highest bitrate **Auto** plays as it is at that speed.
 
+The test measures the route between this device and your Silo server, the same
+one your video takes. Speed-test sites measure your internet connection to a
+server near you, so their number is often higher.
+
 Select **Test speed** to measure again. On Roku, select the **Connection
 Speed** row itself. The test takes up to 10 seconds, and nothing can be playing
 while it runs. If the server is busy with other tests, Silo says how long to

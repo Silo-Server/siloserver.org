@@ -184,5 +184,11 @@
   {"query": "sign in on roku", "expect": ["docs/tv-sign-in"]},
   {"query": "let my kid watch a collection above their rating", "expect": ["docs/profiles"]},
   {"query": "change my profile icon", "expect": ["docs/profiles"]},
-  {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]}
+  {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]},
+  {"query": "fire stick app", "expect": ["docs/choose-an-app"]},
+  {"query": "get notified when someone requests a movie", "expect": ["docs/manage-requests"]},
+  {"query": "change to dvd episode order", "expect": ["docs/metadata"]},
+  {"query": "use existing bif trickplay files", "expect": ["docs/timeline-previews"]},
+  {"query": "does silo auto download subtitles", "expect": ["docs/subtitle-providers"]},
+  {"query": "behind CGNAT", "expect": ["docs/reverse-proxy"]}
 ]
