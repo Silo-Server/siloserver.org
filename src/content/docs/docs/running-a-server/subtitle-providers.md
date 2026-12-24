@@ -1,6 +1,6 @@
 ---
 slug: docs/subtitle-providers
-keywords: ["subs", "download subtitles", "subtitle delay", "subtitle offset", "subtitles late", "subtitles early", "SubRip", "no subtitles found"]
+keywords: ["subs", "download subtitles", "subtitle delay", "subtitle offset", "subtitles late", "subtitles early", "SubRip", "no subtitles found", "auto-download subtitles", "opensubtitles.org"]
 questions: ["How do I connect OpenSubtitles?", "How do I make subtitles line up with the audio automatically?", "Why can't I find any subtitles for a movie?", "Does Silo change my subtitle files?"]
 title: Set up subtitle providers
 description: Connect subtitle search providers, sync subtitles to the audio, and manage tracks stored on your server.
@@ -8,11 +8,13 @@ description: Connect subtitle search providers, sync subtitles to the audio, and
 
 Configure a subtitle provider when viewers need to search for tracks that are missing from a media file. AI translation and transcription have [separate settings](/docs/ai-services).
 
+Silo doesn't download subtitles on its own. Once a provider is connected, people search for a track in the player, or from a title's page in the web app.
+
 ## Connect a provider
 
 1. Open **Admin > Integrations > Providers**.
 2. Open a provider under **Subtitle providers**.
-3. Enter its required credentials. OpenSubtitles has username, password, and API-key fields; other providers may need only a key.
+3. Enter its required credentials. OpenSubtitles needs the username and password of your opensubtitles.com account. Other providers may need an API key instead.
 4. Turn the provider on and choose **Save**. Read the result, including any warning that the saved settings have not been applied yet.
 5. Run the provider's connection test, then search for and download a subtitle for a known movie or episode in the web player.
 

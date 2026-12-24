@@ -1,7 +1,7 @@
 ---
 slug: docs/metadata
-keywords: ["wrong poster", "wrong movie", "wrong show", "mismatched", "fix match", "identify", "incorrect title", "artwork", "cover art", "episode thumbnail", "poster keeps changing"]
-questions: ["How do I use my own poster image for a movie?", "Why do my edited titles keep changing back?", "How do I undo my changes to an episode?", "Why are descriptions showing in English instead of my language?", "How do I stop Silo trying to match my home videos?", "Why do my sports games show season and episode numbers?"]
+keywords: ["wrong poster", "wrong movie", "wrong show", "mismatched", "fix match", "identify", "incorrect title", "artwork", "cover art", "episode thumbnail", "poster keeps changing", "DVD order", "absolute numbering", "renumber episodes"]
+questions: ["How do I use my own poster image for a movie?", "Why do my edited titles keep changing back?", "How do I undo my changes to an episode?", "Why are descriptions showing in English instead of my language?", "How do I switch a show to DVD order?", "Why do my sports games show season and episode numbers?"]
 title: Fix metadata and choose artwork
 description: Correct a match, edit a description, and keep intentional changes.
 ---
@@ -37,6 +37,21 @@ To see ignored items, switch the menu beside the search from **Awaiting a match*
 An **Override** saved in [**Ambiguous Roots**](/docs/manage-libraries#resolve-ambiguous-roots) for an ignored item's folder waits until you restore the item. To identify the item straight away, use **Match**.
 
 Renaming or moving an ignored item's file brings it back to **Unmatched Items** as a new item. So does a new version of an ignored movie added beside it.
+
+## Change a series' episode order
+
+Use this when a series is numbered in an order you don't want, for example aired order when your files follow the DVD release. Watch history stays with each episode, and Silo never renames or moves your files.
+
+1. On the series' page, open its actions menu and choose **Manage**, then **Episode Order**.
+2. In the window that opens, select the **Episode order** menu and choose **TVDB** or **TMDB** under **Source**. To undo a custom order later, choose **Library default** there.
+3. Under **Order**, choose the one you want, such as DVD or absolute. The list shows what the provider has for that series.
+4. Under **Season layout**, choose **Provider seasons** to keep them as they are, **One season** to number regular episodes from 1 with specials separate, or **Arrange myself** to build the seasons by hand.
+5. Check **File naming**. It tells Silo which order the numbers in your file names follow, and the preview shows how many files it can place.
+6. Choose **Apply order**, or **Save seasons** if you chose **Arrange myself**.
+
+If Silo says the provider's plugin offers only its default order, update the [plugin](/docs/plugins#update-or-turn-off-a-plugin).
+
+To choose TVDB or TMDB for episode order across a whole library, select **Edit** on its row in **Admin > Libraries**, open **Metadata**, set **Episode order**, and save. Silo then refreshes the library's shows and renumbers their episodes. A series with its own order keeps it.
 
 ## Change a description or title
 

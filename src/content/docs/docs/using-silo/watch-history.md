@@ -91,9 +91,9 @@ or **Mark Series Watched** on a series. The change applies as soon as you
 select it; select the button again to undo it. On a narrow screen, season and
 series pages shorten the label to **Mark Watched**.
 
-**Mark Unwatched** clears the item's resume point and removes its watch
-history too. To clear only the resume point, use
-[**Reset Progress**](#continue-or-start-over) instead.
+**Mark Unwatched** clears the watched mark and the resume point. Earlier plays
+stay in your watch history, in Silo and on connected services. To clear only the
+resume point, use [**Reset Progress**](#continue-or-start-over) instead.
 
 ## Continue on another device
 

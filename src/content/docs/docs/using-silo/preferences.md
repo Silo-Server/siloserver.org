@@ -216,6 +216,10 @@ speed for the device and network. A speed that starts with "Faster than" is the
 least the connection has managed, from a short test or from playback, rather
 than a full measurement.
 
+The test measures the connection between this device and your Silo server.
+Speed-test sites measure your internet connection to a server near you, so
+their number is often higher.
+
 Speed tests don't run on mobile data or a metered network. There the group
 says that tests are skipped, and **Test speed** is hidden.
 

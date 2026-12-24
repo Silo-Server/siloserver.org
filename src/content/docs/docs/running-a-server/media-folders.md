@@ -273,7 +273,7 @@ Fix the names, or correct the title in Silo, when a layout gives Silo too little
 - Episode files that don't name their show, in a folder that doesn't name it either. Put them in a show folder.
 - A folder and a file that name different titles, as in `On Fire (2024)/Soul on Fire (2025).mkv`. Add a [provider ID](#provider-ids) to the folder.
 - A disc rip such as `title00.mkv` in a folder that doesn't name the movie. Rename the folder, or use [Match Item](/docs/metadata#correct-a-wrong-match).
-- Episodes numbered in an order the provider doesn't use, such as absolute or DVD order, without matching episode titles. Rename them with season and episode.
+- Episodes numbered in an order the provider doesn't use, such as absolute or DVD order, without matching episode titles. [Change the series' episode order](/docs/metadata#change-a-series-episode-order), or rename the files with season and episode.
 
 Folders Silo can't classify on its own are listed under [**Ambiguous Roots**](/docs/manage-libraries#resolve-ambiguous-roots), where you can set their type and title.
 

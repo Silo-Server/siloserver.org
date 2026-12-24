@@ -24,7 +24,8 @@ Each provider is a plugin. Before anyone can connect a provider, an
 administrator installs its plugin from the **Made by Silo** group on the
 **Catalog** tab in **Admin > Integrations > Plugins**: **Simkl Watch Provider**
 or **MDBList Watch Provider**. See [Install and maintain plugins](/docs/plugins).
-The MDBList plugin needs no settings: each person enters their own API key.
+The MDBList plugin needs no settings on its admin page: each person enters their
+own API key when they connect their profile.
 Other watch-provider plugins may need settings of their own.
 
 To get a Simkl client ID, create an app in your Simkl account's
@@ -60,7 +61,6 @@ can add options of its own, which appear in the same list.
 | **Import watched history** | Brings completed plays from the provider into this profile. |
 | **Import paused progress** | Uses the provider's resume point when it is newer than Silo's. |
 | **Send watched changes** | Sends watched marks and completed plays to the provider. |
-| **Send unwatched changes** | Removes matching history on the provider when you mark something unwatched. |
 | **Sync favorites** / **Sync watchlist** | Imports the provider's list and sends items you add in Silo. |
 | **Sync favorite removals** / **Sync watchlist removals** | Removes items on the provider when you remove them in Silo. |
 | **Mirror watchlist order** | Sorts your Silo watchlist in the provider's order. Items not on the provider's list stay at the bottom. |
@@ -68,6 +68,9 @@ can add options of its own, which appear in the same list.
 | **Send ratings** | Sends your ratings to the provider and clears ones you remove. Silo sends 3.5 stars as 7/10. |
 | **Scrobble playback** | Reports starts, pauses, resumes, and stops while you watch. |
 | **Log rewatches** | Simkl only, off by default. Records another play of a title you already watched as a rewatch on Simkl, which otherwise ignores it. Applies to plays sent with **Send watched changes** and to finished playback reported by **Scrobble playback**. Needs a Simkl PRO or VIP account. Simkl counts two plays of the same title less than two days apart as one. |
+
+Marking something unwatched in Silo doesn't remove it from the provider's
+history.
 
 Select **Sync now** to sync straight away. The connection card shows when
 it last imported and exported, how many items transferred, and any error.

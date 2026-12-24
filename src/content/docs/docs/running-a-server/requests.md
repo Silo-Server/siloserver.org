@@ -1,7 +1,7 @@
 ---
 slug: docs/manage-requests
 keywords: ["approve requests", "Seerr", "Overseerr", "Jellyseerr", "Radarr", "Sonarr"]
-questions: ["How do I let users ask for new movies?", "Why can't someone ask for a show?", "Can I approve requests in the mobile app?", "Why is a request still pending after I added the movie?"]
+questions: ["How do I let users ask for new movies?", "Why can't someone ask for a show?", "Can I approve requests in the mobile app?", "Why is a request still pending after I added the movie?", "How do I get notified when someone requests something?"]
 title: Manage media requests
 description: Turn requests on, choose approval rules, and follow a request until its media is available.
 ---
@@ -39,8 +39,14 @@ While it's on, adding such a title to a watchlist requests it for that person, o
 
 ## Connect an acquisition service
 
-External services are optional. Install the service's [plugin](/docs/plugins) first. In **Admin > Requests > Settings**, under **Servers**, choose **Add server**, pick the plugin under **Server type**, and enter the service's **URL** and **API key**. Some plugins don't need one or both; the form marks those fields optional. Choose the destination and quality options, then save.
+External services are optional. Install the service's [plugin](/docs/plugins) first. The Sonarr, Radarr, and Seerr request plugins are community plugins, so turn on **Include approved community plugins** on the **Catalog** tab in **Admin > Integrations > Plugins** to see them. **Sonarr & Radarr Autoscan** is a different plugin: it scans your library after an import and doesn't send requests.
+
+In **Admin > Requests > Settings**, under **Servers**, choose **Add server**, pick the plugin under **Server type**, and enter the service's **URL** and **API key**. Some plugins don't need one or both; the form marks those fields optional. Choose the destination and quality options, then save.
 
 Test with one approved request, and look for it in both Silo and the external service.
 
-Configure [notifications](/docs/notification-delivery) if users should receive delivery updates.
+## Get notified about new requests
+
+Add a [server channel](/docs/notification-delivery#server-channels) and choose its **Request submitted** event. Silo then posts each new request to your Discord channel or webhook. Personal webhooks can report changes to your own requests, but not new requests from other people.
+
+To let users know when their requests change, set up [notification delivery](/docs/notification-delivery).
