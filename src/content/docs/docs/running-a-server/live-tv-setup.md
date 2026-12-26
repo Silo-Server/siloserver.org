@@ -1,9 +1,9 @@
 ---
 slug: docs/live-tv-setup
 keywords: ["HDHomeRun", "antenna", "OTA", "DVR", "EPG", "24/7 channel", "pseudo TV", "channel lineup"]
-questions: ["How do I add my HDHomeRun?", "How do I make a channel from my own shows?", "How do I add a program guide?", "Why don't my new channels show up?", "How do I choose who can watch live channels?", "Can Silo record live TV?"]
+questions: ["How do I add my HDHomeRun?", "How do I make a channel from my own shows?", "How do I add a program guide?", "Why don't my new channels show up?", "How do I hide channels from guests?", "Can Silo record live TV?"]
 title: Set up Live TV
-description: Make channels from your library, connect a tuner or channel playlist, add a guide, and choose who can watch.
+description: Make channels from your library, connect a tuner or channel playlist, add a program guide, and set access.
 ---
 
 Live TV is off until you turn it on. Silo comes with no channels and no guide
@@ -17,7 +17,7 @@ data, so you choose what goes in. There are three kinds of channel:
   an M3U file or address you provide.
 
 All setup is in the web app. To see what viewers get, read
-[Watch Live TV](/docs/live-tv).
+[Live channels and the guide](/docs/live-tv).
 
 ## Turn on Live TV
 

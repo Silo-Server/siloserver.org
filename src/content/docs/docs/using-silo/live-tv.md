@@ -1,9 +1,9 @@
 ---
 slug: docs/live-tv
-keywords: ["TV guide", "what's on", "channel surfing", "zap", "EPG", "rewind live", "watch channels"]
-questions: ["How do I watch TV channels in Silo?", "Why don't I see Live in the menu?", "Can I pause or rewind a channel?", "How do I hide channels I don't watch?", "Can I record a show?"]
-title: Watch Live TV
-description: Browse the channel guide, watch a channel, and pause or rewind it.
+keywords: ["TV guide", "what's on", "channel surfing", "zap", "EPG", "rewind live"]
+questions: ["How do I see what's on right now?", "Why don't I see Live in the menu?", "Can I pause or rewind a channel?", "How do I hide channels I don't watch?", "Can I record a show?"]
+title: Live channels and the guide
+description: Browse the channel guide, tune in, and pause or rewind a channel.
 ---
 
 **Live** shows the channels the person who runs your server has set up. Some
