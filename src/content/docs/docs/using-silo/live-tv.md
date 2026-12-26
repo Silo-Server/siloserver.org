@@ -1,7 +1,7 @@
 ---
 slug: docs/live-tv
 keywords: ["TV guide", "what's on", "channel surfing", "zap", "EPG", "rewind live"]
-questions: ["How do I see what's on right now?", "Why don't I see Live in the menu?", "Can I pause or rewind a channel?", "How do I hide channels I don't watch?", "Can I record a show?"]
+questions: ["How do I see what's on right now?", "Why don't I see Live in the menu?", "Can I pause or rewind a channel?", "How do I hide a collection from my guide?", "Can I record a show?"]
 title: Live channels and the guide
 description: Browse the channel guide, tune in, and pause or rewind a channel.
 ---
@@ -18,46 +18,53 @@ the server or your profile has no channels.
 ## Find something to watch
 
 - **On Now** shows what each channel is playing.
-- The guide shows what's coming up. It's **Full Guide** in the web app and
-  **Guide** in the Apple apps.
+- **Full Guide** in the web app, or **Guide** in the Apple apps, shows what's
+  coming up.
 
-In the web app, select a program to see its details, then **Watch** to open
-the channel. Use **Search channels or shows** to find a channel by name or
-number, or a show that's on in the next 24 hours.
+In the web app, select a program that's on now, then **Watch** to open the
+channel. Use **Search channels or shows** to find a channel by name or number,
+or a show that's on in the next 24 hours.
 
-Guide times use the time zone next to the date. Select it to choose
-**Use this device's time zone** or another one.
+To change the guide's time zone, select the time zone shown next to the date
+and choose **Use this device's time zone** or another one.
 
-## Keep the guide short
+## Filter and hide channels
+
+In the web app:
 
 - Select the star beside a channel to add it to **Favorites**, then choose
-  **Favorites** above the guide.
-- Choose **Collections and groups** to show only some channels, such as
-  sports.
-- Choose **Manage collections** and turn a collection off to take its channels
-  out of your guide. Your favorite channels stay.
+  **Favorites** above the guide to show only those channels.
+- Choose **Collections and groups** to show one set of channels, such as
+  sports. It's called **Collections** when there are no groups.
+- Choose **Manage collections** and turn a collection off to hide its channels
+  from your guide. Your favorite channels stay, and so do channels that are
+  also in a collection you still show.
 
 ## Pause, rewind, and return to live
 
-You can pause a channel from a tuner or playlist and rewind it, for up to 30
-minutes unless your server uses a different limit. Select **Go to live** to
-catch up. Child profiles and profiles with a rating limit can't rewind.
+On a channel from a tuner or playlist, you can pause and rewind for up to 30
+minutes, unless your server uses a different limit. Select **Go to live** to
+catch up. Child profiles and profiles with viewing restrictions, such as a
+rating limit, can't rewind these channels.
 
 Channels that play your library run on a schedule for everyone, so you join a
-movie or episode partway through. To watch it from the start, select it in the
-guide and choose **Open in library**.
+movie or episode partway through. You can pause and rewind within it. To watch
+it on its own, select it in the guide and choose **Open in library**.
 
-Silo doesn't record channels.
+Silo doesn't record live TV.
 
 ## If a channel doesn't play
 
-- **No stream is free** means the server, the channel's source, or your
-  account is already playing as many channels as it can. Stop a stream on
-  another device, or pick a channel someone is already watching.
-- **The live stream limit was reached** means a viewer with a higher priority
-  needed the connection. Try again later.
-- **This channel cannot be played** means the channel uses a format Silo can't
-  play. Tell the person who runs your server.
-- If a channel keeps stopping to load, open **Settings > Playback** in the web
-  app and set **Live TV buffer** to **5 seconds extra** or **10 seconds
-  extra**. Channels then take longer to open.
+- **No stream is free** means a stream limit was reached, or the server can't
+  convert another channel right now. The text below it says which. If the
+  channel's source is full, pick a channel someone is already watching, since
+  people on the same channel share one stream.
+- **The live stream limit was reached** means someone who goes before you needed
+  the stream. Try again later.
+- **This channel cannot be played** means Silo can't play the channel's format,
+  or converting video is turned off for you. Tell the person who runs your
+  server.
+
+If a channel keeps stopping to load, open **Settings > Playback** in the web
+app and set **Live TV buffer** to **5 seconds extra** or **10 seconds extra**.
+Channels then take longer to open.
