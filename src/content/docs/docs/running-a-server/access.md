@@ -70,7 +70,7 @@ When every version of an episode is above the limit, the Silo apps leave the epi
 
 **Total streams** limits simultaneous playback, including live channels. **Video transcoding streams** limits how many streams can re-encode video at once. From a tuner or playlist, an account can play its **Standard live streams** plus any **Reserved live streams**, up to its **Total streams**; to let some accounts go first when a tuner or playlist is full, see [Set up Live TV](/docs/live-tv-setup#decide-who-goes-first-when-a-source-is-full).
 
-If you run more than one API server and live sources are off, each one counts **Total streams** and **Video transcoding streams** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
+If you run more than one API server, they share these counts while [live sources](/docs/live-tv-setup#turn-on-live-tv) are on. While live sources are off, each one counts **Total streams** and **Video transcoding streams** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
 
 To turn off video transcoding for the whole server, use **Video transcoding** on [**Admin > Playback > Settings**](/docs/playback#choose-and-test-acceleration). For a group, turn off **Allow video transcoding** under **Concurrent streams**. For one account, open its **Access & limits** tab, choose **Edit** on **Playback & streaming**, and set **Video transcoding** to **Custom**, then **Off**. Then choose **Save**.
 

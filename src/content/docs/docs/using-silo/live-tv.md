@@ -48,8 +48,9 @@ catch up. Child profiles and profiles with a rating limit, an advisory-age limit
 or hidden tags can't rewind these channels.
 
 Channels that play your library run on a schedule for everyone, so you join a
-movie or episode partway through. You can pause and rewind within it. To watch
-it on its own, select it in the guide and choose **Open in library**.
+movie or episode partway through. You can pause and rewind within that movie
+or episode. To watch it on its own, select it in the guide and choose **Open
+in library**.
 
 Silo doesn't record live TV.
 
@@ -57,7 +58,7 @@ Silo doesn't record live TV.
 
 - **No stream is free** means a stream limit was reached, or the server can't
   convert another channel right now. The text below it says which. If the
-  channel's source is full, pick a channel someone is already watching, since
+  tuner or playlist is full, pick a channel someone is already watching, since
   people on the same channel share one stream.
 - **The live stream limit was reached** means someone who goes before you needed
   the stream. Try again later.

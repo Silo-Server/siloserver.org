@@ -121,7 +121,7 @@ To limit everyone else, first add permissions for the people who should keep
 watching, on an access group, an account, or a profile under **Admin > Users**.
 Then open **Admin > Live > Settings**, set **Live access** to **Restricted**,
 and choose **Save**. Silo shows how many accounts lose access before you
-choose **Restrict access**. Anyone watching a tuner or playlist channel they lose is
+choose **Restrict access**. Anyone watching a tuner or playlist channel they lose access to is
 disconnected. Administrators keep access to every channel.
 
 Rating limits always apply. Virtual channels follow the same rules as your
@@ -149,8 +149,9 @@ people behind them are watching. Those viewers see that the live stream limit
 was reached.
 
 An account can play its **Standard live streams** plus any **Reserved live
-streams**, up to its **Total streams**. You can also set the standard number for
-a whole [access group](/docs/manage-access#choose-limits-that-fit-the-task).
+streams**, up to its **Total streams**. You can also set **Standard live
+streams** for a whole
+[access group](/docs/manage-access#choose-limits-that-fit-the-task).
 
 ## Set how far viewers can rewind
 
