@@ -72,7 +72,11 @@ If files are found but identified incorrectly, rename them using the [naming gui
 
 ### How long Silo keeps missing titles
 
-When a scan can't find a title's last file, the title leaves browsing and search at once. Silo keeps a missing movie, show, or audiobook for 24 hours. If the file comes back in that time, the title returns with its watch progress, metadata edits, artwork, and collections. After that, a scan deletes it. Ebooks and comics are deleted straight away.
+When a scan can't find a title's last file, its catalog entry leaves browsing and search at once. By default, Silo holds missing movies, shows, audiobooks, ebooks, and comics in ebook libraries for 24 hours so returning files keep watch progress, metadata edits, artwork, and collections. Chapters in **Manga** libraries are removed from the catalog straight away.
+
+After that, a scan deletes the catalog entry (never the files on disk), unless it's a movie or show with playback history or watch progress. For those titles, Silo clears the missing file records and keeps the catalog entry and episodes out of browsing, search, and playback.
+
+Keeping the entry doesn't create watch history. Only profiles with unrestricted library access can still see their own past plays of those titles in **History**, if other viewing limits permit. Profiles limited to specific libraries or with a disabled library can't.
 
 To change the 24 hours, send `PUT /api/v2/admin/settings/scanner.file_removal_grace` through the [admin API](/docs/api) with `If-Match: *` and a body such as `{"value": "72h"}`, then restart Silo. `0` turns the hold off. The web app has no control for it.
 
@@ -110,3 +114,5 @@ While a scan or refresh runs, a bar above the list shows it, for example **1 run
 To hide a library from browsing and skip its scans, for example while a media disk is offline, select **Edit** on its row, turn off **Enabled**, and select **Save Changes**.
 
 To remove a library from Silo, choose its delete item from the **⋯** menu, such as **Delete Movies**, then confirm with **Delete**. This can't be undone. [Back up](/docs/backup-restore) first if you might want it back. Deleting and recreating a library doesn't fix a failed scan.
+
+Removing a title's last library deletes its catalog entry right away with no 24-hour hold (never the files on disk), unless it's a movie or show with playback history or watch progress.
