@@ -2,9 +2,14 @@
 slug: docs/live-tv-setup
 keywords: ["HDHomeRun", "antenna", "OTA", "DVR", "EPG", "24/7 channel", "pseudo TV", "channel lineup"]
 questions: ["How do I add my HDHomeRun?", "How do I make a channel from my own shows?", "How do I add a program guide?", "Why don't my new channels show up?", "How do I hide channels from guests?", "Can Silo record live TV?"]
-title: Set up Live TV
+beta: true
+title: Set up Live TV (Beta)
 description: Make channels from your library, connect a tuner or channel playlist, add a program guide, and set access.
 ---
+
+:::caution[Beta]
+This feature is in Beta and may change or be removed in a future release.
+:::
 
 Live TV is off until you turn it on. Silo comes with no channels and no guide
 data, so you choose what goes in. Connect only sources you have the right to
@@ -19,7 +24,7 @@ use. You can add channels in three ways:
 
 All setup is in the web app. The other apps only show the guide and play
 channels. To see what viewers get and which apps have Live, read
-[Live channels and the guide](/docs/live-tv).
+[Live channels and the guide (Beta)](/docs/live-tv).
 
 Live TV needs server image `build-3872` or later, and the `latest` image
 includes it. If **Admin > Live** isn't there, [update Silo](/docs/updates). Read
@@ -108,9 +113,9 @@ build their own guide from your library.
 3. Open your tuner or playlist and check the **Guide** column. Silo matches
    channels by guide ID, then by name.
 4. If a channel has no match or the wrong one, edit the channel and choose
-   **Select guide channel**. Check **Guide source**, type a name in **Search
-   guide channels**, pick the right one, then choose **Save**. The listings
-   appear in about five minutes.
+   **Select guide channel**. Make sure **Guide source** is set to the right
+   guide, type a name in **Search guide channels**, pick the right one, then
+   choose **Save**. The listings appear in about five minutes.
 
 ## Create a channel collection
 
@@ -122,10 +127,11 @@ the guide by it, and you can use it to grant access.
 2. Name it, choose who can see it, and choose **Create collection**.
 3. In the collection that opens, choose **Add**, select channels, and choose
    **Add selected**.
-4. To add whole groups instead, open **Source groups**, select the groups, and
-   choose **Keep in sync** or **Add once**. Then choose the button that counts
-   them, such as **Add 2 groups**. A group kept in sync also adds its channels
-   you enable later.
+4. To add whole groups instead, open **Source groups**. If you have several
+   sources, choose one first. Select the groups and choose **Keep in sync** or
+   **Add once**. Then choose the button that counts them, such as **Add 2
+   groups**. With **Keep in sync**, channels in that group that you enable later
+   are added automatically.
 5. Choose **Done**, then **Save**.
 
 ## Choose who can watch
@@ -140,10 +146,9 @@ channels in channel collections you give it:
 To limit everyone else, first allow the people who should keep watching:
 
 1. For a group, open it under **Admin > Users > Access Groups**. For one
-   account, open it under **Admin > Users** and choose **Access & limits**. For
-   one profile, use **Live access** as above.
-2. Under **Live**, choose what to allow, choose **Add**, then **Save
-   permissions**.
+   account, open it under **Admin > Users** and choose **Access & limits**. Then
+   find **Live** on the page. For one profile, open **Live access** as above.
+2. Choose what to allow, choose **Add**, then **Save permissions**.
 3. Open **Admin > Live > Settings**, set **Live access** to **Restricted**, and
    choose **Save**. Silo shows how many accounts lose access before you choose
    **Restrict access**.
@@ -156,9 +161,9 @@ Rating limits always apply. Virtual channels follow the same rules as your
 library. On tuner and playlist channels, Silo checks both the channel's rating
 and the program's. If neither has a rating, a profile with a rating limit can
 watch only when it's allowed unrated titles or you've given that profile a
-collection with the channel in it. A profile that hides titles without an
-advisory age needs such a collection for every tuner and playlist channel,
-because program guides don't include advisory ages.
+collection with the channel in it. Because program guides don't include advisory
+ages, a profile that hides titles without one can watch tuner and playlist
+channels only through a collection you give it.
 
 ## Decide who goes first when a source is full
 
@@ -215,18 +220,19 @@ for the server:
   stream.
 - For apps that can't play a 4K HEVC channel as it is, Silo converts it to
   720p. That needs [**Allow 4K transcoding**](/docs/playback#allow-4k-and-hevc-output)
-  on, and a GPU or at least four CPU cores. HDR channels also need **Software
-  HDR tone mapping** on.
+  turned on, plus a GPU or at least four CPU cores. Converting an HDR one also
+  needs **Software HDR tone mapping** turned on.
 
 If the server can't keep up, Silo can lower a channel to 720p, and may stop the
 newest channels if that isn't enough. You can also send conversion work to a
 [transcode node](/docs/transcode-nodes).
 
-To limit conversions for a group, set **Video transcoding streams** on the
-group. For one account, open its **Access & limits** tab, choose **Edit** on
-**Playback & streaming**, set **Video transcoding** to **Custom**, choose **Up
-to**, and enter the limit. A conversion counts against the account that starts
-it, not the others who share it.
+To limit conversions for a group, open it and find **Concurrent streams**. With
+**Allow video transcoding** on, set **Video transcoding streams**, then choose
+**Save changes**. For one account, open its **Access & limits** tab, choose
+**Edit** on **Playback & streaming**, set **Video transcoding** to **Custom**,
+choose **Up to**, enter the limit, then choose **Save**. A conversion counts against the account that starts
+it while that session lasts, not the others who share it.
 
 ## Set how far viewers can rewind
 

@@ -2,14 +2,19 @@
 slug: docs/live-tv
 keywords: ["TV guide", "what's on", "channel surfing", "zap", "EPG", "rewind live"]
 questions: ["How do I see what's on right now?", "Why don't I see Live in the menu?", "Can I pause or rewind a channel?", "How do I hide a collection from my guide?", "Can I record a show?"]
-title: Live channels and the guide
+beta: true
+title: Live channels and the guide (Beta)
 description: Browse the channel guide, tune in, and pause or rewind a channel.
 ---
+
+:::caution[Beta]
+This feature is in Beta and may change or be removed in a future release.
+:::
 
 **Live** shows the channels the person who runs your server has set up. Some
 play movies and episodes from your library on a schedule. Others come from a
 TV tuner or a channel playlist. If you run the server, start with
-[Set up Live TV](/docs/live-tv-setup).
+[Set up Live TV (Beta)](/docs/live-tv-setup).
 
 | App | Where to find Live |
 | --- | --- |
@@ -17,9 +22,9 @@ TV tuner or a channel playlist. If you run the server, start with
 | iPhone, iPad, and Apple TV | The **Live** tab, version 1.3.0 or later |
 | Mac | **Live** in the sidebar, version 1.3.0 or later. Shows only channels that play your library; use the web app for tuner and playlist channels. |
 
-Version 1.3.0 of the Apple apps is in the
-[TestFlight beta](/docs/choose-an-app#testflight-beta), not on the App Store
-yet. The Android and Roku apps don't have Live yet.
+Version 1.3.0 of the Apple apps comes to the
+[TestFlight beta](/docs/choose-an-app#testflight-beta) first. The App Store
+version doesn't have Live yet, and neither do the Android and Roku apps.
 
 If **Live** doesn't appear in a supported app, it's turned off on the server or
 your profile has no channels.
@@ -86,10 +91,10 @@ Silo doesn't record live TV.
   convert another channel right now. The text below it may say which. If the
   tuner or playlist is full, pick a channel someone is already watching, since
   people on the same channel share one stream.
-- **The channel stopped** says below it why. In the web app, **The live stream
-  limit was reached** means someone who goes before you needed the stream, so
-  try again later. The Apple apps show **It was stopped** for this and for some
-  other reasons.
+- **The channel stopped** shows the reason below it. In the web app, **The live
+  stream limit was reached** means someone who goes before you needed the
+  stream, so try again later. The Apple apps show **It was stopped** for this
+  and for other reasons.
 - **This channel cannot be played** means the server can't play or convert the
   channel, or its settings don't allow it. Tell the person who runs your server.
 
