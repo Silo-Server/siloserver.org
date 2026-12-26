@@ -127,9 +127,9 @@ the guide by it, and you can use it to grant access.
 2. Name it, choose who can see it, and choose **Create collection**.
 3. In the collection that opens, choose **Add**, select channels, and choose
    **Add selected**.
-4. To add whole groups instead, open **Source groups**. If you have several
-   sources, choose one first. Select the groups and choose **Keep in sync** or
-   **Add once**. Then choose the button that counts them, such as **Add 2
+4. To add whole groups instead, open **Source groups**. If you have more than
+   one source, choose one first. Select the groups and choose **Keep in sync**
+   or **Add once**. Then choose the button that counts them, such as **Add 2
    groups**. With **Keep in sync**, channels in that group that you enable later
    are added automatically.
 5. Choose **Done**, then **Save**.
