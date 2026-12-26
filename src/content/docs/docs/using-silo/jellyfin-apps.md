@@ -143,8 +143,10 @@ These aren't available in Jellyfin-compatible apps:
 - Playlists, SyncPlay for watching together, the list of devices, and
   controlling one app from another.
 - Deleting titles. Silo doesn't delete or change your media files.
-- Live TV, DVR recordings, and `.strm` files. Silo doesn't support them in
-  any app.
+- Live TV. See [Live channels and the guide (Beta)](/docs/live-tv) for where to
+  watch it.
+- Recording live TV and playing `.strm` files. Silo doesn't support them in any
+  app.
 
 Some things work differently from a Jellyfin server:
 

@@ -120,6 +120,8 @@ export const sidebar = [
       "docs/audiobookshelf",
       "docs/ebooks",
       "docs/watch-together",
+      "docs/live-tv",
+      "docs/live-tv-setup",
       "docs/watch-sync",
       "docs/timeline-previews",
       "docs/catalog-seeds",
