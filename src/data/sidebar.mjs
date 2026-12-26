@@ -26,6 +26,7 @@ export const sidebar = [
       ]),
       group("Watch", [
         "docs/watch-movies-and-series",
+        "docs/live-tv",
         "docs/subtitles",
         "docs/missing-subtitles",
         "docs/tv-remote",
@@ -61,6 +62,7 @@ export const sidebar = [
         "docs/autoscan",
         "docs/manage-collections",
         "docs/home-sections",
+        "docs/live-tv-setup",
         "docs/recommendations",
         "docs/branding",
       ]),

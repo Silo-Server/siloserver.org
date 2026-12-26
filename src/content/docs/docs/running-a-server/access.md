@@ -68,9 +68,9 @@ To give one account its own limit, open its **Access & limits** tab, choose **Ed
 
 When every version of an episode is above the limit, the Silo apps leave the episode out of that person's season lists, Next Up, Continue Watching, and Recently Added. It appears once a version within the limit is added to a library they can use, and Next Up waits for it rather than skipping to a later episode. Jellyfin-compatible apps leave it out of season lists and Next Up. If you keep 4K and 1080p copies in separate libraries that everyone can use, limit accounts that shouldn't stream 4K to **Standard** on their group or **1080p** on the account. A new episode then shows up for them when its 1080p copy arrives.
 
-**Max streams** limits simultaneous playback. **Max transcodes** limits how many streams can re-encode video at once.
+**Total streams** limits simultaneous playback, including live channels. **Video transcoding streams** limits how many streams can re-encode video at once. **Standard live streams** limits channels from a tuner or playlist; to let some accounts go first when a tuner is full, see [Set up Live TV](/docs/live-tv-setup#decide-who-goes-first-when-a-source-is-full).
 
-If you run more than one API server, each one counts **Max streams** and **Max transcodes** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
+If you run more than one API server, each one counts **Total streams** and **Video transcoding streams** on its own, so with two servers an account limited to 1 stream can play 2 at once. Setting [rate limiting](/docs/configuration#rate-limiting) counters to **Shared via Redis** doesn't change this.
 
 To turn off video transcoding for the whole server, use **Video transcoding** on [**Admin > Playback > Settings**](/docs/playback#choose-and-test-acceleration). For a group, turn off **Allow video transcoding** under **Concurrent streams**. For one account, open its **Access & limits** tab, choose **Edit** on **Playback & streaming**, and set **Video transcoding** to **Custom**, then **Off**. Then choose **Save**.
 
