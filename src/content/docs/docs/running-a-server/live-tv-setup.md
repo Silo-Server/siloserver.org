@@ -7,7 +7,8 @@ description: Make channels from your library, connect a tuner or channel playlis
 ---
 
 Live TV is off until you turn it on. Silo comes with no channels and no guide
-data, so you choose what goes in. You can add channels in three ways:
+data, so you choose what goes in. Connect only sources you have the right to
+use. You can add channels in three ways:
 
 - [Virtual channels](#make-a-channel-from-your-library) play movies and
   episodes from your library on a schedule.
@@ -16,8 +17,13 @@ data, so you choose what goes in. You can add channels in three ways:
 - [A playlist](#connect-a-tuner-or-playlist) brings in the channels listed in
   an M3U playlist file or address you provide.
 
-All setup is in the web app. To see what viewers get, read
+All setup is in the web app. The other apps only show the guide and play
+channels. To see what viewers get, and which apps have it, read
 [Live channels and the guide](/docs/live-tv).
+
+Your server needs `build-3872` or later, which includes the current `latest`
+image. If **Admin > Live** isn't there, [update Silo](/docs/updates). Read
+[What Live TV doesn't do](#what-live-tv-doesnt-do) before you buy a tuner.
 
 ## Turn on Live TV
 
@@ -45,16 +51,20 @@ Silo schedules the channel up to 14 days ahead. A profile sees only the
 programs its library access and rating limits allow, so the same channel can
 show gaps to some viewers.
 
+![The editor for a channel named Taking Turns. Its preview shows two shows alternating through the evening, with both shows listed under What plays.](../../../../assets/docs/live-tv/virtual-channel.png)
+
 ## Connect a tuner or playlist
 
 1. Open **Admin > Live > Sources** and choose **Add source**.
 2. Choose **Tuner** or **M3U playlist**.
 3. For a tuner, select one under **Discovered tuners**. If none appears, which
    is common when Silo runs in Docker, choose **Enter tuner address manually**
-   and enter it. The tuner must offer the HDHomeRun HTTP interface.
+   and enter it. The tuner must offer the HDHomeRun HTTP interface. Silo's
+   tuner support has been tested only with a simulated tuner, not a real one.
 4. For a playlist, enter its address. To use a file on the server instead,
-   choose **File on server** and enter its path inside the folder set by the
-   `SILO_TV_IMPORT_DIR` environment variable. Leave **Allow private network
+   mount its folder in Silo's container, set the `SILO_TV_IMPORT_DIR`
+   environment variable to the folder's path there, then choose **File on
+   server** and enter the file's path inside it. Leave **Allow private network
    addresses** off unless the playlist or its channels are on your own network.
 5. For a playlist, set **Concurrent streams** to the number of channels your
    provider lets you play at once, from 1 to 16. For a tuner, Silo reads that
@@ -69,11 +79,7 @@ To enable channels the source adds later automatically, open the source, set
 **Save**.
 
 People watching the same channel share one stream, so ten viewers of one
-channel use one tuner. Antenna channels often need converting before apps can
-play them, which works best with
-[hardware acceleration](/docs/playback#choose-and-test-acceleration).
-
-Silo can't play copy-protected channels, or ATSC 3.0 channels with AC-4 audio.
+channel use one tuner.
 
 If you run more than one API server, set `SILO_PEER_URL` on each one to its own
 address, such as `http://silo-1:8080`, that the others can reach directly. Live
@@ -122,7 +128,8 @@ watching, on an access group, an account, or a profile under **Admin > Users**.
 Then open **Admin > Live > Settings**, set **Live access** to **Restricted**,
 and choose **Save**. Silo shows how many accounts lose access before you
 choose **Restrict access**. Anyone watching a tuner or playlist channel they lose access to is
-disconnected. Administrators keep access to every channel.
+disconnected. Administrators keep access to every channel, but the rules for
+child profiles, ratings, and libraries still apply to their profiles.
 
 Rating limits always apply. Virtual channels follow the same rules as your
 library. On tuner and playlist channels, Silo checks both the channel's rating
@@ -144,14 +151,28 @@ the **Access & limits** tab, and choose **Edit** on **Playback & streaming**:
 
 Choose **Save** when you're done.
 
+![The stream limits on an account: 5 total streams, unlimited standard live streams, 1 reserved live stream, and a live stream priority of 80.](../../../../assets/docs/live-tv/live-stream-limits.png)
+
 When someone who goes first needs a stream, Silo stops a channel that only
-people behind them are watching. Those viewers see that the live stream limit
-was reached.
+people behind them are watching. In the web app, those viewers see that the
+live stream limit was reached. If several channels could stop, **Channel to
+stop in a tie** in **Admin > Live > Settings** picks one: the channel with the
+**Fewest viewers**, the default, or the one that **Started first**.
+
+A reserved stream isn't kept empty while its owner isn't watching. If you
+reserve streams for several accounts, they can still fill the source between
+them.
 
 An account can play its **Standard live streams** plus any **Reserved live
 streams**, up to its **Total streams**. You can also set **Standard live
 streams** for a whole
-[access group](/docs/manage-access#choose-limits-that-fit-the-task).
+[access group](/docs/manage-access#choose-limits-that-fit-the-task). Virtual
+channels don't use a source's streams, so they count only toward **Total
+streams**.
+
+To see what's playing, open the **Active streams** tab in **Admin > Live >
+Sources**. **Would stop first** marks the channel that would make room, and
+**Stop** ends a channel for everyone watching it.
 
 ## Set how far viewers can rewind
 
@@ -159,5 +180,46 @@ In **Admin > Live > Settings**, set **Rewind duration (minutes)** from 1 to 60,
 then choose **Save**. The default is 30 minutes. To turn rewinding off, turn off
 **Enable timeshifting** and save. This applies to tuner and playlist channels.
 
-Silo doesn't record live TV, because it never writes to your library. If you use
-a separate DVR, [add its recordings folder](/docs/manage-libraries) as a library.
+Rewinding needs disk space. Silo keeps the last part of each channel someone is
+watching in its [transcode directory](/docs/docker#data-directories),
+`/opt/silo/transcode` by default, and deletes it soon after the last viewer
+leaves. Everyone on a channel shares the same copy. Allow up to about 2 GB per
+converted channel for 30 minutes, and more for a channel Silo passes on at a
+high bitrate.
+
+Silo uses up to 16 GiB for this. If it reaches that, or the disk is nearly full,
+viewers can't rewind as far, and Silo may stop the channels that started last.
+The **Active streams** tab shows how much is in use.
+
+## Check that your server can convert the channels
+
+A virtual channel plays like any other title in your library. Silo passes on a
+tuner or playlist channel's video as it is when apps can play it. Most antenna
+channels need converting, which is real work for the server:
+
+- Each channel is converted once, however many people watch it. Five people on
+  five channels can mean five conversions.
+- Without a GPU, one 1080p channel kept about two CPU cores busy in our tests,
+  and more while it started.
+- [Hardware acceleration](/docs/playback#choose-and-test-acceleration) takes
+  over part of the work. The CPU still reads the incoming video.
+- A 4K HEVC channel plays as it is in apps that can play it. For others, Silo
+  converts it to 720p, and only while
+  [**Allow 4K transcoding**](/docs/playback#allow-4k-and-hevc-output) is on.
+
+If the server can't keep up, Silo lowers a channel to 720p, then stops it if
+that isn't enough. To limit conversions, set **Video transcoding streams** for an
+[account or group](/docs/manage-access#choose-limits-that-fit-the-task). The
+account that starts the channel is the one that's counted. You can also send the
+work to a [transcode node](/docs/transcode-nodes), which then holds the rewind
+files too.
+
+## What Live TV doesn't do
+
+- Record. Silo never writes to your library. If you use a separate DVR,
+  [add its recordings folder](/docs/manage-libraries) as a library.
+- Play copy-protected channels, or ATSC 3.0 channels with AC-4 audio.
+- Sign in to a TV provider. A playlist source is only a list of channels.
+- Let people add tuners, playlists, or guides in the phone and TV apps, or
+  through a plugin.
+- Show channels in [Jellyfin-compatible apps](/docs/jellyfin-apps).
