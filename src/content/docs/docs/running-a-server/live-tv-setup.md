@@ -50,8 +50,8 @@ show gaps to some viewers.
 1. Open **Admin > Live > Sources** and choose **Add source**.
 2. Choose **Tuner** or **M3U playlist**.
 3. For a tuner, select one under **Discovered tuners**. If none appears, which
-   is common when Silo runs in Docker, choose **Enter tuner address manually**.
-   The tuner must offer the HDHomeRun HTTP interface.
+   is common when Silo runs in Docker, choose **Enter tuner address manually**
+   and enter it. The tuner must offer the HDHomeRun HTTP interface.
 4. For a playlist, enter its address. To use a file on the server instead,
    choose **File on server** and enter its path inside the folder set by the
    `SILO_TV_IMPORT_DIR` environment variable. Leave **Allow private network
@@ -59,13 +59,14 @@ show gaps to some viewers.
 5. For a playlist, set **Concurrent streams** to the number of channels your
    provider lets you play at once, from 1 to 16. For a tuner, Silo reads that
    limit from the device.
-6. Check the **Name** and choose **Add**. The channels start loading.
+6. Enter or check the **Name**, then choose **Add**. The channels start loading.
 7. Add a program guide, or choose **Skip for now**.
 8. On the source's page, enable the channels you want. New channels start
    disabled, so the guide stays empty until you enable at least one.
 
-To enable channels the source adds later automatically, open the source and
-change **New channels** under **Source settings**.
+To enable channels the source adds later automatically, open the source, set
+**New channels** under **Source settings** to **Add enabled**, then choose
+**Save**.
 
 People watching the same channel share one stream, so ten viewers of one
 channel use one tuner. Antenna channels often need converting before apps can
@@ -74,9 +75,10 @@ play them, which works best with
 
 Silo can't play copy-protected channels, or ATSC 3.0 channels with AC-4 audio.
 
-If you run more than one API server, set `SILO_PEER_URL` on each one to an
-address the others can reach. Live channels need the servers to talk to each
-other.
+If you run more than one API server, set `SILO_PEER_URL` on each one to its own
+address, such as `http://silo-1:8080`, that the others can reach directly. Live
+channels need the servers to talk to each other, so a shared load balancer
+address won't work. Use HTTPS unless they share a private network.
 
 ## Add a program guide
 
@@ -100,9 +102,10 @@ the guide by it, and you can use it to grant access.
 1. Open **Admin > Live > Channel collections**, choose **New collection**, then
    **Choose channels**.
 2. Name it, choose who can see it, and choose **Create collection**.
-3. In the collection that opens, choose **Add** and pick single channels or
-   whole groups from a source. With **Keep in sync**, channels the source adds
-   to a group later are added automatically.
+3. In the collection that opens, choose **Add**. Select channels and choose
+   **Add selected**, or open **Source groups** to add whole groups. With **Keep
+   in sync**, channels the source adds to a group later are added
+   automatically.
 4. Choose **Done**, then **Save**.
 
 ## Choose who can watch
@@ -117,14 +120,15 @@ channels in channel collections you give it:
 To limit everyone else, first add permissions for the people who should keep
 watching, on an access group, an account, or a profile under **Admin > Users**.
 Then open **Admin > Live > Settings**, set **Live access** to **Restricted**,
-and choose **Save**. Silo shows who loses access before you choose **Restrict
-access**. Anyone watching a tuner or playlist channel they lose is
+and choose **Save**. Silo shows how many accounts lose access before you
+choose **Restrict access**. Anyone watching a tuner or playlist channel they lose is
 disconnected. Administrators keep access to every channel.
 
-Rating limits always apply, to the channel's rating and the program's. If
-neither has a rating, a profile with a rating limit can watch only when it's
-allowed unrated titles or you've given that profile a collection with the
-channel in it.
+Rating limits always apply. Virtual channels follow the same rules as your
+library. On tuner and playlist channels, Silo checks both the channel's rating
+and the program's. If neither has a rating, a profile with a rating limit can
+watch only when it's allowed unrated titles or you've given that profile a
+collection with the channel in it.
 
 ## Decide who goes first when a source is full
 
@@ -138,6 +142,8 @@ the **Access & limits** tab, and choose **Edit** on **Playback & streaming**:
 - **Live stream priority** decides between two streams of the same kind
   (standard or reserved). The higher number goes first.
 
+Choose **Save** when you're done.
+
 When someone who goes first needs a stream, Silo stops a channel that only
 people behind them are watching. Those viewers see that the live stream limit
 was reached.
@@ -150,7 +156,7 @@ a whole [access group](/docs/manage-access#choose-limits-that-fit-the-task).
 
 In **Admin > Live > Settings**, set **Rewind duration (minutes)** from 1 to 60,
 then choose **Save**. The default is 30 minutes. To turn rewinding off, turn off
-**Enable timeshifting**. This applies to tuner and playlist channels.
+**Enable timeshifting** and save. This applies to tuner and playlist channels.
 
 Silo doesn't record live TV, because it never writes to your library. If you use
 a separate DVR, [add its recordings folder](/docs/manage-libraries) as a library.

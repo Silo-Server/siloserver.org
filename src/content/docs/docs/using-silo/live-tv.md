@@ -44,8 +44,8 @@ In the web app:
 
 On a channel from a tuner or playlist, you can pause and rewind for up to 30
 minutes, unless your server uses a different limit. Select **Go to live** to
-catch up. Child profiles and profiles with viewing restrictions, such as a
-rating limit, can't rewind these channels.
+catch up. Child profiles and profiles with a rating limit, an advisory-age limit,
+or hidden tags can't rewind these channels.
 
 Channels that play your library run on a schedule for everyone, so you join a
 movie or episode partway through. You can pause and rewind within it. To watch
