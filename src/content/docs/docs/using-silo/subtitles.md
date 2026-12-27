@@ -99,7 +99,7 @@ no subtitles in your subtitle language. When it turns on depends on when you
 have subtitles appear:
 
 - **Auto** turns on subtitles in the fallback language unless the audio is
-  already in that language.
+  already in either of your two languages.
 - **Always on** (**Always** in the Apple and Android apps) turns them on
   whatever language the audio is in.
 - **Off** doesn't use the fallback.
@@ -111,7 +111,8 @@ because you can follow the audio. On **Always on**, that movie starts with
 English subtitles.
 
 The default is **None**. The fallback has no effect until you set a subtitle
-language. A track you picked for a movie or show still comes first, and
+language, or if it's a regional variant of the same language, such as
+Portuguese and Brazilian Portuguese. A track you picked for a movie or show still comes first, and
 forced subtitles follow their own setting.
 
 ## Fix subtitles that are out of sync
