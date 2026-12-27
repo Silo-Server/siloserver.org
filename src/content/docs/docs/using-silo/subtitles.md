@@ -92,32 +92,37 @@ app; see [Preferences](/docs/preferences#change-one-device).
 
 ### Set a fallback subtitle language
 
-If you also read another language, choose it under **Fallback subtitle
-language**, just below your subtitle language. Silo uses it when a title has
-no subtitles in your subtitle language. When it turns on depends on when you
-have subtitles appear:
+If you read a second language, Silo can use it when a title has no full
+subtitles in your first:
 
-- **Auto** turns on subtitles in the fallback language unless the audio is
-  already in either of your two languages.
-- **Always on** (**Always** in the Apple and Android apps) turns them on
-  whatever language the audio is in.
-- **Off** doesn't use the fallback.
+1. Open **Settings > Language & Subtitles** in the web app, or
+   **Settings > Subtitles** in the mobile and TV apps. On Apple devices, turn
+   off **Use system captions** there if it's on. While it's on, your device
+   chooses the subtitle languages.
+2. Choose your subtitle language. The fallback does nothing without one.
+3. Just below it, choose the second language under **Fallback subtitle
+   language**. Pick a different language, not a regional variant: Brazilian
+   Portuguese has no effect as the fallback for Portuguese. The default is
+   **None**.
+
+Whether the fallback turns on also depends on when you have subtitles appear:
+
+- **Auto** uses it unless the audio is already in one of your two languages.
+- **Always on** (**Always** in the Apple and Android apps) uses it whatever
+  language the audio is in.
+- **Off** doesn't use it.
 
 For example, set Dutch as your subtitle language and English as the fallback.
-On **Auto**, a Korean series that has only English subtitles starts with
-those. An English movie without Dutch subtitles starts with subtitles off,
-because you can follow the audio. On **Always on**, that movie starts with
-English subtitles.
+On **Auto**, a Korean series with only English subtitles starts with those. An
+English movie with only English subtitles starts without full subtitles,
+because the audio is already in English. On **Always on**, that movie starts
+with its English subtitles.
 
 Forced subtitles cover only signs or foreign-language lines, so they don't
 stop the fallback. If the only Dutch subtitles on that Korean series are
 forced, it still starts with the full English ones.
 
-The default is **None**. The fallback has no effect until you set a subtitle
-language, or if it's a regional variant of the same language, such as
-Portuguese and Brazilian Portuguese. A track you picked for a movie or show
-still comes first. On Apple devices with **Use Device Settings** turned on,
-the device's caption languages replace both of yours.
+A track you picked for a movie or show still comes before both languages.
 
 ## Fix subtitles that are out of sync
 
