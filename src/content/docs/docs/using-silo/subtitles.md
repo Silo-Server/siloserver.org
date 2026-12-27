@@ -27,11 +27,11 @@ back to your usual settings. When an episode or movie starts with **Off**,
 forced subtitles still appear for foreign-language lines, unless you've turned
 forced subtitles off in your settings.
 
-On Apple devices with **Use Device Settings** turned on under
+On Apple devices with **Use system captions** turned on under
 **Settings > Subtitles**, a track you picked still plays whenever the file has
 one in that language. Otherwise the device's caption settings choose, even for
 a title where you picked **Off**. Silo uses that **Off** again once you turn
-**Use Device Settings** off.
+**Use system captions** off.
 
 When Silo converts the video for your device, the mobile and TV apps get a
 text subtitle from inside the video file along with the video, so it appears
@@ -81,13 +81,12 @@ Some subtitles are pictures or carry their own styling, so not every setting
 changes them.
 
 To use the device's own caption style instead, turn on
-**Use Device Settings** on the **Subtitles** settings page in the Apple and
+**Use system captions** on the **Subtitles** settings page in the Apple and
 Android apps.
 
-To keep a different look on one device, turn off **Use Device Settings** if
-it's on, then turn on **Only on This Device** on that page in the iPhone,
-iPad, and Android apps, or **Only on This Apple TV** on Apple TV. While that
-switch is on, changes stay on that device. Turning it off goes back to your
+To keep a different look on one device, turn off **Use system captions** if
+it's on, then turn on **This device only** on that page in the Apple and
+Android apps. While that switch is on, changes stay on that device. Turning it off goes back to your
 profile's look. For one browser, use **Settings > Your Devices** in the web
 app; see [Preferences](/docs/preferences#change-one-device).
 
@@ -200,7 +199,6 @@ every device:
 
 Change it a little at a time and replay a line to check.
 
-On a device with **Only on This Device** or **Only on This Apple TV** turned
-on, the delay stays on that device. For one browser, set
+On a device with **This device only** turned on, the delay stays on that device. For one browser, set
 **Subtitle sync offset** for it in **Settings > Your Devices**. The delay also
 stays on one device when your server runs an older version of Silo.
