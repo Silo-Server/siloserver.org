@@ -110,11 +110,15 @@ those. An English movie without Dutch subtitles starts with subtitles off,
 because you can follow the audio. On **Always on**, that movie starts with
 English subtitles.
 
+Forced subtitles cover only signs or foreign-language lines, so they don't
+stop the fallback. If the only Dutch subtitles on that Korean series are
+forced, it still starts with the full English ones.
+
 The default is **None**. The fallback has no effect until you set a subtitle
 language, or if it's a regional variant of the same language, such as
-Portuguese and Brazilian Portuguese. A track you picked for a movie or show still comes first, and
-forced subtitles follow their own setting. On Apple devices with **Use Device
-Settings** turned on, the device's caption languages replace both of yours.
+Portuguese and Brazilian Portuguese. A track you picked for a movie or show
+still comes first. On Apple devices with **Use Device Settings** turned on,
+the device's caption languages replace both of yours.
 
 ## Fix subtitles that are out of sync
 
