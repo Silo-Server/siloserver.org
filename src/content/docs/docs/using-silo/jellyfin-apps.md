@@ -155,6 +155,10 @@ Some things work differently from a Jellyfin server:
 - Subtitles that are pictures, such as PGS and VobSub tracks from Blu-ray
   and DVD rips, are drawn into the video when you turn them on, so Silo
   converts the video instead of playing the file as it is.
+- Jellyfin has a setting for only one subtitle language. To add a second, set
+  a [fallback subtitle language](/docs/subtitles#set-a-fallback-subtitle-language)
+  in Silo. Apps that start with the subtitle track Silo suggests then use it
+  too.
 - People search results come up to 20 at a time. Each batch is in
   alphabetical order, but together they aren't one alphabetical list, so the
   person you want may not be in the first batch. Type more of their name to

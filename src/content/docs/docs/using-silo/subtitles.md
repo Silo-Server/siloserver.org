@@ -1,7 +1,7 @@
 ---
 slug: docs/subtitles
-keywords: ["captions", "CC", "subtitle size", "subtitle delay", "subtitles out of sync", "subtitles ahead of the actors"]
-questions: ["How do I turn subtitles on while watching?", "How do I make the subtitle text larger?", "Why do subtitles show up before people speak?", "What does it mean when a subtitle doesn't match the video?", "Why don't subtitles come on for foreign films?"]
+keywords: ["captions", "CC", "subtitle size", "subtitle delay", "subtitles out of sync", "subtitles ahead of the actors", "second subtitle language", "backup subtitle language"]
+questions: ["How do I turn subtitles on while watching?", "How do I make the subtitle text larger?", "Why do subtitles show up before people speak?", "What does it mean when a subtitle doesn't match the video?", "Why don't subtitles come on for foreign films?", "Can I get English subtitles when there are no Dutch ones?"]
 title: Choose and adjust subtitles
 description: Pick a subtitle track, change how subtitles look, or fix subtitles that are out of sync.
 ---
@@ -48,6 +48,8 @@ In the web app, open **Settings > Language & Subtitles**. The mobile and TV
 apps have a **Subtitles** page under **Settings**. There you can choose:
 
 - your subtitle language
+- a [fallback subtitle language](#set-a-fallback-subtitle-language), for titles
+  without subtitles in yours
 - when subtitles appear (the behavior setting)
 - whether to show forced subtitles, which cover only selected dialogue or
   on-screen text
@@ -65,7 +67,7 @@ choose a spoken language, a foreign film then plays without them.
 Your subtitle style is saved to your profile and follows you across the web,
 Apple, and Android apps.
 
-On Roku, Silo's **Settings > Subtitles** has the first three. To change
+On Roku, Silo's **Settings > Subtitles** has the first four. To change
 how captions look, use the caption style in the Roku's own **Settings >
 Accessibility**. That style applies to that Roku only. While watching, choose
 when captions appear under **Captions** on the **Subtitles** tab.
@@ -88,6 +90,29 @@ iPad, and Android apps, or **Only on This Apple TV** on Apple TV. While that
 switch is on, changes stay on that device. Turning it off goes back to your
 profile's look. For one browser, use **Settings > Your Devices** in the web
 app; see [Preferences](/docs/preferences#change-one-device).
+
+### Set a fallback subtitle language
+
+If you also read another language, choose it under **Fallback subtitle
+language**, just below your subtitle language. Silo uses it when a title has
+no subtitles in your subtitle language. When it turns on depends on when you
+have subtitles appear:
+
+- **Auto** turns on subtitles in the fallback language unless the audio is
+  already in that language.
+- **Always on** (**Always** in the Apple and Android apps) turns them on
+  whatever language the audio is in.
+- **Off** doesn't use the fallback.
+
+For example, set Dutch as your subtitle language and English as the fallback.
+On **Auto**, a Korean series that has only English subtitles starts with
+those. An English movie without Dutch subtitles starts with subtitles off,
+because you can follow the audio. On **Always on**, that movie starts with
+English subtitles.
+
+The default is **None**. The fallback has no effect until you set a subtitle
+language. A track you picked for a movie or show still comes first, and
+forced subtitles follow their own setting.
 
 ## Fix subtitles that are out of sync
 

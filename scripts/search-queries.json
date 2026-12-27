@@ -166,6 +166,7 @@
   {"query": "roll back a bad update", "expect": ["docs/updates"]},
   {"query": "playbak problems", "expect": ["docs/playback-problems"]},
   {"query": "subtitles appear before people speak", "expect": ["docs/subtitles"]},
+  {"query": "second subtitle language", "expect": ["docs/subtitles"]},
   {"query": "image caching", "expect": ["docs/s3-storage"]},
   {"query": "export my watch history", "expect": ["docs/your-data"]},
   {"query": "keep backups in S3", "expect": ["docs/backups"]},
