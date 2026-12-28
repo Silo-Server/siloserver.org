@@ -63,8 +63,10 @@ leaves full subtitles off. Because Silo plays each title in its
 choose a spoken language, a foreign film then plays without them.
 
 **Always on** (**Always** in the Apple and Android apps) needs a subtitle
-language too. With **None**, it shows no subtitles, not even forced ones,
-unless you've picked a track for that movie or show.
+language too. If you choose it without one, a language list opens. Pick a
+language to turn on **Always on**, or close the list to leave your settings as
+they were. With **None**, **Always on** shows no subtitles, not even forced
+ones, unless you've picked a track for that movie or show.
 
 Your subtitle style is saved to your profile and follows you across the web,
 Apple, and Android apps.
