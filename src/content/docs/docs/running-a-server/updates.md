@@ -1,7 +1,7 @@
 ---
 slug: docs/updates
-keywords: ["upgrade", "new version", "update Silo", "latest version", "pull image"]
-questions: ["How do I roll back after a bad upgrade?", "Why is Silo stuck unhealthy after updating?", "How do I switch from separate postgres containers to one?", "Why won't Meilisearch start after updating?", "Why did my proxy node stop working after an update?"]
+keywords: ["upgrade", "new version", "update Silo", "latest version", "pull image", "downgrade", "dev build"]
+questions: ["How do I roll back after a bad upgrade?", "Why is Silo stuck unhealthy after updating?", "How do I switch from separate postgres containers to one?", "Why won't Meilisearch start after updating?", "Why did my proxy node stop working after an update?", "Which version of Silo am I running?"]
 title: Update Silo safely
 description: Back up, pull the new image, and check the server after an update.
 ---
@@ -10,21 +10,21 @@ Update during a quiet period and tell users that playback will stop briefly.
 
 ## Before you update
 
-1. Read the release notes for the version you are moving to, including anything about remote nodes and plugins.
-2. [Back up](/docs/backup-restore#back-up-a-compose-install) the database, `.env`, and data directories, and record the image you are running:
-
-   ```sh
-   docker compose images silo
-   ```
-
-   Keep that output. `latest` won't identify the old image once you've pulled a new one.
+1. Read the [release notes](https://github.com/Silo-Server/silo-server/releases) for the version you are moving to and any you skip, including anything about remote nodes and plugins.
+2. [Back up](/docs/backup-restore#back-up-a-compose-install) the database, `.env`, and data directories, and record [the version you're running](#check-which-version-youre-running). You need it if you have to go back, and `latest` won't identify the old image once you've pulled a new one.
 3. Let active playback and downloads finish.
 4. If `docker compose ps` lists `postgres` and `redis` beside `silo`, read [If your server runs PostgreSQL and Redis in their own containers](#if-your-server-runs-postgresql-and-redis-in-their-own-containers) first.
 5. If a proxy or transcode node's `.env` has no `SILO_NODE_KEY`, plan to update it with the main server and [issue it a key](/docs/transcode-nodes#issue-a-key-to-an-existing-node).
 
+### Check which version you're running
+
+Look at **Build** at the bottom of the admin sidebar. It shows the build number, then the version for a release, such as `4023 · 0.24.0`, or the start of the commit for any other build, such as `4023 · 582e6713`.
+
+To pin that image later, use the version as its tag, or `build-` and the number, such as `build-4023`, when there's no version.
+
 ## Update with Docker Compose
 
-Published images are tagged `latest`, `build-N`, and the full commit SHA (see [image tags](/docs/docker#image-and-tags)). If you pinned the image in `.env` with `SILO_OMNIBUS_IMAGE`, or `SILO_IMAGE` with separate containers, change it to the new tag first. Keep your existing `.env`; don't replace it with the latest example.
+The `latest` image is the newest release, so the commands below update you to it. If you pinned a version in `.env` with `SILO_OMNIBUS_IMAGE`, or `SILO_IMAGE` with separate containers, change it to the new version first. See [Image and tags](/docs/docker#image-and-tags) for the other tags. Keep your existing `.env`; don't replace it with the latest example.
 
 From the directory that holds your Compose file:
 
@@ -36,7 +36,7 @@ docker compose logs -f silo
 
 Recreating the container restarts the PostgreSQL and Redis inside it along with Silo. With [separate containers](/docs/docker#run-the-services-in-separate-containers), `--no-deps` replaces only the Silo container and leaves PostgreSQL and Redis running.
 
-With `docker run`, pull the new image, then remove the container and start it again with the same command:
+With `docker run`, pull the new image, or the version you pin, then remove the container and start it again with the same command:
 
 ```sh
 docker pull ghcr.io/silo-server/silo-server:latest
@@ -46,6 +46,24 @@ docker stop silo && docker rm silo
 Silo applies database migrations as it starts, before it answers requests, and [backs up the database](#the-backup-before-an-update) first. A large migration can take a while. `docker compose ps` can show Silo as `starting` for up to 20 minutes, then `unhealthy`, until it finishes. Watch the logs and don't restart the container during a migration: that abandons the run, and the next start can wait while PostgreSQL still holds the abandoned run's locks.
 
 Migrations stop after 20 minutes by default. For a very large library, or when the release notes say a migration rewrites large tables, set a longer limit in `.env` before updating, for example `SILO_MIGRATE_TIMEOUT=60m`. `0` removes the limit. A table rewrite also needs free space on the database disk for a second copy of each rewritten table and its indexes, so check it before updating.
+
+## Switch between releases and dev builds
+
+The `dev` image gets every change from `main` before it's in a release. To use it, [back up](#before-you-update) first, set this in `.env`, and [update](#update-with-docker-compose):
+
+```dotenv
+SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:dev
+```
+
+With separate containers, set `SILO_IMAGE` instead.
+
+To return to releases, wait for one that includes your `dev` build. Until then, `latest` is older than what you're running. Silo starts an older image on a database that a later build has changed without stopping or warning you, but the older image isn't made for those changes, so parts of Silo can fail.
+
+1. Note the commit after the build number in [**Build**](#check-which-version-youre-running).
+2. Open `https://github.com/Silo-Server/silo-server/commit/<commit>` with that commit. A version next to `main`, such as `v0.25.0`, means a release includes your build. If there's only `main`, wait for the next release and look again.
+3. Back up, remove the `SILO_OMNIBUS_IMAGE` or `SILO_IMAGE` line from `.env` to follow `latest`, or set it to a version listed for your commit, and update.
+
+If you can't wait, [go back](#if-the-update-fails) with the backup you took before switching to `dev` and the version you ran then.
 
 ## The backup before an update
 
@@ -80,7 +98,7 @@ An update doesn't change your Compose file. If yours is older than the [`NET_ADM
 
 ## If the update fails
 
-Stop and keep the logs. Switching back to the old image doesn't undo migrations, so don't alternate old and new images against the same database.
+Stop and keep the logs. Silo can't downgrade its database: switching back to the old image doesn't undo migrations, so don't alternate old and new images against the same database.
 
 To see which migrations ran:
 
@@ -89,7 +107,7 @@ docker compose exec silo /command/s6-envdir /run/s6/container_environment \
   /command/s6-setuidgid silo silo --migrate-status
 ```
 
-The reliable way back is to restore the pre-update backup with the old image, as in [Test a restore](/docs/backup-restore#test-a-restore). Silo's own **Taken before an upgrade** copy also works: while the new image is still running, [restore it in full](/docs/restore#restore-the-whole-server), but instead of restarting Silo afterwards, pin the old image in `.env` and run `docker compose up -d`. For a build from before PostgreSQL and Redis moved into the image, pin its `build-N-aio` tag. That loses every change made after the backup. [Ask for help](/docs/report-a-problem) before changing the database by hand.
+The reliable way back is to restore the pre-update backup with the version you ran before, as in [Test a restore](/docs/backup-restore#test-a-restore). Silo's own **Taken before an upgrade** copy also works: while the new image is still running, [restore it in full](/docs/restore#restore-the-whole-server), but instead of restarting Silo afterwards, pin the old version in `.env`, such as `SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:0.24.0`, and run `docker compose up -d`. For a build from before PostgreSQL and Redis moved into the image, pin its `build-N-aio` tag. That loses every change made after the backup. [Ask for help](/docs/report-a-problem) before changing the database by hand.
 
 ## If your server runs PostgreSQL and Redis in their own containers
 

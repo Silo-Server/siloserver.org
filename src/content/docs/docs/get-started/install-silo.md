@@ -24,7 +24,7 @@ CPU. For hardware and storage choices, see
 [Requirements and installation options](/docs/requirements).
 
 :::caution[Before you start]
-This is the current prerelease setup. The `latest` image changes over time and is not a fixed 1.0 release. Use a new data directory and keep setup on your private network until you have created the admin account. For an existing server, use the [update guide](/docs/updates).
+Silo is still before 1.0. This setup uses the `latest` image, which is the newest release; to stay on one version instead, [pin it](/docs/docker#image-and-tags). Use a new data directory and keep setup on your private network until you have created the admin account. For an existing server, use the [update guide](/docs/updates).
 :::
 
 ## 1. Install Docker and Docker Compose

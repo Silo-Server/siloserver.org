@@ -1,6 +1,6 @@
 ---
 slug: docs/docker
-keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag", "port is already allocated", "address already in use"]
+keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag", "dev build", "pin version", "port is already allocated", "address already in use"]
 questions: ["How do I keep Silo on one version instead of latest?", "How do I change the port if it's already taken?", "Why don't the apps find my server automatically?", "Why won't the container start after a Postgres upgrade?", "Why does part of an actor's name miss their movies in search?"]
 title: Docker deployment reference
 description: Understand Silo's image, ports, mounts, and optional search service, and other ways to run it.
@@ -10,15 +10,28 @@ For a new server, follow [Install Silo Server](/docs/install). This reference ex
 
 ## Image and tags
 
-The image is `ghcr.io/silo-server/silo-server`, built for Linux x86-64 and arm64. Each published build gets three tags:
+The image is `ghcr.io/silo-server/silo-server`, built for Linux x86-64 and arm64. The Compose files use `latest` unless you choose another tag:
 
 | Tag | Meaning |
 | --- | --- |
-| `latest` | Moves to each new build from `main` |
-| `build-N` | Ordered build number; a larger number is newer |
-| Full commit SHA | The exact source the build came from |
+| `latest` | The newest release, including the betas and release candidates that lead up to 1.0 |
+| `0.24.0` | One release. It never moves. |
+| `0.24` | The newest release in the 0.24 line. From 1.0 on, `1` follows every 1.x release the same way. |
+| `dev` | The newest build from `main` that passed its automated tests. Before 0.24.0, `latest` worked this way. |
+| `build-N` | One build from `main`; a larger number is newer |
+| Full commit SHA | The build from that commit on `main` |
 
-To keep the server from moving with `latest`, set `SILO_OMNIBUS_IMAGE` in `.env` to the image with a `build-N` tag, commit tag, or digest, for example `SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:build-1850`. The [advanced Compose file](#run-the-services-in-separate-containers) reads `SILO_IMAGE` instead. Run `docker compose images silo` to see what you are running.
+Until 1.0, a new minor version, such as `0.25.0`, usually comes out every Sunday, and patch releases, such as `0.24.1`, follow on some other days. The schedule will change after 1.0, but the tags keep the same meaning. The [releases page](https://github.com/Silo-Server/silo-server/releases) lists every version with its notes.
+
+To stay on one version until you choose to move, pin its tag in `.env`:
+
+```dotenv
+SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:0.24.0
+```
+
+The [advanced Compose file](#run-the-services-in-separate-containers) reads `SILO_IMAGE` instead. Any tag in the table works here, and so does an image digest. To apply the change, follow [Update Silo safely](/docs/updates). Before you choose an older version or go from `dev` to `latest`, read [Switch between releases and dev builds](/docs/updates#switch-between-releases-and-dev-builds).
+
+To see what you're running, check [**Build**](/docs/updates#check-which-version-youre-running) in the admin pages.
 
 Builds published before PostgreSQL and Redis moved into this image used `build-N` for an image without them, and tagged this one `build-N-aio`. To go back to one of those builds, pin its `build-N-aio` tag.
 
