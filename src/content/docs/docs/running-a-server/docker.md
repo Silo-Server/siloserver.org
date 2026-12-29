@@ -1,6 +1,6 @@
 ---
 slug: docs/docker
-keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag", "dev build", "pin version", "port is already allocated", "address already in use"]
+keywords: ["docker run", "container", "ports", "Unraid", "Portainer", "image tag", "pin version", "port is already allocated", "address already in use"]
 questions: ["How do I keep Silo on one version instead of latest?", "How do I change the port if it's already taken?", "Why don't the apps find my server automatically?", "Why won't the container start after a Postgres upgrade?", "Why does part of an actor's name miss their movies in search?"]
 title: Docker deployment reference
 description: Understand Silo's image, ports, mounts, and optional search service, and other ways to run it.
@@ -14,24 +14,24 @@ The image is `ghcr.io/silo-server/silo-server`, built for Linux x86-64 and arm64
 
 | Tag | Meaning |
 | --- | --- |
-| `latest` | The newest release, including the betas and release candidates that lead up to 1.0 |
-| `0.24.0` | One release. It never moves. |
-| `0.24` | The newest release in the 0.24 line. From 1.0 on, `1` follows every 1.x release the same way. |
+| `latest` | The newest release. Shortly before 1.0, that includes the 1.0 betas and release candidates. |
+| `0.24.0` | One release. The tag never moves. |
+| `0.24` | The newest 0.24 release, such as `0.24.1` once it's out. From 1.0 on, `1` is the newest 1.x release in the same way. |
 | `dev` | The newest build from `main` that passed its automated tests. Before 0.24.0, `latest` worked this way. |
 | `build-N` | One build from `main`; a larger number is newer |
 | Full commit SHA | The build from that commit on `main` |
 
 Until 1.0, a new minor version, such as `0.25.0`, usually comes out every Sunday, and patch releases, such as `0.24.1`, follow on some other days. The schedule will change after 1.0, but the tags keep the same meaning. The [releases page](https://github.com/Silo-Server/silo-server/releases) lists every version with its notes.
 
-To stay on one version until you choose to move, pin its tag in `.env`:
+Silo doesn't update itself. With `latest`, you move to the newest release when you pull the image and recreate the container. To choose the version yourself, pin its tag in `.env`:
 
 ```dotenv
 SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:0.24.0
 ```
 
-The [advanced Compose file](#run-the-services-in-separate-containers) reads `SILO_IMAGE` instead. Any tag in the table works here, and so does an image digest. To apply the change, follow [Update Silo safely](/docs/updates). Before you choose an older version or go from `dev` to `latest`, read [Switch between releases and dev builds](/docs/updates#switch-between-releases-and-dev-builds).
+The [advanced Compose file](#run-the-services-in-separate-containers) reads `SILO_IMAGE` instead. With `docker run`, change the tag at the end of the command. Any tag in the table works here, and so does an image digest. To apply the change, follow [Update Silo safely](/docs/updates). Before you go from `dev` or a `build-N` tag to a release, read [Switch between releases and dev builds](/docs/updates#switch-between-releases-and-dev-builds). To go back to an older version, you need a backup from before the update; see [If the update fails](/docs/updates#if-the-update-fails).
 
-To see what you're running, check [**Build**](/docs/updates#check-which-version-youre-running) in the admin pages.
+To see what you're running, [check **Build** in the admin pages](/docs/updates#check-which-version-youre-running).
 
 Builds published before PostgreSQL and Redis moved into this image used `build-N` for an image without them, and tagged this one `build-N-aio`. To go back to one of those builds, pin its `build-N-aio` tag.
 

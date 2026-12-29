@@ -74,12 +74,11 @@ The listener is on the container's own loopback address, so a published port can
    --profile trace --seconds 1 --max-bytes 67108864 --output /tmp/silo-incident/runtime.trace
    ```
 
-4. Copy the captures and the Silo program out of the container, and note the image version:
+4. Copy the captures and the Silo program out of the container, and note [the image tag you're running](/docs/updates#check-which-version-youre-running):
 
    ```sh
    docker compose cp silo:/tmp/silo-incident/. incident/
    docker compose cp silo:/usr/local/bin/silo incident/silo
-   docker compose images silo
    ```
 
    Maintainers need the exact `silo` program that produced a capture to read it.

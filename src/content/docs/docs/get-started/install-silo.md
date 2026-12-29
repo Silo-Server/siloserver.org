@@ -24,7 +24,7 @@ CPU. For hardware and storage choices, see
 [Requirements and installation options](/docs/requirements).
 
 :::caution[Before you start]
-Silo is still before 1.0. This setup uses the `latest` image, which is the newest release; to stay on one version instead, [pin it](/docs/docker#image-and-tags). Use a new data directory and keep setup on your private network until you have created the admin account. For an existing server, use the [update guide](/docs/updates).
+Use a new data directory and keep setup on your private network until you have created the admin account. For an existing server, use the [update guide](/docs/updates).
 :::
 
 ## 1. Install Docker and Docker Compose
@@ -40,7 +40,7 @@ mkdir silo && cd silo
 touch .env && chmod 600 .env
 ```
 
-Create `docker-compose.yml` in the new directory with this content:
+Create `docker-compose.yml` in the new directory with this content. It installs the newest release; to choose a version yourself, see [Image and tags](/docs/docker#image-and-tags).
 
 ```yaml
 services:

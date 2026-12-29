@@ -187,5 +187,5 @@
   {"query": "pick a different avatar for my kid", "expect": ["docs/profiles"]},
   {"query": "which version of silo am i running", "expect": ["docs/updates"]},
   {"query": "pin silo to a version", "expect": ["docs/docker", "docs/updates"]},
-  {"query": "switch from dev to latest", "expect": ["docs/updates", "docs/docker"]}
+  {"query": "switch from dev to latest", "expect": ["docs/updates"]}
 ]
