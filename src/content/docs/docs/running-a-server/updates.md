@@ -67,8 +67,8 @@ To return to releases, wait for one that includes the build you're running. Unti
 
 1. Note the commit after the build number in [**Build**](#check-which-version-youre-running).
 2. Open `https://github.com/Silo-Server/silo-server/commit/<commit>` with that commit. A version next to `main`, such as `v0.25.0`, means a release includes your build. If there's only `main`, stay on this build until the next release, then look again. If you update `dev` in the meantime, start again from step 1.
-3. Back up, change `dev` in `.env` to that version without the `v`, such as `0.25.0`, and update.
-4. To follow `latest` from then on, remove the line from `.env` before your next update.
+3. Back up, change `dev` to that version without the `v`, such as `0.25.0`, in `.env` or your `docker run` command, and update. If you changed your nodes to `dev`, change them to the same version.
+4. To follow `latest` from then on, remove the line from `.env` before your next update, on your nodes too. With `docker run`, use `latest` as the tag.
 
 If you can't wait, [go back](#if-the-update-fails) with the backup you took before switching to `dev` and the version you ran then. You lose everything changed since.
 
@@ -117,7 +117,7 @@ docker compose exec silo /command/s6-envdir /run/s6/container_environment \
 
 The reliable way back is to restore the pre-update backup with the version you ran before, as in [Test a restore](/docs/backup-restore#test-a-restore). That loses every change made after the backup.
 
-Silo's own **Taken before an upgrade** copy also works: while the new image is still running, [restore it in full](/docs/restore#restore-the-whole-server), but instead of restarting Silo afterwards, pin the old version in `.env`, such as `SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:0.24.0`, and run `docker compose up -d`. For a build from before PostgreSQL and Redis moved into the image, pin its `build-N-aio` tag. [Ask for help](/docs/report-a-problem) before changing the database by hand.
+Silo's own **Taken before an upgrade** copy also works: while the new image is still running, [restore it in full](/docs/restore#restore-the-whole-server), but instead of restarting Silo afterwards, pin the old version in `.env`, such as `SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:0.24.0`, or `SILO_IMAGE` with separate containers, and run `docker compose up -d`. For a build from before PostgreSQL and Redis moved into the image, pin its `build-N-aio` tag. [Ask for help](/docs/report-a-problem) before changing the database by hand.
 
 ## If your server runs PostgreSQL and Redis in their own containers
 
