@@ -26,7 +26,7 @@ To record the tag for that exact image, such as `0.24.0` or `build-4023`, run th
 docker inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' $(docker compose ps -aq silo)
 ```
 
-With `docker run`, put `silo` in place of `$(docker compose ps -aq silo)`.
+With `docker run`, put `silo` in place of `$(docker compose ps -aq silo)`. If the result ends in `-omnibus`, as on some older builds, record it with `-aio` instead: `build-1874-omnibus` is the tag `build-1874-aio`.
 
 ## Update with Docker Compose
 
@@ -45,7 +45,7 @@ Recreating the container restarts the PostgreSQL and Redis inside it along with 
 With `docker run`, pull the image with the tag you want, remove the container, and run your `docker run` command again with that tag at the end:
 
 ```sh
-docker pull ghcr.io/silo-server/silo-server:latest
+docker pull ghcr.io/silo-server/silo-server:latest &&
 docker stop silo && docker rm silo
 ```
 
@@ -67,7 +67,7 @@ To return to releases, wait for one that includes the build you're running. Unti
 
 1. Note the commit after the build number in [**Build**](#check-which-version-youre-running).
 2. Open `https://github.com/Silo-Server/silo-server/commit/<commit>` with that commit. A version next to `main`, such as `v0.25.0`, means a release includes your build. If there's only `main`, stay on this build until the next release, then look again. If you update `dev` in the meantime, start again from step 1.
-3. Back up, change `dev` to that version without the `v`, such as `0.25.0`, in `.env` or your `docker run` command, and update. If you changed your nodes to `dev`, change them to the same version.
+3. Back up, change the tag to that version without the `v`, such as `0.25.0`, in `.env` or your `docker run` command, and [update](#update-with-docker-compose). If you run nodes, [update them to the same version](/docs/transcode-nodes#maintain-a-node).
 4. To follow `latest` from then on, remove the line from `.env` before your next update, on your nodes too. With `docker run`, use `latest` as the tag.
 
 If you can't wait, [go back](#if-the-update-fails) with the backup you took before switching to `dev` and the version you ran then. You lose everything changed since.
@@ -158,7 +158,7 @@ The command checks the install before it copies anything. If something is in the
 
 The first start rebuilds some database indexes, so it takes longer on a large library. Sign in with your usual account and check your libraries, artwork, watch progress, and playback.
 
-To go back, run `docker compose down`, set `COMPOSE_FILE=docker-compose.advanced.yml` again, and run `docker compose up -d`. The single container's copy is then out of date. To move again later, move the `config` directory aside first. Once the single container works, delete the old `postgres`, `redis`, `meilisearch`, `plugins`, `artwork`, and `compat` directories yourself.
+To go back, run `docker compose down`, set `COMPOSE_FILE=docker-compose.advanced.yml` again, rename `SILO_OMNIBUS_IMAGE` back to `SILO_IMAGE` if you renamed it, and run `docker compose up -d`. The single container's copy is then out of date. To move again later, move the `config` directory aside first. Once the single container works, delete the old `postgres`, `redis`, `meilisearch`, `plugins`, `artwork`, and `compat` directories yourself.
 
 ## Moving from alpha to 1.0
 
