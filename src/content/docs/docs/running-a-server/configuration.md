@@ -17,7 +17,7 @@ Set these in `.env` beside the Compose file:
 | `MEDIA_ROOT` | Media directory on the Docker host |
 | `MEDIA_CONTAINER_ROOT` | Where that directory appears inside Silo |
 | `SILO_DATA_ROOT` | Host directory for Silo's data (see [Docker reference](/docs/docker#data-directories)) |
-| `SILO_OMNIBUS_IMAGE` | Server image tag or digest; `SILO_IMAGE` with [separate containers](/docs/docker#run-the-services-in-separate-containers) |
+| `SILO_OMNIBUS_IMAGE` | Server image, such as `ghcr.io/silo-server/silo-server:0.24.0` to [stay on one version](/docs/docker#image-and-tags); `SILO_IMAGE` with [separate containers](/docs/docker#run-the-services-in-separate-containers) |
 | `PUID`, `PGID` | The account Silo runs as; it needs read access to your media |
 | `POSTGRES_PASSWORD` | Password for the PostgreSQL container with separate containers, or for another Silo server with [node access](/docs/docker#nodes-and-stop-timeouts) |
 | `SECRET_KEY` | Key that encrypts stored credentials. Keep a copy: Silo can't start without it. |
