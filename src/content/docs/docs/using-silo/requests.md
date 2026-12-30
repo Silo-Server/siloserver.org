@@ -15,7 +15,9 @@ account is allowed to use them. The person who runs the server sets this up in
 
 1. Open **Requests**. In the web app it's in the sidebar. In the phone,
    tablet, and TV apps, open your profile menu and choose **Requests**.
-   Search results also offer titles you can request.
+   Search results also offer titles you can request, and so does the
+   [**Not in library**](/docs/find-something#search-and-explore-people)
+   list on a person's page.
 2. Search for the title. Open the result with the right year and type.
 3. Select **Request movie** or **Request series** (**Request** in the Apple,
    Android, and Roku apps).

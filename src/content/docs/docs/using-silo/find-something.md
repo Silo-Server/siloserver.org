@@ -1,7 +1,7 @@
 ---
 slug: docs/find-something
 keywords: ["actor", "actress", "director", "starring", "can't find", "alphabetical", "jump to letter", "lookup"]
-questions: ["How do I find movies with a certain actor?", "Why did a movie disappear from my library list?", "How do I jump to titles starting with a letter?", "Why do two profiles show different results in the same library?"]
+questions: ["How do I find movies with a certain actor?", "Why did a movie disappear from my library list?", "How do I jump to titles starting with a letter?", "Why do two profiles show different results in the same library?", "Which of an actor's movies aren't on my server yet?"]
 title: Find a movie or series
 description: Browse libraries, narrow results, and explore cast and crew.
 ---
@@ -42,12 +42,29 @@ Open **Search** and enter a title or a person's name. Cast and crew who match
 appear under **People**. When several results share a title, pick by year, or
 add the year to your search, such as `dune 2021`.
 
-On a movie or series page, select a cast or crew member to open their
-**Filmography**. Choose **Movies** or **Series** to narrow it.
+Search can also show titles your library doesn't have, such as upcoming
+releases. If your server allows it, you can [request](/docs/requests) them.
 
-Some results, such as upcoming releases or a person's other work, may not be
-on your server. If your server allows it, you can [request](/docs/requests)
-them.
+On a movie or series page, select a cast or crew member to open their
+**Filmography**. Choose **Movies** or **Series** (**TV** on an Android phone or
+tablet) to narrow it.
+
+In the web app and the Apple and Android apps, switch the filmography from
+**In library** to **Not in library** to see their movies and series that
+aren't in your library. The list comes from TMDB, newest first, and shows
+their roles on each title. It counts the same credits as **In library**, so
+small roles, guest spots on a series, and appearances as themselves are left
+out. If your profile has a content rating limit, the list also hides titles
+above it and titles with no rating. The switch appears only for people matched
+to TMDB, and not on a profile with
+[**Allow requests**](/docs/profiles#set-parental-controls) turned off.
+
+To request a title from that list, select **Request** on its card, or open
+the title and request it from its page. In the web app, **Request** appears
+when you point to the poster. Open the title instead to choose a series'
+seasons. On Apple TV, press and hold the card to find **Request**. On Android
+TV, open the title. If requests are turned off on the server, the list still
+shows, but its titles can't be requested.
 
 ## Show availability on series posters
 
