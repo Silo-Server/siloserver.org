@@ -40,7 +40,7 @@ To pin one release and upgrade only when you decide:
 SILO_OMNIBUS_IMAGE=ghcr.io/silo-server/silo-server:0.24.0
 ```
 
-Setups running PostgreSQL and Redis in separate containers use `SILO_IMAGE` on the main server instead. [Proxy and transcode nodes](/docs/transcode-nodes#maintain-a-node) always use `SILO_OMNIBUS_IMAGE` in their own `.env`, set to the same image as the main server, even when the main server uses `SILO_IMAGE`. With `docker run`, change the image tag at the end of the command instead of using `.env`. See [Image and tags](/docs/docker#image-and-tags) for the full tag list.
+Setups running PostgreSQL and Redis in separate containers use `SILO_IMAGE` on the main server instead. [Proxy and transcode nodes](/docs/transcode-nodes#maintain-a-node) in Docker always use `SILO_OMNIBUS_IMAGE` in their own `.env`, set to the same image as the main server, even when the main server uses `SILO_IMAGE`. For a Mac node, see [Update the node](/docs/mac#update-the-node). With `docker run`, change the image tag at the end of the command instead of using `.env`. See [Image and tags](/docs/docker#image-and-tags) for the full tag list.
 
 ## Switching between releases and dev
 
