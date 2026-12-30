@@ -1,7 +1,7 @@
 ---
 slug: docs/autoscan
 keywords: ["new files not showing", "new episodes not showing up", "new movies not showing up", "library not updating", "auto refresh", "scan library", "Sonarr", "Radarr", "network share", "NFS", "SMB"]
-questions: ["Why do new downloads only show up the next day?", "Why don't new episodes show up?", "How do I make Sonarr tell Silo about new episodes?", "What does watch limit reached mean?", "Why is an old show still listed after renaming its folder?"]
+questions: ["Why do new downloads only show up the next day?", "Why don't new episodes show up?", "How do I make Sonarr tell Silo about new episodes?", "What does watch limit reached mean?", "Why is an old show still listed after renaming its folder?", "Can I keep using my existing Autoscan with Silo?"]
 title: Keep libraries up to date
 description: Let Silo watch library folders on local disks, connect autoscan sources for network shares, and check that changed files reach the library.
 ---
@@ -135,8 +135,12 @@ Old titles stay until the next full library scan when:
 - Nothing reported the change, for example in a library on a network share with no autoscan source. Sonarr and Radarr polling sources don't report deletes either.
 - The folder is in an ebook or comic library. **Admin > Libraries** shows **Partial scan** for the library until that scan runs.
 
-## Legacy external Autoscan
+## External Autoscan
 
-An existing external Autoscan service can connect through Silo's Jellyfin-compatible port. It needs an admin API key, and its own regular-expression rewrites must produce paths inside Silo's libraries. It doesn't use Silo's source settings.
+For a new setup, use the built-in [autoscan sources](#autoscan-sources). If you already run [Autoscan](https://github.com/l3uddz/autoscan) as a separate service, you can keep it.
 
-If an existing external Autoscan stops working, make sure [Jellyfin compatibility](/docs/third-party-access) is on. For a new setup, use the built-in sources above.
+With Autoscan 1.8.0 or later, configure its [`silo` target](https://github.com/l3uddz/autoscan#silo) with Silo's web address (such as `http://192.168.1.20:8090`, not the Jellyfin address); it connects to Silo directly and doesn't need Jellyfin compatibility. Older releases and forks without a `silo` target use the `jellyfin` target with Silo's Jellyfin address and need [Jellyfin compatibility](/docs/third-party-access) turned on.
+
+Both targets need an [API key](/docs/api-keys#create-a-key-in-the-admin-interface) with an administrator selected under **User** and **Access** left at **Full access**; a regular account's key or a key with **Selected scopes** can't start scans. Autoscan uses its own regular-expression rewrites, which must produce paths inside Silo's libraries, and doesn't use Silo's source settings.
+
+Running and queued scans from external Autoscan appear on the **Scan Activity** tab in **Admin > Libraries**, not in **Admin > Autoscan > Activity**.
