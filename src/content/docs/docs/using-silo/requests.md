@@ -11,6 +11,14 @@ If a movie or series isn't on the server, you can ask for it with a request.
 account is allowed to use them. The person who runs the server sets this up in
 [Manage requests](/docs/manage-requests).
 
+The primary profile on your account can also turn off
+[**Allow requests**](/docs/profiles#set-parental-controls) for one profile,
+such as a child's. That profile can't search for, watchlist, or request titles
+outside the library. Silo keeps the requests it made earlier. In the web app,
+**Requests** stays in the sidebar while the profile has some. It opens straight
+to the list that's usually under **Yours**, where the profile can still cancel
+them.
+
 ## Make a request
 
 1. Open **Requests**. In the web app it's in the sidebar. In the phone,
