@@ -1,0 +1,210 @@
+---
+import { formatMs, speedGroups, speedPosition, speedTicks } from "../../data/december-2026-speed.mjs";
+
+const left = (ms: number) => `${speedPosition(ms).toFixed(2)}%`;
+const tickLabel = (ms: number) => (ms >= 1_000 ? `${ms / 1_000} s` : `${ms} ms`);
+---
+
+<figure class="speed not-content">
+  <ul class="speed-legend" aria-hidden="true">
+    <li><span class="speed-dot speed-dot--before"></span>November 30</li>
+    <li><span class="speed-dot speed-dot--after"></span>December 29</li>
+  </ul>
+  {speedGroups.map((group) => (
+    <table class="speed-table">
+      <caption>{group.viewer}</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="visually-hidden">Action</span></th>
+          <td class="speed-plot speed-plot--axis" aria-hidden="true">
+            {speedTicks.map((tick) => <span class="speed-tick" style={`left: ${left(tick)}`}>{tickLabel(tick)}</span>)}
+          </td>
+          <th scope="col">Nov 30</th>
+          <th scope="col">Dec 29</th>
+        </tr>
+      </thead>
+      <tbody>
+        {group.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.action}</th>
+            <td class="speed-plot" aria-hidden="true">
+              {speedTicks.map((tick) => <span class="speed-grid" style={`left: ${left(tick)}`}></span>)}
+              <span
+                class="speed-line"
+                style={`left: ${left(Math.min(row.before, row.after))}; width: ${Math.abs(speedPosition(row.before) - speedPosition(row.after)).toFixed(2)}%`}
+              ></span>
+              <span class="speed-dot speed-dot--before" style={`left: ${left(row.before)}`}></span>
+              <span class="speed-dot speed-dot--after" style={`left: ${left(row.after)}`}></span>
+            </td>
+            <td class="speed-value">{formatMs(row.before)}</td>
+            <td class="speed-value speed-value--after">{formatMs(row.after)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ))}
+  <figcaption>
+    Selected results: median time for the server to answer, on a mock catalog. <span class="speed-scale-note">Each step on the scale is ten times longer.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .speed {
+    --before: #8b96a5;
+    --after: #2f6bff;
+
+    max-width: 820px;
+    margin: 28px 0 32px;
+    padding: 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: #141d27;
+    color: var(--fg-soft);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .speed-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .speed-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .speed-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #141d27;
+  }
+
+  .speed-dot--before {
+    background: var(--before);
+  }
+
+  .speed-dot--after {
+    background: var(--after);
+  }
+
+  .speed-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .speed-table + .speed-table {
+    margin-top: 26px;
+  }
+
+  .speed-table caption {
+    padding-bottom: 6px;
+    color: var(--fg);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .speed-table :is(th, td) {
+    padding: 8px 0;
+    text-align: left;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+
+  .speed-table tr > :first-child {
+    width: 32%;
+    padding-right: 14px;
+  }
+
+  .speed-table tr > :nth-child(n + 3) {
+    width: 72px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .speed-table thead :is(th, td) {
+    padding: 0;
+    color: var(--fg-mute);
+    font-size: 13px;
+  }
+
+  .speed-table .speed-value--after {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .speed-plot {
+    position: relative;
+    height: 40px;
+  }
+
+  .speed-table thead .speed-plot--axis {
+    height: 22px;
+  }
+
+  .speed-tick,
+  .speed-grid,
+  .speed-line,
+  .speed-plot .speed-dot {
+    position: absolute;
+  }
+
+  .speed-tick {
+    top: 2px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .speed-grid {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .speed-line {
+    top: calc(50% - 1px);
+    height: 2px;
+    background: var(--before);
+    opacity: 0.6;
+  }
+
+  .speed-plot .speed-dot {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .speed figcaption {
+    margin-top: 16px;
+    color: var(--fg-mute);
+    font-size: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .speed {
+      padding: 16px;
+    }
+
+    .speed-legend,
+    .speed-plot,
+    .speed-scale-note {
+      display: none;
+    }
+
+    .speed-table tr > :first-child {
+      width: auto;
+    }
+
+    .speed figcaption {
+      margin-top: 12px;
+    }
+  }
+</style>

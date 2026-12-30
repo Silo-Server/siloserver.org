@@ -1,0 +1,70 @@
+---
+title: "What got faster in Silo Server in December"
+description: "What got faster in Silo 0.24.0 between November 30 and December 29, what did not, and where home users will notice."
+date: 2026-12-30
+category: Benchmarks
+---
+
+import SpeedChart from "../../components/news/SpeedChart.astro";
+
+From December 1 to 29, we merged 190 pull requests into Silo Server to make it faster or lighter, including 3 fixes for earlier slowdowns. Most everyday actions will feel the same. The clearest gains are for long watch histories and large lists in Jellyfin apps. Scanning improved too, though only small mock tests show it.
+
+Silo 0.24.0 includes 189 of them. If you kept `latest` up to date, you already have most of these changes. Otherwise, read [the 0.24.0 announcement](/news/silo-server-0-24-0#before-you-upgrade) before you [update](/docs/updates). This covers the server only; Apple, Android, and Roku apps had separate speed work.
+
+## Side-by-side results
+
+We timed 69 actions for up to three kinds of viewer (typical, a child profile, and one with a very long watch history), 196 combinations in all, on a build from November 30 and one from December 29. Of those, 69 got clearly faster, 107 showed no clear difference, and 20 got clearly slower. Nearly all of those slowdowns (17 of 20) were by less than 5 ms. The average speedup was 1.31x, and the median was 1.03x. Most actions barely changed, while some of the slowest got much faster.
+
+The chart below shows selected results. Pick what you love (the screen where a new profile chooses titles it likes) and lists for a very long watch history drop most. Home for a typical viewer did not change.
+
+<SpeedChart />
+
+Database queries fell 75% (about 13,900 to 3,500) when each combination ran once. That drop comes almost entirely from large lists in Jellyfin apps; everything else fell about 15%. One reading about five minutes after the test showed idle Silo memory down from 257 to 199 MiB.
+
+## What you will notice
+
+Unless noted as side-by-side, these figures come from each pull request's own test, usually on mock data, and cannot be added up.
+
+### Scanning
+
+Adding new episodes is much quicker ([#6198](https://github.com/Silo-Server/silo-server/pull/6198) and [#6200](https://github.com/Silo-Server/silo-server/pull/6200)), falling from 11.3 to 0.33 s on a small mock library.
+
+Artwork caches faster too, from 123 to 29 s on a small mock library ([#6195](https://github.com/Silo-Server/silo-server/pull/6195)), partly because Silo no longer fetches images for episodes that are not in the library. Artwork is now saved at slightly lower WebP quality (90 to 82), which also makes the files smaller.
+
+### Playback
+
+Ordinary playback starts showed no clear change in the side-by-side test. Two special cases improved ([#5849](https://github.com/Silo-Server/silo-server/pull/5849)). On one live server, direct-playing a 4K Dolby Vision Profile 8.1 MKV cut the server start step from 1,462 to 23 ms because it skipped a check that took about 1.4 s over network storage. The wait for playback to start when a video needs software HDR-to-SDR conversion fell from 2.7 to 1.4 s.
+
+Plain embedded SRT subtitles use less processor time during a transcode (re-encoding video) or remux (repackaging without re-encoding) ([#6912](https://github.com/Silo-Server/silo-server/pull/6912)), falling from 57.7 to 1.2 s on a two-hour test film. That is the best case. Styled subtitles still use FFmpeg, the media tool.
+
+### Browsing
+
+Scrolling poster grids in the web app is smoother ([#6957](https://github.com/Silo-Server/silo-server/pull/6957)). Over a whole scrolling test, the time the page was too busy to respond fell from 2.1 to 0.8 s.
+
+### Jellyfin apps
+
+Watched lists and Resume load faster with a long watch history. In the side-by-side test for a very long history, watched titles fell from 54.6 s to 0.59 s. Paging back through watched titles is quicker ([#6959](https://github.com/Silo-Server/silo-server/pull/6959)). Apps copying the whole library finish sooner too: 1,000,000 mock episodes fell from about 65 minutes (calculated) to 2.4 minutes ([#6965](https://github.com/Silo-Server/silo-server/pull/6965)).
+
+### Memory
+
+The all-in-one container uses less memory by default ([#5940](https://github.com/Silo-Server/silo-server/pull/5940)). With 100,000 mock episodes, whole-container memory fell from 1,939 to 878 MiB. Limits you set yourself are kept.
+
+## Trade-offs and what did not get faster
+
+- Home for a typical viewer stayed at 40 ms.
+- Stopping playback for a typical viewer got clearly slower, from 33 to 43 ms; we have not looked into why yet.
+- Movie and episode pages were 1 to 3 ms slower across all three viewers, too small to notice but consistent.
+- Two Jellyfin lists slowed by about 31 ms in one case each: people for a child profile (409 to 440 ms) and filters for a very long history (123 to 154 ms).
+- Live transcoding on NVIDIA cards now uses a faster encoder preset with slightly lower picture quality ([#5849](https://github.com/Silo-Server/silo-server/pull/5849)).
+
+## How we measured
+
+Both builds ran together on one machine for three rounds against one mock catalog (10,000 movies, 10,000 series, 100,000 episodes). The 1.31x average speedup is a geometric mean across all 196 combinations. A change counts as clear only when the three rounds' ranges do not overlap; about 10 each way would differ by chance. In one round, the November build's watched-titles list timed out, so its 54.6 s comes from two rounds.
+
+Side-by-side timings cover server response only, excluding network, image, and device time. We have no overall before-and-after figure for scanning, matching, artwork, or video conversion because the scan benchmark cannot build November's version.
+
+The December build we tested was slightly newer than 0.24.0 and already contained [#7239](https://github.com/Silo-Server/silo-server/pull/7239) (episode sorting by bitrate and resolution), which is in `dev` and will be in the next release.
+
+## Contributors
+
+Thanks to [blurbery](https://github.com/blurbery), [CoffeeKnyte](https://github.com/CoffeeKnyte), [darthShadow](https://github.com/darthShadow), [Rhainland](https://github.com/Rhainland), [Tobechukwu-Njoku](https://github.com/Tobechukwu-Njoku), and [zZebrahz](https://github.com/zZebrahz) for contributing to December's speed work.
