@@ -146,5 +146,68 @@ library page. Changes save as you go.
   and **Import layout…** loads one. The reset option there brings back hidden
   rows and original names, and removes rows you added.
 
-These changes apply only to you. They don't change the shared layout or
-anyone else's library access.
+These changes apply only to you and follow your profile to every device,
+including changes you make in the mobile and TV apps. They don't change the
+shared layout or anyone else's library access. Renaming rows and exporting
+your layout are only in the web app.
+
+### iPhone, iPad, and Mac
+
+Choose **Customize Home** at the bottom of Home, or **Customize Rows** at the
+bottom of a library's **Recommended** tab. In **Settings > Appearance**,
+**Home screen** opens the editor too, with Home and each library at the top.
+
+- Drag a row by its handle to move it. Select its eye to hide it.
+- Hidden rows collect under **Hidden Rows** at the bottom. Select it to open
+  the list, then select a row to show it again.
+- Touch and hold a row, or right-click it on a Mac, for **Move to Top**,
+  **Move to Bottom**, and **Hide Row**. A row you added also has
+  **Delete Row**.
+- The bar at the bottom has **Add Row**, a **⋯** button that opens
+  **Options**, and **Done**.
+- **Add Row** lists Silo's kinds of row. For one of your own or your
+  server's collections, choose **A Collection** and pick it. Then choose
+  **Add**. You can also
+  [pin a collection](/docs/collections#show-a-collection-on-your-home) from
+  its page.
+- In **Options**, choose **Reset to Server Default**, then **Reset Layout**,
+  to put the page back to your server's rows and order. This removes the rows
+  you added.
+- On Home, **Options** also has **Next Up Mode**, where **Separate Row** gives
+  upcoming episodes their own **Next Up** row, and **New Releases First**, the
+  apps' name for [**Show new episodes first**](#find-your-next-title).
+  **Hide Watched Items** leaves titles you've watched out of most Home rows.
+
+### Apple TV
+
+Open **Settings > Appearance** and, under **Home**, choose **Home screen** or
+one of your libraries.
+
+- Select a row to pick it up, press Up or Down to move it, then press Select
+  to put it down. Press Menu instead to put it back where it was.
+- Press Play/Pause or Right on a row for **Hide Row**, **Move to Top**, and
+  **Move to Bottom**. A row you added also has **Delete Row**.
+- Below the rows, **Hidden Rows**, **Home Options** (**Options** on a library
+  page), and **Done** work as on iPhone. **Hidden Rows** appears only when a
+  row is hidden.
+- In **Add Row**, selecting a row or collection adds it right away. Choose
+  **Done** to go back to your rows.
+
+### Android
+
+On a phone or tablet, open **Settings > Appearance** and choose
+**Home Sections** under **Home**. Choose **Home** or a library at the top.
+Select a row's eye button to hide it, and drag a row by its handle to move it.
+TalkBack offers actions to move a row earlier or later. Hidden rows collect at
+the bottom: select **Hidden from Home**, or **Show** on a library page, to list
+them, then select a row's eye button to show it again.
+
+On Android TV, open **Settings > Appearance** and choose **Home Sections**,
+then choose **Home** or a library on the left. Select a row's eye button to
+hide or show it. To move rows, choose **Edit** and use a row's arrow buttons.
+**Done Editing** puts the arrows away, and **Done** closes the list.
+
+On Home, both editors also have **Next up episodes**. Set it to
+**Separate row** to give upcoming episodes their own **Next Up** row. The
+Android apps only hide and move rows. To add rows, use the web app or an Apple
+app.
