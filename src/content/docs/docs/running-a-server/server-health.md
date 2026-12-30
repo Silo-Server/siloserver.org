@@ -38,7 +38,7 @@ A degraded answer still returns HTTP 200, so read the body. Readiness doesn't ch
 
 Open the **Scan Activity** tab in **Admin > Libraries** to check the running scan, and look for a warning on the library's row in the **Libraries** tab. Make sure the media disk is mounted and the container can read the library folder.
 
-If a scan finds no files, fix the path before you confirm any cleanup or delete anything. Silo pauses cleanup when a library folder can't be opened or is completely empty. When only part of a library folder goes missing, its movies, shows, and audiobooks are deleted after 24 hours by default, and its ebooks and comics at once. See [How long Silo keeps missing titles](/docs/manage-libraries#how-long-silo-keeps-missing-titles).
+If a scan finds no files, fix the path before you confirm cleanup or remove a library. Silo pauses catalog cleanup when a library folder can't be opened or is empty. When only part of a library folder goes missing, those catalog entries leave browsing and search at once, and Silo cleans up the catalog under its hold and history rules without touching files on disk. See [How long Silo keeps missing titles](/docs/manage-libraries#how-long-silo-keeps-missing-titles).
 
 ## Playback fails
 
