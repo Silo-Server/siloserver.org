@@ -25,10 +25,10 @@ Search open and closed issues first, and add to an existing report when it
 matches yours.
 
 The server's bug form asks what happened, the steps to reproduce it, what
-you expected, the Silo version, how you deployed it, which apps are
-affected, and raw logs. It also asks whether you used AI tools. Give the
-same details in an Apple, Android, or Roku issue, plus the app version and
-device model. Name the screen and control you used, and keep what you saw
+you expected, the [Silo version](/docs/updates#check-which-version-youre-running),
+how you deployed it, which apps are affected, and raw logs. It also asks
+whether you used AI tools. Give the same details in an Apple, Android, or
+Roku issue, plus the app version and device model. Name the screen and control you used, and keep what you saw
 separate from any theory about the cause.
 
 If only one file fails, describe its format without sharing the file or

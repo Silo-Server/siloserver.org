@@ -202,6 +202,8 @@ To make a node re-read its configuration straight away, use force reload in the 
 
 Update all nodes together with the main server when the release notes say so. The [1.0 update](/docs/updates#moving-from-alpha-to-10) is one of those: don't mix alpha and 1.0 nodes. Stop the proxy and transcode nodes first, and start them again only once the main server runs 1.0 and you've issued each node its key. For other updates, if you update one machine at a time, update the transcode nodes first, then the proxy nodes, then the main server. Some releases change how the main server and proxy nodes talk to other nodes, and a node that hasn't been updated yet can't answer the new requests.
 
+If the main server uses `dev` or a [pinned version](/docs/docker#image-and-tags), set `SILO_OMNIBUS_IMAGE` to the same image in each node's `.env`, even if the main server uses `SILO_IMAGE`. For a Mac node, see [Update the node](/docs/mac#update-the-node).
+
 A transcode node on an older version than the main server can't send subtitles from inside a video file along with the converted video. Silo then converts that playback on the main server or an updated node instead. Only if **Routing** leaves no such machine does an older node convert it, and the apps then download the subtitle separately, which can take minutes on network storage.
 
 ### Issue a key to an existing node
