@@ -159,12 +159,14 @@ Some things work differently from a Jellyfin server:
   a [fallback subtitle language](/docs/subtitles#set-a-fallback-subtitle-language)
   in Silo. Apps that start with the subtitle track Silo suggests then use it
   too.
-- In Jellyfin's **Default** subtitle mode, only separate subtitle files and
-  tracks marked as default or forced turn on by themselves. To have other
-  subtitles in your language or your fallback turn on too, choose **Smart** in
-  the app's subtitle settings if it has that option. Or, in Silo's web app,
-  set **Subtitle behavior** to **Always on** in
-  **Settings > Language & Subtitles**.
+- Until you change when subtitles appear, these apps use Jellyfin's
+  **Default** subtitle mode. Only separate subtitle files and tracks marked as
+  default or forced then turn on by themselves. To have other subtitles in
+  your language or your fallback turn on when the audio is in neither, choose
+  **Smart** in the app's subtitle settings if it has that option. To have them
+  turn on whatever the audio language, set **Subtitle behavior** to
+  **Always on** in **Settings > Language & Subtitles** in Silo's web app. That
+  also applies in Silo's own apps.
 - People search results come up to 20 at a time. Each batch is in
   alphabetical order, but together they aren't one alphabetical list, so the
   person you want may not be in the first batch. Type more of their name to
