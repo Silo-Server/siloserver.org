@@ -12,6 +12,10 @@ transcribe them. Online search and AI appear only when the person who runs
 your server has set them up (see [subtitle providers](/docs/subtitle-providers)
 and [AI services](/docs/ai-services)).
 
+If you'd also accept subtitles in another language, set a
+[fallback subtitle language](/docs/subtitles#set-a-fallback-subtitle-language).
+Silo can then turn those on when a title has none in your own.
+
 Subtitles you add are saved with the video file, so anyone else on the server
 who can watch the title can use them too.
 

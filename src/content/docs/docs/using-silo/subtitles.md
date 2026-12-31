@@ -1,7 +1,7 @@
 ---
 slug: docs/subtitles
-keywords: ["captions", "CC", "subtitle size", "subtitle delay", "subtitles out of sync", "subtitles ahead of the actors"]
-questions: ["How do I turn subtitles on while watching?", "How do I make the subtitle text larger?", "Why do subtitles show up before people speak?", "What does it mean when a subtitle doesn't match the video?", "Why don't subtitles come on for foreign films?"]
+keywords: ["captions", "CC", "subtitle size", "subtitle delay", "subtitles out of sync", "subtitles ahead of the actors", "second subtitle language", "backup subtitle language"]
+questions: ["How do I turn subtitles on while watching?", "How do I make the subtitle text larger?", "Why do subtitles show up before people speak?", "What does it mean when a subtitle doesn't match the video?", "Why don't subtitles come on for foreign films?", "Can I get English subtitles when there are no Dutch ones?"]
 title: Choose and adjust subtitles
 description: Pick a subtitle track, change how subtitles look, or fix subtitles that are out of sync.
 ---
@@ -27,11 +27,11 @@ back to your usual settings. When an episode or movie starts with **Off**,
 forced subtitles still appear for foreign-language lines, unless you've turned
 forced subtitles off in your settings.
 
-On Apple devices with **Use Device Settings** turned on under
+On Apple devices with **Use system captions** turned on under
 **Settings > Subtitles**, a track you picked still plays whenever the file has
 one in that language. Otherwise the device's caption settings choose, even for
 a title where you picked **Off**. Silo uses that **Off** again once you turn
-**Use Device Settings** off.
+**Use system captions** off.
 
 When Silo converts the video for your device, the mobile and TV apps get a
 text subtitle from inside the video file along with the video, so it appears
@@ -48,6 +48,8 @@ In the web app, open **Settings > Language & Subtitles**. The mobile and TV
 apps have a **Subtitles** page under **Settings**. There you can choose:
 
 - your subtitle language
+- a [fallback subtitle language](#set-a-fallback-subtitle-language), for titles
+  without subtitles in yours
 - when subtitles appear (the behavior setting)
 - whether to show forced subtitles, which cover only selected dialogue or
   on-screen text
@@ -65,7 +67,7 @@ choose a spoken language, a foreign film then plays without them.
 Your subtitle style is saved to your profile and follows you across the web,
 Apple, and Android apps.
 
-On Roku, Silo's **Settings > Subtitles** has the first three. To change
+On Roku, Silo's **Settings > Subtitles** has the first four. To change
 how captions look, use the caption style in the Roku's own **Settings >
 Accessibility**. That style applies to that Roku only. While watching, choose
 when captions appear under **Captions** on the **Subtitles** tab.
@@ -79,15 +81,50 @@ Some subtitles are pictures or carry their own styling, so not every setting
 changes them.
 
 To use the device's own caption style instead, turn on
-**Use Device Settings** on the **Subtitles** settings page in the Apple and
+**Use system captions** on the **Subtitles** settings page in the Apple and
 Android apps.
 
-To keep a different look on one device, turn off **Use Device Settings** if
-it's on, then turn on **Only on This Device** on that page in the iPhone,
-iPad, and Android apps, or **Only on This Apple TV** on Apple TV. While that
-switch is on, changes stay on that device. Turning it off goes back to your
-profile's look. For one browser, use **Settings > Your Devices** in the web
-app; see [Preferences](/docs/preferences#change-one-device).
+To keep a different look on one device, turn off **Use system captions** if
+it's on, then turn on **This device only** on that page in the Apple and
+Android apps. While that switch is on, changes stay on that device. Turning it
+off goes back to your profile's look. For one browser, use
+**Settings > Your Devices** in the web app; see
+[Preferences](/docs/preferences#change-one-device).
+
+### Set a fallback subtitle language
+
+If you read a second language, Silo can use it when a title has no subtitles
+in your first:
+
+1. Open **Settings > Language & Subtitles** in the web app, or
+   **Settings > Subtitles** in the mobile and TV apps.
+2. On Apple devices, turn off **Use system captions** if it's on. While it's
+   on, your device chooses the subtitle languages.
+3. Choose your subtitle language. The fallback does nothing without one.
+4. Just below it, choose another language under **Fallback subtitle
+   language**. The default is **None**. A regional variant of your first
+   language has no effect, such as Brazilian Portuguese as the fallback for
+   Portuguese.
+
+**Subtitle behavior** (**Behavior** in the mobile and TV apps) decides when
+Silo uses the fallback:
+
+- **Auto** uses it unless the audio is already in one of your two languages.
+- **Always on** (**Always** in the Apple and Android apps) uses it whatever
+  language the audio is in.
+- **Off** doesn't use it.
+
+For example, set Dutch as your subtitle language and English as the fallback.
+On **Auto**, a Korean series with only English subtitles starts with those. An
+English movie with only English subtitles starts without full subtitles,
+because the audio is already in English. On **Always on**, that movie starts
+with its English subtitles.
+
+If the only Dutch subtitles on that Korean series are forced, it still starts
+with the full English ones.
+
+If you picked a track for a movie or show, Silo uses it before either language
+whenever the title has it.
 
 ## Fix subtitles that are out of sync
 
@@ -169,7 +206,7 @@ every device:
 
 Change it a little at a time and replay a line to check.
 
-On a device with **Only on This Device** or **Only on This Apple TV** turned
-on, the delay stays on that device. For one browser, set
-**Subtitle sync offset** for it in **Settings > Your Devices**. The delay also
-stays on one device when your server runs an older version of Silo.
+On a device with **This device only** turned on, the delay stays on that
+device. For one browser, set **Subtitle sync offset** for it in
+**Settings > Your Devices**. The delay also stays on one device when your
+server runs an older version of Silo.

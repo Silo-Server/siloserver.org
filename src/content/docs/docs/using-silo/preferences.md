@@ -21,7 +21,9 @@ came from. **Search settings** finds a setting by its name. On a phone or a
 narrow window, Settings opens as a list of pages. Choose a page:
 
 - **Playback:** quality, skipping, and what plays next.
-- **Language & Subtitles:** spoken and metadata languages, when subtitles
+- **Language & Subtitles:** spoken and metadata languages, your subtitle
+  language and its
+  [fallback](/docs/subtitles#set-a-fallback-subtitle-language), when subtitles
   appear, and how they look.
 - **Home Screen:** which rows appear on Home and in what order.
 - **Libraries:** which libraries you see, their order, and their own
