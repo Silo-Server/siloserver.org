@@ -121,8 +121,7 @@ because the audio is already in English. On **Always on**, that movie starts
 with its English subtitles.
 
 If the only Dutch subtitles on that Korean series are forced, it still starts
-with the full English ones, because forced subtitles cover only selected
-dialogue or on-screen text.
+with the full English ones.
 
 If you picked a track for a movie or show, Silo uses it before either language
 whenever the title has it.
