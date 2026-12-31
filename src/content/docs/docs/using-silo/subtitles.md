@@ -86,9 +86,10 @@ Android apps.
 
 To keep a different look on one device, turn off **Use system captions** if
 it's on, then turn on **This device only** on that page in the Apple and
-Android apps. While that switch is on, changes stay on that device. Turning it off goes back to your
-profile's look. For one browser, use **Settings > Your Devices** in the web
-app; see [Preferences](/docs/preferences#change-one-device).
+Android apps. While that switch is on, changes stay on that device. Turning it
+off goes back to your profile's look. For one browser, use
+**Settings > Your Devices** in the web app; see
+[Preferences](/docs/preferences#change-one-device).
 
 ### Set a fallback subtitle language
 
@@ -204,6 +205,7 @@ every device:
 
 Change it a little at a time and replay a line to check.
 
-On a device with **This device only** turned on, the delay stays on that device. For one browser, set
-**Subtitle sync offset** for it in **Settings > Your Devices**. The delay also
-stays on one device when your server runs an older version of Silo.
+On a device with **This device only** turned on, the delay stays on that
+device. For one browser, set **Subtitle sync offset** for it in
+**Settings > Your Devices**. The delay also stays on one device when your
+server runs an older version of Silo.
