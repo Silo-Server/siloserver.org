@@ -93,20 +93,21 @@ off goes back to your profile's look. For one browser, use
 
 ### Set a fallback subtitle language
 
-If you read a second language, Silo can use it when a title has no full
-subtitles in your first:
+If you read a second language, Silo can use it when a title has no subtitles
+in your first:
 
 1. Open **Settings > Language & Subtitles** in the web app, or
-   **Settings > Subtitles** in the mobile and TV apps. On Apple devices, turn
-   off **Use system captions** there if it's on. While it's on, your device
-   chooses the subtitle languages.
-2. Choose your subtitle language. The fallback does nothing without one.
-3. Just below it, choose the second language under **Fallback subtitle
-   language**. Pick a different language, not a regional variant: Brazilian
-   Portuguese has no effect as the fallback for Portuguese. The default is
-   **None**.
+   **Settings > Subtitles** in the mobile and TV apps.
+2. On Apple devices, turn off **Use system captions** if it's on. While it's
+   on, your device chooses the subtitle languages.
+3. Choose your subtitle language. The fallback does nothing without one.
+4. Just below it, choose another language under **Fallback subtitle
+   language**. The default is **None**. A regional variant of your first
+   language has no effect, such as Brazilian Portuguese as the fallback for
+   Portuguese.
 
-Whether the fallback turns on also depends on when you have subtitles appear:
+**Subtitle behavior** (**Behavior** in the mobile and TV apps) decides when
+Silo uses the fallback:
 
 - **Auto** uses it unless the audio is already in one of your two languages.
 - **Always on** (**Always** in the Apple and Android apps) uses it whatever
@@ -119,11 +120,12 @@ English movie with only English subtitles starts without full subtitles,
 because the audio is already in English. On **Always on**, that movie starts
 with its English subtitles.
 
-Forced subtitles cover only signs or foreign-language lines, so they don't
-stop the fallback. If the only Dutch subtitles on that Korean series are
-forced, it still starts with the full English ones.
+If the only Dutch subtitles on that Korean series are forced, it still starts
+with the full English ones, because forced subtitles cover only selected
+dialogue or on-screen text.
 
-A track you picked for a movie or show still comes before both languages.
+If you picked a track for a movie or show, Silo uses it before either language
+whenever the title has it.
 
 ## Fix subtitles that are out of sync
 
