@@ -63,11 +63,11 @@ leaves full subtitles off. Because Silo plays each title in its
 choose a spoken language, a foreign film then plays without them.
 
 To get subtitles even when the audio is already in your subtitle language,
-choose **Always on** (**Always** in the Apple and Android apps). It needs a
-subtitle language too. If you haven't set one, a language list opens. Pick a
-language to save both, or close the list to change nothing. If your subtitle
-language is **None**, **Always on** shows no subtitles, not even forced ones,
-unless you've picked a track for that movie or show.
+choose **Always on** (**Always** in the Apple and Android apps). If no subtitle
+language is set, choose one from the list that opens, or close the list to keep
+your settings as they are. While your subtitle language is **None**,
+**Always on** shows no subtitles, not even forced ones, unless you've picked a
+track for that movie or show.
 
 Your subtitle style is saved to your profile and follows you across the web,
 Apple, and Android apps.
