@@ -312,6 +312,39 @@ const modifiedIso = post.data.updated?.toISOString();
     padding: 0;
   }
 
+  /* Fenced code carries a dark (--0) and a light (--1) color per token and
+     defaults to light. News pages are always dark. */
+  .news-prose .expressive-code .ec-line span[style^="--"] {
+    color: var(--0, inherit);
+  }
+
+  .news-prose > table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px 0 28px;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .news-prose > table :is(th, td) {
+    padding: 10px 24px 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .news-prose > table th {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .news-prose > table td:first-child {
+    white-space: nowrap;
+  }
+
   .news-prose blockquote {
     margin: 24px 0;
     padding: 4px 0 4px 20px;
